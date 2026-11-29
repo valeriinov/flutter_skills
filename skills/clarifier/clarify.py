@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check a reader-facing text: reading budget, structure, facts against a source, stock phrases.
 
-With --instructions (skill, agent and rule bodies) or --dart (Dartdoc), check writing rules instead."""
+With --instructions (skill, agent and rule bodies) or --dart (Dartdoc), check writing rules instead.
+With --strict, long sentences, passive voice and -ing forms are errors and the exit code is 1."""
 import json
 import re
 import subprocess
@@ -15,7 +16,7 @@ MAX_PARAGRAPH_SENTENCES = 5
 MAX_LIST_ITEMS = 5
 USAGE = ('usage: clarify.py check <file> [--lang ru|uk|en] [--source <src>] [--minutes N]\n'
          '       clarify.py check <path>... --instructions|--dart [--lang ru|uk|en] [--words <file>] [--unlisted]\n'
-         '       [--base <ref>]\n'
+         '       [--base <ref>] [--strict]\n'
          '       [--summary]')
 DEFAULT_WORDS = '~/.claude/ste/words.json'
 TECHNICAL_WORDS = Path(__file__).with_name('technical.txt')
@@ -31,6 +32,8 @@ TAG_LINE_RE = re.compile(r'^\s*</?(?:details|summary)\b')
 INLINE_CODE_RE = re.compile(r'`([^`]*)`')
 LIST_ITEM_RE = re.compile(r'^(\s*)(?:[-*+]|\d+[.)])\s+')
 LABEL_RE = re.compile(r'^\*{0,2}[^\W\d_][\w-]*\*{0,2}:')
+HUNK_RE = re.compile(r'^@@ -\S+ \+(\d+)(?:,(\d+))? @@', re.M)
+ERROR_PREFIXES = ('sentence of', 'passive:', '-ing form:')
 ABBR_RE = re.compile(r'(?<!\w)[A-ZА-ЯЁІЇЄҐ]{2,5}(?!\w)')
 NUMBER_RE = re.compile(r'(?<![\w.])\d+(?:[.,:/-]\d+)*')
 URL_RE = re.compile(r'https?://[^\s)>\]`]+')
@@ -202,9 +205,10 @@ class Markdown:
         self.list_items = 0
 
 
-def block(where, raw, budget=True, sentences=True, prose=True):
+def block(where, raw, budget=True, sentences=True, prose=True, span=None):
     text = INLINE_CODE_RE.sub(' ', raw)
-    return {'where': where, 'raw': raw, 'text': text, 'budget': budget, 'sentences': sentences, 'prose': prose}
+    return {'where': where, 'raw': raw, 'text': text, 'budget': budget, 'sentences': sentences, 'prose': prose,
+            'span': span}
 
 def markdown_blocks(path, text):
     reader = Markdown()
@@ -342,12 +346,37 @@ def rule_check(argv):
         except subprocess.CalledProcessError as error:
             print(f'git: {error.stderr.strip()}', file=sys.stderr)
             return 2
+    strict = '--strict' in argv
     findings = []
     for path in files_of(paths, dart):
-        findings += rule_findings(rule_blocks(path, dart), rules)
+        blocks = rule_blocks(path, dart)
+        added = added_lines(path, base) if strict and base else None
+        findings += graded(rule_findings(blocks, rules), blocks, strict, added)
     print_findings(findings, '--summary' in argv)
+    if any(level == 'error' for *_, level in findings):
+        return 1
     print('ok')
     return 0
+
+def graded(findings, blocks, strict, added):
+    spans = {item['where']: item['span'] for item in blocks}
+    return [(where, msg, key, finding_level(msg, spans[where], strict, added)) for where, msg, key in findings]
+
+def finding_level(msg, span, strict, added):
+    if not strict or not msg.startswith(ERROR_PREFIXES):
+        return 'hint'
+    return 'error' if added is None or any(line in added for line in range(span[0], span[1] + 1)) else 'hint'
+
+def added_lines(path, base):
+    folder = path.parent
+    if git(folder, 'ls-files', '--others', '--exclude-standard', '--', path.resolve()).strip():
+        return set(range(1, len(path.read_text(encoding='utf-8').split('\n')) + 1))
+    diff = git(folder, 'diff', '-U0', base, '--', path.resolve())
+    added = set()
+    for match in HUNK_RE.finditer(diff):
+        start, count = int(match.group(1)), int(match.group(2) or 1)
+        added.update(range(start, start + count))
+    return added
 
 def is_valid_rule_options(lang, paths):
     return lang in RATES and paths and all(path.exists() for path in paths)
@@ -406,7 +435,8 @@ def rule_blocks(path, dart):
         text = '\n'.join(doc_line(line) for line in text.split('\n'))
     reader = Markdown(skip_meta=True)
     reader.read(text)
-    return [block(f'{path}:{paragraph["line"]}', rule_text(' '.join(paragraph['parts']), dart))
+    return [block(f'{path}:{paragraph["line"]}', rule_text(' '.join(paragraph['parts']), dart),
+                  span=(paragraph['line'], paragraph['line'] + len(paragraph['parts']) - 1))
             for paragraph in reader.paragraphs]
 
 def doc_line(line):
@@ -501,14 +531,14 @@ def is_doubled(form):
 
 def print_findings(findings, summary):
     if not summary:
-        for where, msg, _ in findings:
-            print(f'{where}: hint: {msg}')
+        for where, msg, _, level in findings:
+            print(f'{where}: {level}: {msg}')
         return
     counts = {}
-    for _, _, key in findings:
-        counts[key] = counts.get(key, 0) + 1
-    for key, count in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0])):
-        print(f'hint: {count}× {key}')
+    for _, _, key, level in findings:
+        counts[(level, key)] = counts.get((level, key), 0) + 1
+    for (level, key), count in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0])):
+        print(f'{level}: {count}× {key}')
 
 def option(argv, name):
     if name not in argv:

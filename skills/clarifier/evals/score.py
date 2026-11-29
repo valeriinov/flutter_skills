@@ -13,7 +13,7 @@ A <lang>-<name>.dart folder runs with --dart as one path; its main.dart holds th
 A name with -instructions runs with --instructions. A --dart or --instructions case gets
 --words fixtures/ste-words.json when its name has -words.
 Any other such case gets fixtures/no-words.json, a path that must not exist.
-A name with -unlisted adds --unlisted.
+A name with -unlisted adds --unlisted. A name with -strict adds --strict.
 """
 
 import contextlib
@@ -70,6 +70,8 @@ def mode_options(path):
         return []
     if '-unlisted' in path.stem:
         options.append('--unlisted')
+    if '-strict' in path.stem:
+        options.append('--strict')
     words = FIXTURES / ('ste-words.json' if '-words' in path.stem else 'no-words.json')
     return options + ['--words', str(words)]
 
