@@ -29,6 +29,9 @@ Examples: `feature: ABC-123 - add received state to the order banner`,
 
 ## Steps
 
+0. Run `git status --porcelain -uall`. When the changes fit one commit, run steps 1–6 here.
+   When they need two or more commits and the harness has the `committer` agent, spawn it
+   with the request, the repository path and the ticket id. Relay its report.
 1. Read the branch — `git rev-parse --abbrev-ref HEAD` — and take the ticket id from it.
 2. Run the project's checks once, before splitting anything: its `lint` skill when it has
    one, otherwise the stack's format + analyze. Run them in the background where the

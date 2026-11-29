@@ -16,6 +16,12 @@ new skill for a rarely-performed operation.
 - A wide search, reads across many files, a log or diff analysis, or other long
   tool output goes to an `Explore` or `general-purpose` subagent. The main
   session keeps the conclusion, not the file dumps.
+- Outside `implement-plan` and `review-changes`, a change the main session already
+  decided goes to the `worker` agent when the brief names the files, the change and
+  the check command. Text for people, a change with an open design choice and
+  device work do not go to `worker`.
+- A change of 1–2 files and about 10 lines stays in the main session: a spawn
+  costs more than that edit.
 
 ### Auto mode
 

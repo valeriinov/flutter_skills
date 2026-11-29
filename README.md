@@ -165,7 +165,7 @@ builds it at once. The index is in `.codemap/`, which git ignores.
 
 ## Subagents
 
-Three Claude Code subagents live in `agents/`:
+Six Claude Code subagents live in `agents/`:
 
 - **`code-reviewer`** — reviews uncommitted changes for correctness, simplicity,
   consistency with project conventions, architectural fit, duplication, risks,
@@ -175,8 +175,15 @@ Three Claude Code subagents live in `agents/`:
 - **`visual-reviewer`** — reviews a `visualize` page against its source: whether
   the overall diagram alone retells the document, every point's diagram adds to
   it, and every fact appears once without being invented.
+- **`worker`** — applies a change the caller already decided (files, change and
+  check command in the brief) or runs a mechanical check; returns a question
+  instead of a design choice.
+- **`device-worker`** — runs one task on a running app on a device or simulator
+  and reports the verdict with evidence; never edits product code.
+- **`committer`** — splits the tree into local commits by the `commit-changes`
+  skill; never pushes.
 
-The plugin installs all three under the `flutter-skills:` prefix. To do it by hand
+The plugin installs all six under the `flutter-skills:` prefix. To do it by hand
 instead:
 
 ```bash
@@ -185,7 +192,7 @@ cp flutter_skills/agents/*.md ~/.claude/agents/
 ```
 
 That `cp` overwrites `~/.claude/agents/code-reviewer.md`,
-`plan-reviewer.md` and `visual-reviewer.md` if you have agents by those names — check first, or rename
+`plan-reviewer.md`, `visual-reviewer.md`, `worker.md`, `device-worker.md` and `committer.md` if you have agents by those names — check first, or rename
 the copies. Use `<project>/.claude/agents/` instead of `~/.claude/agents/` to
 scope them to one project.
 

@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROUTING = Path.home() / ".claude" / "model-routing.json"
 SCOUT_SKILLS = {"make-plan", "backend-contract"}
+AGENT_ROLES = {"device-worker", "committer", "pr-preparer", "worker"}
 RUN_SKILLS = SCOUT_SKILLS | {"implement-plan", "review-changes"}
 SLASH_SKILL = re.compile(r"<command-name>/(?:[^<\s/:]+:)?([^<\s/:]+)</command-name>")
 
@@ -66,6 +67,8 @@ def is_nested(run_skill, loaded):
 
 
 def role_of(skill, agent_type, description):
+    if agent_type in AGENT_ROLES:
+        return agent_type
     if agent_type == "Explore" and skill in SCOUT_SKILLS and description.startswith("Scout"):
         return "scout"
     if agent_type != "general-purpose":

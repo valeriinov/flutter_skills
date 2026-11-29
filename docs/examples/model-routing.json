@@ -1,5 +1,9 @@
 {
   "scout": { "model": "haiku", "since": "2026-11-03" },
   "implement-worker": { "model": "sonnet", "since": "2026-11-03" },
-  "fix-worker": { "model": "sonnet", "since": "2026-11-03" }
+  "fix-worker": { "model": "sonnet", "since": "2026-11-03" },
+  "device-worker": { "model": "sonnet", "since": "2026-11-29" },
+  "committer": { "model": "sonnet", "since": "2026-11-29" },
+  "pr-preparer": { "model": "sonnet", "since": "2026-11-29" },
+  "worker": { "model": "sonnet", "since": "2026-11-29" }
 }
