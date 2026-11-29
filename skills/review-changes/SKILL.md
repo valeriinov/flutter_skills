@@ -29,6 +29,11 @@ finding the user confirmed, Minor included, yourself; spawn up to 4 workers only
 there are more findings than you fix yourself.
 A fix that changes behaviour gets a test that fails without the fix and passes with it.
 A fix with no behaviour to test gets no test: docs, comments, names, code format, a moved file.
+Each fix passes four checks before the re-review, and each worker brief names them:
+a fixed or new test fails with the fix reverted; a fact a changed doc line states matches
+the code it names; `python3 ~/.claude/skills/clarifier/clarify.py check <tree> --dart
+--base <snapshot> --strict` exits 0; a new helper, widget or style has no match in the
+project (grep before you write it).
 In Claude Code, a hook gives each worker the
 `model` of role `fix-worker` from `~/.claude/model-routing.json`. Then one
 re-review: one `code-reviewer` over `git diff <snapshot>` plus, read whole, the
