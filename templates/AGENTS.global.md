@@ -14,6 +14,9 @@ Before implementing:
 - If multiple interpretations exist, present them — don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
 - If something is unclear, stop. Name what's confusing. Ask.
+- A question to a business analyst, the backend or the user needs three conditions.
+  The requirements, the design and the code give no answer. The answer changes what
+  this iteration builds. The addressee has a real choice.
 - A question is answered, not executed: "can we do without X?" gets what X gives
   and what dropping it costs; the code, the plan and the document stay as they
   were until the user says to change them.
