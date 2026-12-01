@@ -32,13 +32,16 @@ description: Implement a plan file step by step, verify, then review the diff. U
    write every plan status update there, never to a copy in the worktree.
 3. Before editing, verify the plan's file references still exist and compare the
    `base` sha with the worktree/branch HEAD; flag drift and divergence.
-4. Implement exactly what the plan says — no scope creep.
+4. Implement exactly what the plan says — no scope creep. What the plan, the
+   requirements, the design, the contract and the code do not answer is a
+   blocker: stop the step and ask the user, never work around it. What they
+   answer is never a question.
 5. Subagents by default; «без субагентов» in the request turns them off. The
    main session splits the steps into at most 4 chunks by change contract —
    steps editing the same files go together, a stage is one chunk — and spawns
    a fresh worker per chunk with the plan path, the chunk's step ids and their
    `verify`, demanding a reply of at most 15 lines: what changed, the verify
-   result, deviations. In Claude Code, a hook gives each worker the `model` of
+   result, blockers or "none". In Claude Code, a hook gives each worker the `model` of
    role `implement-worker` from `~/.claude/model-routing.json`; a worker's
    description never starts with `Fix`. A single chunk (the user named one step, or every step
    edits the same files) → the main session implements it itself, no worker.
@@ -87,7 +90,8 @@ project (grep before you write it).
    Significant and above; verify and fix what it finds, no third round. When
    running a stage, set its status cell to `done`.
 9. Report in Russian, one line each: что теперь работает, результат проверки,
-   вердикт ревьюера, отклонения от плана (только если есть). End with a single
+   вердикт ревьюера, блокеры (только если есть). An unapproved deviation never
+   lands in a commit. End with a single
    offer to commit — never commit without confirmation. When `brief.json`
    lies beside the plan, the user reads only the brief page. In a question,
    reply or report to the user, name a step by the title of the brief section
