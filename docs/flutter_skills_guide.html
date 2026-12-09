@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>flutter_skills guide</title>
+<style>
+:root {
+  --brand: #0F766E; --brand-strong: #0F766E; --brand-soft: #E3F4F1; --brand-line: #BFE3DD; --brand-bg2: #F1FAF8;
+  --ground: #F7F6F3; --surface: #FFFFFF; --line: #E7E4DE; --track: #EDEBE6;
+  --ink: #1C1A17; --muted: #6B665E; --code-bg: #EDEBE6;
+  --ok-soft: #E8F5EC; --ok-ink: #2F8F4E; --warn-soft: #FEF3E2; --warn-ink: #8A4A0B;
+  --you: #4F5DB5; --you-soft: #ECEEF9; --you-line: #C9CEEE;
+  --loop: #7A4FA8; --loop-soft: #F4EEFA; --loop-line: #D9C8EC;
+  --shadow: 0 1px 3px rgba(28,26,23,.06), 0 10px 28px -18px rgba(28,26,23,.25);
+  --font-body: system-ui, -apple-system, Roboto, "Segoe UI", sans-serif;
+  --font-mono: Menlo, ui-monospace, "SF Mono", monospace;
+  color-scheme: light;
+}
+html[lang="en"] [data-l="uk"], html[lang="uk"] [data-l="en"] { display: none !important; }
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--ink); font: 15px/1.55 var(--font-body); margin: 0;
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 56px max(16px, env(safe-area-inset-left, 0px)); }
+.wrap { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+header { padding-top: 28px; display: grid; gap: 14px; }
+.brand-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.brand-row > div:not(.lang) { flex: 1 1 240px; min-width: 0; }
+.logo { width: 38px; height: 38px; flex: none; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font: 700 13px/1 var(--font-body); }
+.eyebrow { font: 700 11px/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--brand); margin: 0 0 4px; }
+h1 { font: 700 22px/1.25 var(--font-body); margin: 0; letter-spacing: -.01em; }
+h2 { font: 700 18px/1.3 var(--font-body); margin: 0; }
+h3 { font: 700 15px/1.3 var(--font-body); margin: 0; }
+p { margin: 0; }
+.sub { color: var(--muted); font-size: 14px; max-width: 66ch; }
+.lang { display: flex; gap: 2px; padding: 3px; background: var(--track); border-radius: 10px; flex: none; align-self: start; }
+.lang button { font: 700 12px/1 var(--font-body); border: 0; background: transparent; color: var(--muted); padding: 7px 10px; border-radius: 8px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(28,26,23,.12); }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--track); border-radius: 12px; justify-self: start; max-width: 100%; }
+.tabs button { font: 700 14px/1 var(--font-body); border: 0; background: transparent; color: var(--muted); padding: 9px 13px; border-radius: 9px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(28,26,23,.12); }
+.panel { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+.panel[hidden] { display: none; }
+section { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.stage-head { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: s; }
+ol.steps.from0 { counter-reset: s -1; }
+.step, .box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); }
+.step { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 12px; }
+.step::before { counter-increment: s; content: counter(s); width: 28px; height: 28px; border-radius: 50%; background: var(--brand-soft); color: var(--brand-strong); display: grid; place-items: center; font: 700 13px/1 var(--font-body); }
+.step.you::before { background: var(--you-soft); color: var(--you); }
+.step.has-loop { border-color: var(--loop-line); }
+.body, .box { min-width: 0; display: grid; gap: 8px; align-content: start; }
+.body { padding-top: 3px; }
+.t { font-weight: 700; }
+ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+a { color: var(--brand); text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+code, kbd { font-family: var(--font-mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 6px; overflow-wrap: anywhere; }
+.code { position: relative; min-width: 0; }
+.code .copy { position: absolute; top: 8px; right: 8px; }
+pre { margin: 0; background: var(--code-bg); border-radius: 12px; padding: 12px 14px; padding-right: 96px; overflow-x: auto; font: 500 12.5px/1.6 var(--font-mono); }
+pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+button.copy { font: 700 13px/1 var(--font-body); padding: 7px 11px; border-radius: 10px; border: 1px solid var(--brand-line); background: var(--surface); color: var(--brand); cursor: pointer; }
+button.copy:hover { background: var(--brand-bg2); }
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tag { font: 700 12px/1 var(--font-body); padding: 5px 9px; border-radius: 999px; justify-self: start; background: var(--brand-soft); color: var(--brand-strong); white-space: nowrap; }
+.tag.you { background: var(--you-soft); color: var(--you); }
+.tag.loop { background: var(--loop-soft); color: var(--loop); }
+.tag.warn { background: var(--warn-soft); color: var(--warn-ink); }
+.tag.ok { background: var(--ok-soft); color: var(--ok-ink); }
+.tag.muted { background: var(--track); color: var(--muted); }
+.callout { padding: 10px 14px; border-radius: 12px; background: var(--brand-soft); font-size: 14px; }
+.callout b { color: var(--brand-strong); }
+.callout.warn { background: var(--warn-soft); }
+.callout.warn b { color: var(--warn-ink); }
+.callout.you { background: var(--you-soft); }
+.callout.you b { color: var(--you); }
+.small { font-size: 13.5px; color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { text-align: left; font: 700 12px/1.2 var(--font-body); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 0 10px 8px 0; }
+td { padding: 7px 10px 7px 0; border-top: 1px solid var(--line); vertical-align: top; }
+td:first-child { width: 30%; }
+table.grid3 td:first-child { width: 24%; }
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
+.flow > div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: grid; gap: 4px; align-content: start; box-shadow: var(--shadow); }
+.flow b { font-size: 14px; }
+.flow span { font-size: 12.5px; color: var(--muted); }
+.flow .n { font: 700 12px/1 var(--font-mono); color: var(--brand); }
+.flow .you { border-color: var(--you-line); background: var(--you-soft); }
+.flow .you .n { color: var(--you); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+/* Loop picture: a ring of nodes with the exit on the right */
+.loopbox { border: 1.5px dashed var(--loop-line); background: var(--loop-soft); border-radius: 16px; padding: 12px 14px; display: grid; gap: 10px; }
+.loopbox .lh { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.loopbox .lh b { color: var(--loop); font-size: 14px; }
+.ring { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ring .nd { background: var(--surface); border: 1px solid var(--loop-line); border-radius: 10px; padding: 6px 9px; font-size: 13px; }
+.ring .nd.you { border-color: var(--you-line); background: var(--you-soft); }
+.ring .ar { color: var(--loop); font-weight: 700; }
+.ring .back { color: var(--loop); font: 700 12px/1 var(--font-body); }
+.exit { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 8px; font-size: 13.5px; }
+.exit .k { font: 700 11px/1.6 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--loop); }
+.explain { display: grid; gap: 8px; font-size: 14px; }
+.explain summary { font: 700 12px/1.2 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--brand); cursor: pointer; justify-self: start; list-style: none; display: flex; gap: 6px; align-items: center; padding: 4px 0; }
+.explain summary::-webkit-details-marker { display: none; }
+.explain summary::before { content: "▸"; transition: transform .15s; }
+.explain[open] summary::before { transform: rotate(90deg); }
+.explain > div { display: grid; gap: 8px; }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.col { border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px; align-content: start; border: 1px dashed var(--brand-line); background: var(--brand-bg2); }
+.col .h { font: 700 12px/1.2 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+.col ol { margin: 0; padding-left: 20px; display: grid; gap: 5px; font-size: 14px; }
+.col .end { font-size: 13px; color: var(--you); font-weight: 700; }
+.skill-head { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.skill-head h3 code { font-size: 14px; background: none; padding: 0; }
+.phr { font-size: 13px; color: var(--muted); }
+.phr code { font-size: 12px; }
+@media (max-width: 640px) {
+  .cards.two, .two-col { grid-template-columns: minmax(0, 1fr); }
+  td:first-child { width: 38%; }
+  table.stack td, table.stack td:first-child { display: block; width: auto; padding: 2px 0; border-top: 0; }
+  table.stack tr + tr td:first-child { border-top: 1px solid var(--line); padding-top: 8px; }
+  table.stack td + td { padding-bottom: 8px; }
+  table.stack th { display: none; }
+}
+@media (max-width: 560px), (pointer: coarse) { button.copy { min-height: 40px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand-row">
+      <span class="logo" aria-hidden="true">FS</span>
+      <div>
+        <p class="eyebrow"><span data-l="en">Agent skills · Guide</span><span data-l="uk">Скіли агента · Посібник</span></p>
+        <h1>flutter_skills</h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language / Мова">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="uk" aria-pressed="false">UK</button>
+      </div>
+    </div>
+    <p class="sub">
+      <span data-l="en">A set of skills and subagents for Claude Code and other AI agents. You give a task in one phrase. The skills make a plan, write the code and review it. Agents check and correct each result before you see it.</span>
+      <span data-l="uk">Набір скілів і субагентів для Claude Code та інших AI-агентів. Ви ставите задачу однією фразою. Скіли складають план, пишуть код і роблять ревʼю. Агенти перевіряють і виправляють кожен результат до того, як ви його побачите.</span>
+    </p>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-overview" aria-controls="overview" aria-selected="true"><span data-l="en">Overview</span><span data-l="uk">Огляд</span></button>
+      <button role="tab" id="tab-plan" aria-controls="plan" aria-selected="false" tabindex="-1"><span data-l="en">Planner</span><span data-l="uk">Планувальник</span></button>
+      <button role="tab" id="tab-implement" aria-controls="implement" aria-selected="false" tabindex="-1"><span data-l="en">Implementer</span><span data-l="uk">Імплементатор</span></button>
+      <button role="tab" id="tab-review" aria-controls="review" aria-selected="false" tabindex="-1"><span data-l="en">Reviews</span><span data-l="uk">Ревʼю</span></button>
+      <button role="tab" id="tab-models" aria-controls="models" aria-selected="false" tabindex="-1"><span data-l="en">Models</span><span data-l="uk">Моделі</span></button>
+      <button role="tab" id="tab-skills" aria-controls="skills" aria-selected="false" tabindex="-1"><span data-l="en">All skills</span><span data-l="uk">Усі скіли</span></button>
+      <button role="tab" id="tab-install" aria-controls="install" aria-selected="false" tabindex="-1"><span data-l="en">Install</span><span data-l="uk">Встановлення</span></button>
+    </div>
+  </header>
+
+  <!-- ============================== OVERVIEW ============================== -->
+  <div class="panel" id="overview" role="tabpanel" aria-labelledby="tab-overview">
+    <section>
+      <div class="stage-head"><h2><span data-l="en">The idea in one minute</span><span data-l="uk">Ідея за одну хвилину</span></h2></div>
+      <div class="box">
+        <ul>
+          <li><span data-l="en">Each stage of the work has its own skill: plan, implement, review, commit.</span><span data-l="uk">Кожен етап роботи має свій скіл: план, імплементація, ревʼю, коміт.</span></li>
+          <li><span data-l="en">A short phrase in chat starts a skill, for example «составь план» or «сделай ревью».</span><span data-l="uk">Коротка фраза в чаті запускає скіл, наприклад «составь план» або «сделай ревью».</span></li>
+          <li><span data-l="en">Before you see a plan or code, separate agents check it. The skill corrects what they find.</span><span data-l="uk">До того як ви побачите план або код, окремі агенти його перевіряють. Скіл виправляє те, що вони знайшли.</span></li>
+          <li><span data-l="en">You decide only at fixed points: you approve the plan, confirm fixes and allow the commit.</span><span data-l="uk">Ви вирішуєте лише в чітких точках: схвалюєте план, підтверджуєте правки і дозволяєте коміт.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">The path of one task</span><span data-l="uk">Шлях однієї задачі</span></h2></div>
+      <div class="flow">
+        <div><span class="n">1</span><b><span data-l="en">Plan</span><span data-l="uk">План</span></b><span><span data-l="en"><code>make-plan</code> scouts the code, writes the plan and reviews it.</span><span data-l="uk"><code>make-plan</code> вивчає код, пише план і робить його ревʼю.</span></span></div>
+        <div class="you"><span class="n">2 · <span data-l="en">you</span><span data-l="uk">ви</span></span><b><span data-l="en">Read the page</span><span data-l="uk">Читаєте сторінку</span></b><span><span data-l="en">You comment or pick options. The agent edits the plan.</span><span data-l="uk">Ви коментуєте або обираєте варіанти. Агент править план.</span></span></div>
+        <div><span class="n">3</span><b><span data-l="en">Code</span><span data-l="uk">Код</span></b><span><span data-l="en"><code>implement-plan</code> writes the code in a new session.</span><span data-l="uk"><code>implement-plan</code> пише код у новій сесії.</span></span></div>
+        <div><span class="n">4</span><b><span data-l="en">Checks</span><span data-l="uk">Перевірки</span></b><span><span data-l="en">Format, analyze, tests until they are clean.</span><span data-l="uk">Формат, аналіз, тести — доки все чисто.</span></span></div>
+        <div><span class="n">5</span><b><span data-l="en">Review</span><span data-l="uk">Ревʼю</span></b><span><span data-l="en">A reviewer agent reads the diff. The skill fixes the findings.</span><span data-l="uk">Агент-рецензент читає дифф. Скіл виправляє зауваження.</span></span></div>
+        <div class="you"><span class="n">6 · <span data-l="en">you</span><span data-l="uk">ви</span></span><b><span data-l="en">Commit</span><span data-l="uk">Коміт</span></b><span><span data-l="en">You say yes. <code>commit-changes</code> splits the commits.</span><span data-l="uk">Ви кажете «так». <code>commit-changes</code> ділить коміти.</span></span></div>
+      </div>
+      <div class="legend"><span class="tag you"><span data-l="en">you</span><span data-l="uk">ви</span></span><span data-l="en">a step that waits for your decision</span><span data-l="uk">крок, що чекає вашого рішення</span></div>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">What is checked before you see it</span><span data-l="uk">Що перевірено до того, як ви це побачите</span></h2></div>
+      <div class="two-col">
+        <div class="col">
+          <span class="h"><span data-l="en">The plan</span><span data-l="uk">План</span></span>
+          <ol>
+            <li><span data-l="en">A script checks the plan format. The agent fixes errors and runs it again, up to 3 times.</span><span data-l="uk">Скрипт перевіряє формат плану. Агент виправляє помилки і запускає знову, до 3 разів.</span></li>
+            <li><span data-l="en">A text check makes the reader page plain and complete.</span><span data-l="uk">Перевірка тексту робить сторінку для читача простою і повною.</span></li>
+            <li><span data-l="en">Two reviewer agents read the plan and the page in a fresh context.</span><span data-l="uk">Два агенти-рецензенти читають план і сторінку в чистому контексті.</span></li>
+            <li><span data-l="en">The skill checks each finding against the code and drops false ones.</span><span data-l="uk">Скіл звіряє кожне зауваження з кодом і відкидає хибні.</span></li>
+            <li><span data-l="en">One round of fixes for serious findings, then the format check again.</span><span data-l="uk">Один раунд правок для серйозних зауважень, потім знову перевірка формату.</span></li>
+          </ol>
+          <span class="end"><span data-l="en">→ you get a page with the plan and open questions</span><span data-l="uk">→ ви отримуєте сторінку з планом і відкритими питаннями</span></span>
+        </div>
+        <div class="col">
+          <span class="h"><span data-l="en">The code</span><span data-l="uk">Код</span></span>
+          <ol>
+            <li><span data-l="en">Format, analyze and tests run until they are clean.</span><span data-l="uk">Формат, аналіз і тести запускаються, доки все не стане чистим.</span></li>
+            <li><span data-l="en">Each new test must fail on the code without the change.</span><span data-l="uk">Кожен новий тест має падати на коді без зміни.</span></li>
+            <li><span data-l="en">The agent deletes comments that the comment rule does not allow. A script checks the Dartdoc twice.</span><span data-l="uk">Агент видаляє коментарі, які не дозволяє правило коментарів. Скрипт перевіряє Dartdoc двічі.</span></li>
+            <li><span data-l="en">A reviewer agent reads the whole diff and compares it with the plan.</span><span data-l="uk">Агент-рецензент читає весь дифф і звіряє його з планом.</span></li>
+            <li><span data-l="en">The skill fixes every true finding. One more review checks only the fixes.</span><span data-l="uk">Скіл виправляє кожне справжнє зауваження. Ще одне ревʼю перевіряє лише правки.</span></li>
+          </ol>
+          <span class="end"><span data-l="en">→ you get a report and an offer to commit</span><span data-l="uk">→ ви отримуєте звіт і пропозицію закомітити</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">Every loop has a fixed end</span><span data-l="uk">Кожен цикл має чітке завершення</span></h2></div>
+      <div class="callout">
+        <span data-l="en"><b>Why.</b> A reviewer agent almost always finds something. A loop "until the reviewer approves" can run forever. So each loop stops at a cap or at a green command. What remains goes to you as a list.</span>
+        <span data-l="uk"><b>Чому.</b> Агент-рецензент майже завжди щось знаходить. Цикл «доки рецензент не схвалить» може тривати вічно. Тому кожен цикл зупиняється на ліміті або на зеленій команді. Решта йде вам списком.</span>
+      </div>
+      <div class="box">
+        <table class="stack">
+          <tr><th><span data-l="en">Loop</span><span data-l="uk">Цикл</span></th><th><span data-l="en">Ends when</span><span data-l="uk">Завершується, коли</span></th></tr>
+          <tr><td><span data-l="en">Plan format check</span><span data-l="uk">Перевірка формату плану</span></td><td><span data-l="en">The script exits 0. After 3 failed runs the skill stops and reports the errors.</span><span data-l="uk">Скрипт повертає 0. Після 3 невдалих запусків скіл зупиняється і показує помилки.</span></td></tr>
+          <tr><td><span data-l="en">Plan review</span><span data-l="uk">Ревʼю плану</span></td><td><span data-l="en">One round of fixes. Minor findings go to you.</span><span data-l="uk">Один раунд правок. Дрібні зауваження йдуть вам.</span></td></tr>
+          <tr><td><span data-l="en">Your comments on the plan</span><span data-l="uk">Ваші коментарі до плану</span></td><td><span data-l="en">You submit the review with no open comments.</span><span data-l="uk">Ви надсилаєте ревʼю без відкритих коментарів.</span></td></tr>
+          <tr><td><span data-l="en">Code checks</span><span data-l="uk">Перевірки коду</span></td><td><span data-l="en">Format, analyze and tests are clean.</span><span data-l="uk">Формат, аналіз і тести чисті.</span></td></tr>
+          <tr><td><span data-l="en">Code review</span><span data-l="uk">Ревʼю коду</span></td><td><span data-l="en">One review, one round of fixes, one re-review of the fixes. No third round.</span><span data-l="uk">Одне ревʼю, один раунд правок, одне повторне ревʼю правок. Третього раунду немає.</span></td></tr>
+          <tr><td><span data-l="en">PR review rounds</span><span data-l="uk">Раунди ревʼю PR</span></td><td><span data-l="en">The findings move from app defects to document or tool defects. Then the rest goes to you as a list.</span><span data-l="uk">Зауваження переходять від дефектів застосунку до дефектів документа чи інструментів. Тоді решта йде вам списком.</span></td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">Words used on this page</span><span data-l="uk">Слова на цій сторінці</span></h2></div>
+      <div class="box">
+        <table>
+          <tr><td><b><span data-l="en">Skill</span><span data-l="uk">Скіл</span></b></td><td><span data-l="en">A written procedure the agent follows. A phrase in chat or a slash command starts it.</span><span data-l="uk">Записана процедура, яку виконує агент. Її запускає фраза в чаті або слеш-команда.</span></td></tr>
+          <tr><td><b><span data-l="en">Subagent</span><span data-l="uk">Субагент</span></b></td><td><span data-l="en">A separate agent with its own empty context. It does one job and returns a short answer.</span><span data-l="uk">Окремий агент зі своїм порожнім контекстом. Він робить одну роботу і повертає коротку відповідь.</span></td></tr>
+          <tr><td><b><span data-l="en">Main session</span><span data-l="uk">Основна сесія</span></b></td><td><span data-l="en">The chat where you talk to the agent. It starts subagents and checks what they return.</span><span data-l="uk">Чат, де ви говорите з агентом. Вона запускає субагентів і перевіряє, що вони повернули.</span></td></tr>
+          <tr><td><b><span data-l="en">Scout</span><span data-l="uk">Скаут</span></b></td><td><span data-l="en">A read-only subagent. It finds the closest example in the project and every place a change must touch.</span><span data-l="uk">Субагент лише для читання. Він знаходить найближчий приклад у проєкті і всі місця, яких має торкнутися зміна.</span></td></tr>
+          <tr><td><b><span data-l="en">Worker</span><span data-l="uk">Воркер</span></b></td><td><span data-l="en">A subagent that edits code by an exact brief. It makes no design choice.</span><span data-l="uk">Субагент, який правит код за точним завданням. Він не приймає рішень щодо дизайну.</span></td></tr>
+          <tr><td><b><span data-l="en">Reviewer</span><span data-l="uk">Рецензент</span></b></td><td><span data-l="en">A read-only subagent. It returns a verdict and findings, each with <code>file:line</code> and a fix.</span><span data-l="uk">Субагент лише для читання. Він повертає вердикт і зауваження, кожне з <code>file:line</code> і правкою.</span></td></tr>
+          <tr><td><b><span data-l="en">Finding</span><span data-l="uk">Зауваження</span></b></td><td><span data-l="en">One problem a reviewer found. 🔴 Blocking · 🟡 Significant · 🔵 Minor.</span><span data-l="uk">Одна проблема, яку знайшов рецензент. 🔴 Блокує · 🟡 Суттєве · 🔵 Дрібне.</span></td></tr>
+          <tr><td><b><span data-l="en">Verdict</span><span data-l="uk">Вердикт</span></b></td><td><span data-l="en">The first line of a review: Approve, Approve with minor changes, or Needs revision.</span><span data-l="uk">Перший рядок ревʼю: Approve, Approve with minor changes або Needs revision.</span></td></tr>
+          <tr><td><b><span data-l="en">Gate</span><span data-l="uk">Гейт</span></b></td><td><span data-l="en">A script check that must exit 0 before the next step.</span><span data-l="uk">Перевірка скриптом, яка має повернути 0 перед наступним кроком.</span></td></tr>
+          <tr><td><b><span data-l="en">Brief page</span><span data-l="uk">Сторінка брифу</span></b></td><td><span data-l="en">The plan for a human: a diagram, plain sections and questions with options. You read only this page.</span><span data-l="uk">План для людини: схема, прості розділи і питання з варіантами. Ви читаєте лише цю сторінку.</span></td></tr>
+          <tr><td><b><span data-l="en">Lane</span><span data-l="uk">Смуга (lane)</span></b></td><td><span data-l="en">The risk class of a plan: <code>contained</code>, <code>wide</code> or <code>closed</code>. It sets the depth of the plan review.</span><span data-l="uk">Клас ризику плану: <code>contained</code>, <code>wide</code> або <code>closed</code>. Він задає глибину ревʼю плану.</span></td></tr>
+          <tr><td><b><span data-l="en">Snapshot</span><span data-l="uk">Знімок</span></b></td><td><span data-l="en">A saved state of the code before fixes. The re-review reads only the diff from this state.</span><span data-l="uk">Збережений стан коду перед правками. Повторне ревʼю читає лише дифф від цього стану.</span></td></tr>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================== PLANNER ============================== -->
+  <div class="panel" id="plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+    <section>
+      <div class="stage-head"><h2><code>make-plan</code></h2><span class="tag"><span data-l="en">planner</span><span data-l="uk">планувальник</span></span></div>
+      <div class="box">
+        <p><span data-l="en">You describe a task. The skill studies the project, writes a plan and checks it with reviewer agents. Then it opens a page in the browser. On the page you read the plan, comment and pick options. The skill edits the plan from your comments until you start the implementation.</span><span data-l="uk">Ви описуєте задачу. Скіл вивчає проєкт, пише план і перевіряє його агентами-рецензентами. Потім він відкриває сторінку в браузері. На сторінці ви читаєте план, коментуєте й обираєте варіанти. Скіл править план за вашими коментарями, доки ви не запустите імплементацію.</span></p>
+        <p class="phr"><span data-l="en">Start phrases:</span><span data-l="uk">Фрази для запуску:</span> <code>составь план …</code> <code>спланируй …</code> <code>добавь в план …</code> <code>доработай план</code></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">What you get</span><span data-l="uk">Що ви отримуєте</span></h2></div>
+      <div class="box">
+        <table>
+          <tr><td><code>plan/&lt;name&gt;/plan.md</code></td><td><span data-l="en">The plan for the agent: steps, each with the exact change, a check and the evidence <code>file:line</code>.</span><span data-l="uk">План для агента: кроки, кожен з точною зміною, перевіркою і доказами <code>file:line</code>.</span></td></tr>
+          <tr><td><code>brief.json</code> → <code>plan.html</code></td><td><span data-l="en">The page for you: the idea in a few sentences, one overall diagram, sections in plain words, questions with option buttons.</span><span data-l="uk">Сторінка для вас: ідея в кількох реченнях, одна загальна схема, розділи простими словами, питання з кнопками варіантів.</span></td></tr>
+          <tr><td><code>comments.md</code></td><td><span data-l="en">Your comments and option picks. The page saves each one at once.</span><span data-l="uk">Ваші коментарі й вибрані варіанти. Сторінка зберігає кожен одразу.</span></td></tr>
+          <tr><td><code>open-plan.command</code></td><td><span data-l="en">Opens the page again after you closed it. Double-click it.</span><span data-l="uk">Знову відкриває сторінку, якщо ви її закрили. Двічі клацніть по ньому.</span></td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">How it works</span><span data-l="uk">Як це працює</span></h2></div>
+      <ol class="steps">
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Intake</span><span data-l="uk">Прийом</span></p><p><span data-l="en">The skill finds the project folder and reads <code>plan/&lt;name&gt;/inputs/</code>, if it exists. Without inputs, your task text is the only input.</span><span data-l="uk">Скіл знаходить папку проєкту і читає <code>plan/&lt;name&gt;/inputs/</code>, якщо вона є. Без неї єдине джерело — текст вашої задачі.</span></p></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Extract requirements</span><span data-l="uk">Витяг вимог</span></p><p><span data-l="en">Only when the inputs hold screenshots, text or links. One agent turns them into at most 10 lines of requirements.</span><span data-l="uk">Лише коли у вхідних даних є скриншоти, текст або посилання. Один агент перетворює їх на не більше ніж 10 рядків вимог.</span></p></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Scout the code, and the contract in parallel</span><span data-l="uk">Розвідка коду і контракт паралельно</span></p><p><span data-l="en">1–2 scouts find, with <code>file:line</code>: the closest example to copy, helpers to reuse, the names used in this layer, every call site of a changed API and every place the project rules say must change too. With a backend input, the skill also writes a backend contract and its diagram.</span><span data-l="uk">1–2 скаути знаходять, з <code>file:line</code>: найближчий приклад для копіювання, хелпери для повторного використання, імена цього шару, кожен виклик зміненого API і кожне місце, яке за правилами проєкту теж має змінитися. Якщо є вхідні дані від бекенду, скіл також пише бекенд-контракт і його схему.</span></p></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Draft</span><span data-l="uk">Чернетка</span></p><p><span data-l="en">The skill writes <code>plan.md</code> and <code>brief.json</code>. It sets the lane: <code>contained</code>, <code>wide</code> or <code>closed</code>.</span><span data-l="uk">Скіл пише <code>plan.md</code> і <code>brief.json</code>. Він задає смугу: <code>contained</code>, <code>wide</code> або <code>closed</code>.</span></p></div></li>
+        <li class="step has-loop"><div class="body"><p class="t"><span data-l="en">Gate</span><span data-l="uk">Гейт</span> <span class="tag loop"><span data-l="en">loop A</span><span data-l="uk">цикл A</span></span></p><p><span data-l="en">A script checks the plan format, the page and the contract. A second script checks the page text for the reader.</span><span data-l="uk">Скрипт перевіряє формат плану, сторінку і контракт. Другий скрипт перевіряє текст сторінки для читача.</span></p></div></li>
+        <li class="step has-loop"><div class="body"><p class="t"><span data-l="en">Review</span><span data-l="uk">Ревʼю</span> <span class="tag loop"><span data-l="en">loop B</span><span data-l="uk">цикл B</span></span></p><p><span data-l="en">Reviewer agents read the plan and the page in a fresh context. The depth depends on the lane.</span><span data-l="uk">Агенти-рецензенти читають план і сторінку в чистому контексті. Глибина залежить від смуги.</span></p></div></li>
+        <li class="step has-loop"><div class="body"><p class="t"><span data-l="en">Correct</span><span data-l="uk">Виправлення</span></p><p><span data-l="en">The skill fixes Blocking and Significant findings in the flagged steps only. Then it runs the gate again.</span><span data-l="uk">Скіл виправляє зауваження 🔴 і 🟡 лише в позначених кроках. Потім знову запускає гейт.</span></p></div></li>
+        <li class="step you has-loop"><div class="body"><p class="t"><span data-l="en">Render and your review</span><span data-l="uk">Сторінка і ваше ревʼю</span> <span class="tag loop"><span data-l="en">loop C</span><span data-l="uk">цикл C</span></span> <span class="tag you"><span data-l="en">you</span><span data-l="uk">ви</span></span></p><p><span data-l="en">The skill builds <code>plan.html</code> and opens it from a small local server. You comment until the plan is right.</span><span data-l="uk">Скіл збирає <code>plan.html</code> і відкриває її з невеликого локального сервера. Ви коментуєте, доки план не стане правильним.</span></p></div></li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">The three loops</span><span data-l="uk">Три цикли</span></h2></div>
+      <div class="loopbox">
+        <div class="lh"><span class="tag loop">A</span><b><span data-l="en">Gate: the format is correct</span><span data-l="uk">Гейт: формат правильний</span></b></div>
+        <div class="ring"><span class="nd"><code>plan_tool.py check</code></span><span class="ar">→</span><span class="nd"><code>clarify.py check</code></span><span class="ar">→</span><span class="nd"><span data-l="en">fix each reported line</span><span data-l="uk">виправити кожен рядок зі звіту</span></span><span class="back">↺</span></div>
+        <div class="exit"><span class="k"><span data-l="en">exit</span><span data-l="uk">вихід</span></span><span><span data-l="en">both checks pass</span><span data-l="uk">обидві перевірки пройдено</span></span><span class="k"><span data-l="en">cap</span><span data-l="uk">ліміт</span></span><span><span data-l="en">3 failed runs → the skill stops and shows you the errors</span><span data-l="uk">3 невдалі запуски → скіл зупиняється і показує вам помилки</span></span></div>
+      </div>
+      <div class="loopbox">
+        <div class="lh"><span class="tag loop">B</span><b><span data-l="en">Review and correct: the plan is sound</span><span data-l="uk">Ревʼю і виправлення: план надійний</span></b></div>
+        <div class="ring"><span class="nd"><code>plan-reviewer</code> ∥ <code>visual-reviewer</code></span><span class="ar">→</span><span class="nd"><span data-l="en">check each finding against the code</span><span data-l="uk">звірити кожне зауваження з кодом</span></span><span class="ar">→</span><span class="nd"><span data-l="en">drop false findings</span><span data-l="uk">відкинути хибні</span></span><span class="ar">→</span><span class="nd"><span data-l="en">fix 🔴 🟡</span><span data-l="uk">виправити 🔴 🟡</span></span><span class="ar">→</span><span class="nd"><span data-l="en">gate again</span><span data-l="uk">знову гейт</span></span></div>
+        <div class="exit"><span class="k"><span data-l="en">cap</span><span data-l="uk">ліміт</span></span><span><span data-l="en">one round of fixes</span><span data-l="uk">один раунд правок</span></span><span class="k"><span data-l="en">rest</span><span data-l="uk">решта</span></span><span><span data-l="en">🔵 Minor findings go to the report. You decide on them.</span><span data-l="uk">🔵 Дрібні зауваження йдуть у звіт. Рішення за вами.</span></span></div>
+      </div>
+      <div class="loopbox">
+        <div class="lh"><span class="tag loop">C</span><b><span data-l="en">Your review: the plan is what you want</span><span data-l="uk">Ваше ревʼю: план такий, як ви хочете</span></b></div>
+        <div class="ring"><span class="nd you"><span data-l="en">you comment, pick options</span><span data-l="uk">ви коментуєте, обираєте варіанти</span></span><span class="ar">→</span><span class="nd you"><span data-l="en">«Отправить ревью»</span><span data-l="uk">«Отправить ревью»</span></span><span class="ar">→</span><span class="nd"><span data-l="en">agent edits only the spots you marked</span><span data-l="uk">агент править лише позначені місця</span></span><span class="ar">→</span><span class="nd"><span data-l="en">gate, render</span><span data-l="uk">гейт, сторінка</span></span><span class="ar">→</span><span class="nd"><span data-l="en">page reloads</span><span data-l="uk">сторінка оновлюється</span></span><span class="back">↺</span></div>
+        <div class="exit"><span class="k"><span data-l="en">exit</span><span data-l="uk">вихід</span></span><span><span data-l="en">you submit with no open comments → the button becomes «Имплементировать план»</span><span data-l="uk">ви надсилаєте без відкритих коментарів → кнопка стає «Имплементировать план»</span></span></div>
+      </div>
+      <details class="explain">
+        <summary><span data-l="en">Details of your review</span><span data-l="uk">Деталі вашого ревʼю</span></summary>
+        <div>
+          <ul>
+            <li><span data-l="en">Each comment and option pick goes to <code>comments.md</code> at once. You can edit or delete an open comment before you submit.</span><span data-l="uk">Кожен коментар і вибір варіанта одразу потрапляє в <code>comments.md</code>. Відкритий коментар можна змінити або видалити до надсилання.</span></li>
+            <li><span data-l="en">While the agent edits, the page shows «Агент правит план…». It reloads on every change of the plan, the page or the comments.</span><span data-l="uk">Поки агент править, сторінка показує «Агент правит план…». Вона оновлюється при кожній зміні плану, сторінки чи коментарів.</span></li>
+            <li><span data-l="en">The agent marks each comment as done and adds a reply: what changed.</span><span data-l="uk">Агент позначає кожен коментар виконаним і додає відповідь: що змінилося.</span></li>
+            <li><span data-l="en">An option pick on a question is your answer. The agent applies it and removes the question.</span><span data-l="uk">Вибір варіанта в питанні — ваша відповідь. Агент застосовує її і прибирає питання.</span></li>
+            <li><span data-l="en">On macOS you can dictate a comment. The speech becomes text on the device.</span><span data-l="uk">На macOS коментар можна надиктувати. Мова перетворюється на текст на самому пристрої.</span></li>
+            <li><span data-l="en">«Имплементировать план» starts a new session with <code>implement-plan</code>. The planning session never writes code.</span><span data-l="uk">«Имплементировать план» запускає нову сесію з <code>implement-plan</code>. Сесія планування ніколи не пише код.</span></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">Review depth by lane</span><span data-l="uk">Глибина ревʼю за смугою</span></h2></div>
+      <div class="box">
+        <table>
+          <tr><td><code>contained</code></td><td><span data-l="en">The main session reviews the plan itself: one pass by the criteria of both reviewers.</span><span data-l="uk">Основна сесія сама робить ревʼю плану: один прохід за критеріями обох рецензентів.</span></td></tr>
+          <tr><td><code>wide</code> <span class="small"><span data-l="en">(default)</span><span data-l="uk">(типово)</span></span></td><td><span data-l="en"><code>plan-reviewer</code> and <code>visual-reviewer</code> run in parallel, each in a fresh context.</span><span data-l="uk"><code>plan-reviewer</code> і <code>visual-reviewer</code> працюють паралельно, кожен у чистому контексті.</span></td></tr>
+          <tr><td><code>closed</code></td><td><span data-l="en">As <code>wide</code>. The plan reviewer also checks rollback, data loss, the auth session, environment and signing, and release impact.</span><span data-l="uk">Як <code>wide</code>. Рецензент плану також перевіряє відкат, втрату даних, сесію авторизації, оточення й підпис, вплив на реліз.</span></td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">What the reviewers check</span><span data-l="uk">Що перевіряють рецензенти</span></h2></div>
+      <div class="cards two">
+        <div class="box">
+          <span class="tag"><code>plan-reviewer</code></span>
+          <ul>
+            <li><span data-l="en">Simplicity: is there a simpler way?</span><span data-l="uk">Простота: чи є простіший шлях?</span></li>
+            <li><span data-l="en">Requirements: each requirement has a step, each step has a requirement.</span><span data-l="uk">Вимоги: кожна вимога має крок, кожен крок має вимогу.</span></li>
+            <li><span data-l="en">Consistency and architecture: the plan follows the project's own examples.</span><span data-l="uk">Узгодженість і архітектура: план іде за власними прикладами проєкту.</span></li>
+            <li><span data-l="en">Duplication: an existing helper already does it.</span><span data-l="uk">Дублювання: наявний хелпер уже це робить.</span></li>
+            <li><span data-l="en">Risks and assumptions: each claim about runtime behaviour has evidence.</span><span data-l="uk">Ризики й припущення: кожне твердження про поведінку під час роботи має доказ.</span></li>
+          </ul>
+        </div>
+        <div class="box">
+          <span class="tag"><code>visual-reviewer</code></span>
+          <ul>
+            <li><span data-l="en">Reads only the page, as a person who has not seen the code.</span><span data-l="uk">Читає лише сторінку, як людина, що не бачила коду.</span></li>
+            <li><span data-l="en">The overall diagram alone tells the whole change.</span><span data-l="uk">Одна загальна схема передає всю зміну.</span></li>
+            <li><span data-l="en">Each section's diagram adds something new.</span><span data-l="uk">Схема кожного розділу додає щось нове.</span></li>
+            <li><span data-l="en">Every fact of the plan is on the page once. Nothing is invented.</span><span data-l="uk">Кожен факт плану є на сторінці один раз. Нічого не вигадано.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">Rules the planner keeps</span><span data-l="uk">Правила, яких дотримується планувальник</span></h2></div>
+      <div class="box">
+        <ul>
+          <li><span data-l="en">An assumption without evidence is a blocker. The planner checks it now or marks the plan as blocked.</span><span data-l="uk">Припущення без доказу — блокер. Планувальник перевіряє його одразу або позначає план заблокованим.</span></li>
+          <li><span data-l="en">A ticket, a design or a backend contract decides what happens. The project decides how the code does it.</span><span data-l="uk">Тікет, дизайн чи бекенд-контракт вирішує, що відбувається. Проєкт вирішує, як це робить код.</span></li>
+          <li><span data-l="en">A plan has stages only when it has several independent parts with their own checks. A worktree is asked only then.</span><span data-l="uk">План має етапи лише тоді, коли в ньому є кілька незалежних частин із власними перевірками. Лише тоді скіл питає про worktree.</span></li>
+          <li><span data-l="en">A question to you has 2–3 options, a recommendation and one example. A script checks its text first.</span><span data-l="uk">Питання до вас має 2–3 варіанти, рекомендацію і один приклад. Скрипт спершу перевіряє його текст.</span></li>
+          <li><span data-l="en">At most 3 agents on the longest path: extractor → scout → reviewers.</span><span data-l="uk">Не більше 3 агентів на найдовшому шляху: екстрактор → скаут → рецензенти.</span></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================== IMPLEMENTER ============================== -->
+  <div class="panel" id="implement" role="tabpanel" aria-labelledby="tab-implement" hidden>
+    <section>
+      <div class="stage-head"><h2><code>implement-plan</code></h2><span class="tag"><span data-l="en">implementer</span><span data-l="uk">імплементатор</span></span></div>
+      <div class="box">
+        <p><span data-l="en">The skill writes the code of a plan in a new session. It runs the checks, gets a review of the whole diff and fixes the findings. Then it reports and offers to commit.</span><span data-l="uk">Скіл пише код за планом у новій сесії. Він запускає перевірки, отримує ревʼю всього диффу і виправляє зауваження. Потім звітує і пропонує закомітити.</span></p>
+        <p class="phr"><span data-l="en">Start phrases:</span><span data-l="uk">Фрази для запуску:</span> <code>имплементируй план plan/&lt;name&gt;</code> <code>запусти этап 2</code> <span data-l="en">or the button on the plan page</span><span data-l="uk">або кнопка на сторінці плану</span></p>
+      </div>
+      <div class="callout warn"><span data-l="en"><b>Always a new session.</b> If this chat wrote the plan, the skill does not implement here. It starts a new session with a fresh context.</span><span data-l="uk"><b>Завжди нова сесія.</b> Якщо план написав цей чат, скіл не імплементує тут. Він запускає нову сесію з чистим контекстом.</span></div>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">How it works</span><span data-l="uk">Як це працює</span></h2></div>
+      <ol class="steps">
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Read the plan</span><span data-l="uk">Читання плану</span></p><p><span data-l="en">You can name one step or one stage. A stage waits until the stages it depends on are done.</span><span data-l="uk">Можна назвати один крок або один етап. Етап чекає, доки не завершено етапи, від яких він залежить.</span></p></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Worktree</span><span data-l="uk">Worktree</span></p><p><span data-l="en">When the plan names a worktree, the skill creates it. A script copies ignored files, installs the SDK, packages and pods.</span><span data-l="uk">Коли план називає worktree, скіл його створює. Скрипт копіює ігноровані файли, встановлює SDK, пакети й pods.</span></p></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Drift check</span><span data-l="uk">Перевірка розходження</span></p><p><span data-l="en">The files the plan names must still exist. The skill compares the plan's base commit with HEAD and flags differences.</span><span data-l="uk">Файли з плану мають існувати. Скіл порівнює базовий коміт плану з HEAD і позначає розбіжності.</span></p></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Implement by workers</span><span data-l="uk">Реалізація воркерами</span></p><p><span data-l="en">The main session splits the steps into at most 4 chunks. Steps that edit the same files go together. A fresh worker gets each chunk and replies in at most 15 lines.</span><span data-l="uk">Основна сесія ділить кроки щонайбільше на 4 частини. Кроки, що правлять ті самі файли, йдуть разом. Кожну частину отримує новий воркер і відповідає щонайбільше 15 рядками.</span></p></div></li>
+        <li class="step has-loop"><div class="body"><p class="t"><span data-l="en">Verify</span><span data-l="uk">Перевірка</span> <span class="tag loop"><span data-l="en">loop A</span><span data-l="uk">цикл A</span></span></p><p><span data-l="en">The project lint skill, or format + analyze + tests, until clean. Then the agent deletes comments that the comment rule does not allow.</span><span data-l="uk">Лінт-скіл проєкту або формат + аналіз + тести, доки все не чисто. Потім агент видаляє коментарі, яких не дозволяє правило коментарів.</span></p></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Dartdoc check</span><span data-l="uk">Перевірка Dartdoc</span></p><p><span data-l="en">A script checks the doc comments on the changed lines. The agent fixes each hint and runs the script a second time.</span><span data-l="uk">Скрипт перевіряє doc-коментарі на змінених рядках. Агент виправляє кожну підказку і запускає скрипт удруге.</span></p></div></li>
+        <li class="step has-loop"><div class="body"><p class="t"><span data-l="en">Review, fix, re-review</span><span data-l="uk">Ревʼю, правки, повторне ревʼю</span> <span class="tag loop"><span data-l="en">loop B</span><span data-l="uk">цикл B</span></span></p><p><span data-l="en"><code>code-reviewer</code> reads the whole diff from the plan's base commit and checks it against the plan.</span><span data-l="uk"><code>code-reviewer</code> читає весь дифф від базового коміту плану і звіряє його з планом.</span></p></div></li>
+        <li class="step you"><div class="body"><p class="t"><span data-l="en">Report</span><span data-l="uk">Звіт</span> <span class="tag you"><span data-l="en">you</span><span data-l="uk">ви</span></span></p><p><span data-l="en">What works now, the check result, the reviewer verdict, blockers. Then one offer to commit. The skill never commits without your yes.</span><span data-l="uk">Що тепер працює, результат перевірки, вердикт рецензента, блокери. Потім одна пропозиція закомітити. Скіл ніколи не комітить без вашого «так».</span></p></div></li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">The two loops</span><span data-l="uk">Два цикли</span></h2></div>
+      <div class="loopbox">
+        <div class="lh"><span class="tag loop">A</span><b><span data-l="en">Verify: the code is clean</span><span data-l="uk">Перевірка: код чистий</span></b></div>
+        <div class="ring"><span class="nd"><span data-l="en">format</span><span data-l="uk">формат</span></span><span class="ar">→</span><span class="nd"><span data-l="en">analyze</span><span data-l="uk">аналіз</span></span><span class="ar">→</span><span class="nd"><span data-l="en">tests</span><span data-l="uk">тести</span></span><span class="ar">→</span><span class="nd"><span data-l="en">fix</span><span data-l="uk">виправити</span></span><span class="back">↺</span></div>
+        <div class="exit"><span class="k"><span data-l="en">exit</span><span data-l="uk">вихід</span></span><span><span data-l="en">all clean</span><span data-l="uk">усе чисто</span></span><span class="k"><span data-l="en">tests</span><span data-l="uk">тести</span></span><span><span data-l="en">each new test runs once on the code without the change and must fail. The failure path that the requirements name has its own test.</span><span data-l="uk">кожен новий тест один раз запускається на коді без зміни і має впасти. Шлях помилки, який називають вимоги, має власний тест.</span></span></div>
+      </div>
+      <div class="loopbox">
+        <div class="lh"><span class="tag loop">B</span><b><span data-l="en">Review: the diff is right</span><span data-l="uk">Ревʼю: дифф правильний</span></b></div>
+        <div class="ring"><span class="nd"><code>code-reviewer</code></span><span class="ar">→</span><span class="nd"><span data-l="en">check each finding against the code</span><span data-l="uk">звірити кожне зауваження з кодом</span></span><span class="ar">→</span><span class="nd"><span data-l="en">snapshot</span><span data-l="uk">знімок</span></span><span class="ar">→</span><span class="nd"><span data-l="en">fix all, 🔵 Minor too</span><span data-l="uk">виправити все, 🔵 теж</span></span><span class="ar">→</span><span class="nd"><span data-l="en">4 checks per fix</span><span data-l="uk">4 перевірки на правку</span></span><span class="ar">→</span><span class="nd"><span data-l="en">one re-review of the fixes</span><span data-l="uk">одне повторне ревʼю правок</span></span></div>
+        <div class="exit"><span class="k"><span data-l="en">cap</span><span data-l="uk">ліміт</span></span><span><span data-l="en">one re-review, 🔴 and 🟡 only. The skill fixes what it finds. No third round.</span><span data-l="uk">одне повторне ревʼю, лише 🔴 і 🟡. Скіл виправляє знайдене. Третього раунду немає.</span></span></div>
+      </div>
+      <details class="explain">
+        <summary><span data-l="en">The 4 checks of each fix</span><span data-l="uk">4 перевірки кожної правки</span></summary>
+        <div>
+          <ol>
+            <li><span data-l="en">A fixed or new test fails when the fix is reverted.</span><span data-l="uk">Виправлений чи новий тест падає, коли правку відкотити.</span></li>
+            <li><span data-l="en">A fact on a changed doc line matches the code it names.</span><span data-l="uk">Факт у зміненому рядку документації відповідає коду, який він називає.</span></li>
+            <li><span data-l="en"><code>clarify.py check --dart --strict</code> exits 0 on the diff from the snapshot.</span><span data-l="uk"><code>clarify.py check --dart --strict</code> повертає 0 на диффі від знімка.</span></li>
+            <li><span data-l="en">A new helper, widget or style has no match in the project. The agent searches before it writes one.</span><span data-l="uk">Новий хелпер, віджет чи стиль не має аналога в проєкті. Агент шукає, перш ніж його написати.</span></li>
+          </ol>
+          <p class="small"><span data-l="en">A fix that changes behaviour gets a test. A fix of docs, comments, names, format or a moved file gets no test.</span><span data-l="uk">Правка, що змінює поведінку, отримує тест. Правка документації, коментарів, імен, формату чи переміщення файла тесту не отримує.</span></p>
+        </div>
+      </details>
+      <details class="explain">
+        <summary><span data-l="en">Review depth and fix workers</span><span data-l="uk">Глибина ревʼю і воркери правок</span></summary>
+        <div>
+          <ul>
+            <li><span data-l="en">25 or fewer non-generated files: one reviewer agent.</span><span data-l="uk">25 або менше незгенерованих файлів: один агент-рецензент.</span></li>
+            <li><span data-l="en">More than 25: one agent per layer of the project, then one agent over the whole range.</span><span data-l="uk">Більше 25: один агент на кожен шар проєкту, потім один агент на весь діапазон.</span></li>
+            <li><span data-l="en">The reviewer also checks plan compliance: every step is done, nothing is added beyond the plan.</span><span data-l="uk">Рецензент також перевіряє відповідність плану: кожен крок виконано, нічого понад план не додано.</span></li>
+            <li><span data-l="en">The main session fixes the findings itself. Up to 4 fix workers start only when there are more findings than it fixes itself.</span><span data-l="uk">Основна сесія виправляє зауваження сама. До 4 воркерів правок стартують лише тоді, коли зауважень більше, ніж вона виправляє сама.</span></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">When it stops and asks you</span><span data-l="uk">Коли він зупиняється і питає вас</span></h2></div>
+      <div class="box">
+        <ul>
+          <li><span data-l="en">The plan, the requirements, the design, the contract and the code give no answer. The skill stops the step and asks. It never works around a gap.</span><span data-l="uk">План, вимоги, дизайн, контракт і код не дають відповіді. Скіл зупиняє крок і питає. Він ніколи не обходить прогалину.</span></li>
+          <li><span data-l="en">A question has one example, 2–3 options with their results, and a recommendation.</span><span data-l="uk">Питання має один приклад, 2–3 варіанти з наслідками і рекомендацію.</span></li>
+          <li><span data-l="en">A change outside the plan never lands in a commit without your approval.</span><span data-l="uk">Зміна поза планом ніколи не потрапляє в коміт без вашого схвалення.</span></li>
+        </ul>
+      </div>
+      <p class="small"><span data-l="en">Say «без субагентов» to run all steps in the main session.</span><span data-l="uk">Скажіть «без субагентов», щоб усі кроки виконала основна сесія.</span></p>
+    </section>
+  </div>
+
+  <!-- ============================== REVIEWS ============================== -->
+  <div class="panel" id="review" role="tabpanel" aria-labelledby="tab-review" hidden>
+    <section>
+      <div class="stage-head"><h2><span data-l="en">Three review skills</span><span data-l="uk">Три скіли ревʼю</span></h2></div>
+      <div class="box">
+        <table class="stack grid3">
+          <tr><th><span data-l="en">Skill</span><span data-l="uk">Скіл</span></th><th><span data-l="en">Reads</span><span data-l="uk">Читає</span></th><th><span data-l="en">Who fixes</span><span data-l="uk">Хто виправляє</span></th></tr>
+          <tr><td><code>review-changes</code></td><td><span data-l="en">Your uncommitted changes</span><span data-l="uk">Ваші незакомічені зміни</span></td><td><span data-l="en">The skill, after you confirm the findings</span><span data-l="uk">Скіл, після того як ви підтвердите зауваження</span></td></tr>
+          <tr><td><code>review-plan</code></td><td><span data-l="en">A plan file and its page</span><span data-l="uk">Файл плану і його сторінка</span></td><td><span data-l="en">The skill updates the plan, after your yes</span><span data-l="uk">Скіл оновлює план, після вашого «так»</span></td></tr>
+          <tr><td><code>review-pr</code></td><td><span data-l="en">A GitHub pull request</span><span data-l="uk">Pull request на GitHub</span></td><td><span data-l="en">Nobody here. The PR author fixes from the document you paste as comments.</span><span data-l="uk">Ніхто тут. Автор PR виправляє за документом, який ви вставляєте як коментарі.</span></td></tr>
+          <tr><td><code>implement-plan</code></td><td><span data-l="en">Its own diff</span><span data-l="uk">Власний дифф</span></td><td><span data-l="en">The skill, at once, with no question</span><span data-l="uk">Скіл, одразу, без питання</span></td></tr>
+        </table>
+      </div>
+      <div class="callout"><span data-l="en"><b>Common to all.</b> A reviewer agent can be wrong. The skill checks each finding against the real code first and drops the false ones. It names each dropped finding and the reason in one line.</span><span data-l="uk"><b>Спільне для всіх.</b> Агент-рецензент може помилятися. Скіл спершу звіряє кожне зауваження з реальним кодом і відкидає хибні. Кожне відкинуте він називає з причиною в одному рядку.</span></div>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><code>review-changes</code></h2><span class="tag"><span data-l="en">before a commit</span><span data-l="uk">перед комітом</span></span></div>
+      <div class="box">
+        <p><span data-l="en">A review of the code you have not committed yet.</span><span data-l="uk">Ревʼю коду, який ви ще не закомітили.</span></p>
+        <p class="phr"><span data-l="en">Start phrases:</span><span data-l="uk">Фрази для запуску:</span> <code>сделай ревью</code> <code>проанализируй изменения</code></p>
+      </div>
+      <ol class="steps">
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Review</span><span data-l="uk">Ревʼю</span></p><p><span data-l="en"><code>code-reviewer</code> reads the changes. It pays special attention to names against the project words, the approach against project patterns, what is simpler, and theme values.</span><span data-l="uk"><code>code-reviewer</code> читає зміни. Особлива увага: імена проти слів проєкту, підхід проти шаблонів проєкту, що можна спростити, значення з теми.</span></p></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Verify</span><span data-l="uk">Звірка</span></p><p><span data-l="en">The skill checks each finding against the code. You get the verdict and the findings that hold.</span><span data-l="uk">Скіл звіряє кожне зауваження з кодом. Ви отримуєте вердикт і зауваження, що підтвердилися.</span></p></div></li>
+        <li class="step you"><div class="body"><p class="t"><span data-l="en">You confirm</span><span data-l="uk">Ви підтверджуєте</span> <span class="tag you"><span data-l="en">you</span><span data-l="uk">ви</span></span></p><p><span data-l="en">Nothing changes until you say which findings to fix.</span><span data-l="uk">Нічого не змінюється, доки ви не скажете, які зауваження виправити.</span></p></div></li>
+        <li class="step has-loop"><div class="body"><p class="t"><span data-l="en">Fix and re-review</span><span data-l="uk">Правки і повторне ревʼю</span> <span class="tag loop"><span data-l="en">loop</span><span data-l="uk">цикл</span></span></p><p><span data-l="en">The same fix loop as in the implementer: snapshot, fixes with 4 checks each, one re-review of the fixes for 🔴 and 🟡. No third round.</span><span data-l="uk">Той самий цикл правок, що в імплементаторі: знімок, правки з 4 перевірками кожна, одне повторне ревʼю правок на 🔴 і 🟡. Третього раунду немає.</span></p></div></li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><code>review-plan</code></h2><span class="tag"><span data-l="en">before the code</span><span data-l="uk">перед кодом</span></span></div>
+      <div class="box">
+        <p><span data-l="en">A separate review of a plan you already have, for example after your own edits.</span><span data-l="uk">Окреме ревʼю плану, який у вас уже є, наприклад після ваших власних правок.</span></p>
+        <p class="phr"><span data-l="en">Start phrases:</span><span data-l="uk">Фрази для запуску:</span> <code>сделай ревью плана plan/&lt;name&gt;</code> <code>проанализируй план</code></p>
+      </div>
+      <ol class="steps">
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Format check</span><span data-l="uk">Перевірка формату</span></p><p><span data-l="en"><code>plan_tool.py check</code> runs first. Each error becomes a 🔴 Blocking finding.</span><span data-l="uk">Спершу запускається <code>plan_tool.py check</code>. Кожна помилка стає зауваженням 🔴.</span></p></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Two reviewers in parallel</span><span data-l="uk">Два рецензенти паралельно</span></p><p><span data-l="en"><code>plan-reviewer</code> reads the plan and audits each assumption. <code>visual-reviewer</code> reads the page, when it exists.</span><span data-l="uk"><code>plan-reviewer</code> читає план і перевіряє кожне припущення. <code>visual-reviewer</code> читає сторінку, якщо вона є.</span></p></div></li>
+        <li class="step you"><div class="body"><p class="t"><span data-l="en">Verify and ask</span><span data-l="uk">Звірка і питання</span> <span class="tag you"><span data-l="en">you</span><span data-l="uk">ви</span></span></p><p><span data-l="en">You get the findings that hold and one question: update the plan? After your yes, the skill edits the plan and rebuilds the page.</span><span data-l="uk">Ви отримуєте зауваження, що підтвердилися, і одне питання: оновити план? Після вашого «так» скіл править план і перезбирає сторінку.</span></p></div></li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><code>review-pr</code></h2><span class="tag"><span data-l="en">someone's pull request</span><span data-l="uk">чужий pull request</span></span></div>
+      <div class="box">
+        <p><span data-l="en">A review of a pull request on GitHub. The result is a document in Ukrainian. You paste it into GitHub as comments. The skill never posts, pushes, commits or changes the reviewed code.</span><span data-l="uk">Ревʼю pull request на GitHub. Результат — документ українською. Ви вставляєте його в GitHub як коментарі. Скіл ніколи не публікує, не пушить, не комітить і не змінює код, що перевіряється.</span></p>
+        <p class="phr"><span data-l="en">Start phrases:</span><span data-l="uk">Фрази для запуску:</span> <code>сделай ревью PR #42</code> <code>сверь правки по PR</code></p>
+      </div>
+      <ol class="steps">
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Separate worktree</span><span data-l="uk">Окремий worktree</span></p><p><span data-l="en">The skill checks out the PR head into its own worktree. So every <code>path:line</code> in the document matches the PR, not your branch.</span><span data-l="uk">Скіл розгортає голову PR в окремий worktree. Тому кожен <code>path:line</code> у документі відповідає PR, а не вашій гілці.</span></p></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Diff against the fresh base</span><span data-l="uk">Дифф від свіжої бази</span></p><p><span data-l="en">Generated files are excluded. An old local base would pull other merged work into the diff, so the skill always fetches the remote base.</span><span data-l="uk">Згенеровані файли виключено. Стара локальна база затягла б у дифф чужу злиту роботу, тому скіл завжди бере віддалену базу.</span></p></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Depth</span><span data-l="uk">Глибина</span></p><p><span data-l="en">25 or fewer files: one reviewer. More: one reviewer per layer, then one over the whole diff for the links between layers.</span><span data-l="uk">25 або менше файлів: один рецензент. Більше: по рецензенту на шар, потім один на весь дифф для звʼязків між шарами.</span></p></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Verify</span><span data-l="uk">Звірка</span></p><p><span data-l="en">The skill re-checks each finding in the worktree. It does not trust the verdict: a reviewer agent almost always says «Needs revision».</span><span data-l="uk">Скіл перевіряє кожне зауваження у worktree. Він не довіряє вердикту: агент-рецензент майже завжди каже «Needs revision».</span></p></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Document</span><span data-l="uk">Документ</span></p><p><span data-l="en"><code>plan/pr_reviews/PR-&lt;N&gt;-…md</code>: a header with the tally, then numbered items. Each item: a ball 🔴 🟡 🟢, <code>path:line</code>, «Проблема», «Пропоную».</span><span data-l="uk"><code>plan/pr_reviews/PR-&lt;N&gt;-…md</code>: заголовок із підсумком, потім пронумеровані пункти. Кожен пункт: кулька 🔴 🟡 🟢, <code>path:line</code>, «Проблема», «Пропоную».</span></p></div></li>
+        <li class="step has-loop"><div class="body"><p class="t"><span data-l="en">Later rounds</span><span data-l="uk">Наступні раунди</span> <span class="tag loop"><span data-l="en">loop</span><span data-l="uk">цикл</span></span></p><p><span data-l="en">The author pushes fixes. You say «сверь правки по PR». The skill adds a round block under each item: ✅ done · ⚠️ partly · ❌ not done.</span><span data-l="uk">Автор пушить правки. Ви кажете «сверь правки по PR». Скіл додає блок раунду під кожен пункт: ✅ зроблено · ⚠️ частково · ❌ не зроблено.</span></p></div></li>
+      </ol>
+      <div class="loopbox">
+        <div class="lh"><span class="tag loop"><span data-l="en">rounds</span><span data-l="uk">раунди</span></span><b><span data-l="en">Each round only adds text</span><span data-l="uk">Кожен раунд лише додає текст</span></b></div>
+        <div class="ring"><span class="nd"><span data-l="en">new HEAD</span><span data-l="uk">новий HEAD</span></span><span class="ar">→</span><span class="nd"><span data-l="en">verdict under each item</span><span data-l="uk">вердикт під кожним пунктом</span></span><span class="ar">→</span><span class="nd"><span data-l="en">new findings at the bottom</span><span data-l="uk">нові зауваження внизу</span></span><span class="ar">→</span><span class="nd"><span data-l="en">rewrite header and «Що лишилось поправити»</span><span data-l="uk">переписати заголовок і «Що лишилось поправити»</span></span><span class="back">↺</span></div>
+        <div class="exit"><span class="k"><span data-l="en">keeps</span><span data-l="uk">зберігає</span></span><span><span data-l="en">earlier text byte for byte. The skill proves it with a diff.</span><span data-l="uk">попередній текст байт у байт. Скіл доводить це диффом.</span></span><span class="k"><span data-l="en">stop</span><span data-l="uk">стоп</span></span><span><span data-l="en">named before the rounds start. When findings move from app defects to document or tool defects, the rest goes to you as a list.</span><span data-l="uk">названо до початку раундів. Коли зауваження переходять від дефектів застосунку до дефектів документа чи інструментів, решта йде вам списком.</span></span></div>
+      </div>
+      <details class="explain">
+        <summary><span data-l="en">More rules of the document</span><span data-l="uk">Інші правила документа</span></summary>
+        <div>
+          <ul>
+            <li><span data-l="en">A request for new test coverage is the author's call. It carries «На розсуд автора» and is never forced.</span><span data-l="uk">Прохання про нове покриття тестами — на вибір автора. Воно має позначку «На розсуд автора» і ніколи не вимагається.</span></li>
+            <li><span data-l="en">An item you decide to drop gets «Знято» with the reason.</span><span data-l="uk">Пункт, який ви вирішили зняти, отримує «Знято» з причиною.</span></li>
+            <li><span data-l="en">A stack of pull requests gets one closing list per request, in merge order.</span><span data-l="uk">Стек pull request-ів отримує окремий підсумковий список для кожного запиту, у порядку злиття.</span></li>
+            <li><span data-l="en">The lint gate runs only in a later round or when you ask. Its result is one line in the header.</span><span data-l="uk">Лінт-перевірка запускається лише в наступному раунді або на ваше прохання. Її результат — один рядок у заголовку.</span></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">What <code>code-reviewer</code> checks</span><span data-l="uk">Що перевіряє <code>code-reviewer</code></span></h2></div>
+      <div class="box">
+        <table>
+          <tr><td><span data-l="en">Correctness</span><span data-l="uk">Коректність</span></td><td><span data-l="en">Logic errors, a missing <code>await</code>, wrong null handling. The top priority.</span><span data-l="uk">Логічні помилки, пропущений <code>await</code>, неправильна робота з null. Найвищий пріоритет.</span></td></tr>
+          <tr><td><span data-l="en">Simplicity</span><span data-l="uk">Простота</span></td><td><span data-l="en">Extra layers, or missing structure. It names a simpler option.</span><span data-l="uk">Зайві шари або брак структури. Він називає простіший варіант.</span></td></tr>
+          <tr><td><span data-l="en">Comments</span><span data-l="uk">Коментарі</span></td><td><span data-l="en">A comment the code could say instead.</span><span data-l="uk">Коментар, який міг би сказати сам код.</span></td></tr>
+          <tr><td><span data-l="en">Consistency, architecture</span><span data-l="uk">Узгодженість, архітектура</span></td><td><span data-l="en">Each departure from project patterns names the file it breaks with.</span><span data-l="uk">Кожен відхід від шаблонів проєкту називає файл, з яким він розходиться.</span></td></tr>
+          <tr><td><span data-l="en">Duplication</span><span data-l="uk">Дублювання</span></td><td><span data-l="en">An existing helper, widget or style already does it.</span><span data-l="uk">Наявний хелпер, віджет чи стиль уже це робить.</span></td></tr>
+          <tr><td><span data-l="en">Risks</span><span data-l="uk">Ризики</span></td><td><span data-l="en">Missing error, loading or empty states. Races, leaks.</span><span data-l="uk">Відсутні стани помилки, завантаження чи порожнечі. Гонки, витоки.</span></td></tr>
+          <tr><td><span data-l="en">Tests</span><span data-l="uk">Тести</span></td><td><span data-l="en">Each new branch has a test that fails without it.</span><span data-l="uk">Кожна нова гілка має тест, що падає без неї.</span></td></tr>
+          <tr><td><span data-l="en">Links between files</span><span data-l="uk">Звʼязки між файлами</span></td><td><span data-l="en">A new key, route or field has all its counterparts: both translation files, the router, the mock.</span><span data-l="uk">Новий ключ, маршрут чи поле має всі відповідники: обидва файли перекладу, роутер, мок.</span></td></tr>
+          <tr><td><span data-l="en">Plan compliance</span><span data-l="uk">Відповідність плану</span></td><td><span data-l="en">Only when it gets a plan: every step is done, nothing extra.</span><span data-l="uk">Лише коли отримує план: кожен крок виконано, нічого зайвого.</span></td></tr>
+        </table>
+        <p class="small"><span data-l="en">The reviewer reads the <code>Review Conventions</code> and <code>Naming Conventions</code> sections of the project <code>AGENTS.md</code> first. It does not flag what they allow.</span><span data-l="uk">Рецензент спершу читає розділи <code>Review Conventions</code> і <code>Naming Conventions</code> у <code>AGENTS.md</code> проєкту. Він не позначає того, що вони дозволяють.</span></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================== MODELS ============================== -->
+  <div class="panel" id="models" role="tabpanel" aria-labelledby="tab-models" hidden>
+    <section>
+      <div class="stage-head"><h2><span data-l="en">Which model does which job</span><span data-l="uk">Яка модель яку роботу виконує</span></h2></div>
+      <div class="callout"><span data-l="en"><b>Two sources.</b> Each agent file sets a model, and the plugin ships it. An optional routing file on your machine sets models for the roles that run as general agents.</span><span data-l="uk"><b>Два джерела.</b> Кожен файл агента задає модель, і плагін постачає її. Необовʼязковий файл маршрутизації на вашій машині задає моделі для ролей, що працюють як загальні агенти.</span></div>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">1 · Agent files (ship with the plugin)</span><span data-l="uk">1 · Файли агентів (у складі плагіна)</span></h2></div>
+      <div class="box">
+        <table class="stack grid3">
+          <tr><th><span data-l="en">Agent</span><span data-l="uk">Агент</span></th><th><span data-l="en">Model</span><span data-l="uk">Модель</span></th><th><span data-l="en">Job</span><span data-l="uk">Робота</span></th></tr>
+          <tr><td><code>code-reviewer</code></td><td><span class="tag">opus</span></td><td><span data-l="en">Reviews a diff. Read-only.</span><span data-l="uk">Робить ревʼю диффу. Лише читання.</span></td></tr>
+          <tr><td><code>plan-reviewer</code></td><td><span class="tag">opus</span></td><td><span data-l="en">Reviews a plan before code. Read-only.</span><span data-l="uk">Робить ревʼю плану до коду. Лише читання.</span></td></tr>
+          <tr><td><code>visual-reviewer</code></td><td><span class="tag">opus</span></td><td><span data-l="en">Reads a page as a person who has not seen the source. Reads only two files.</span><span data-l="uk">Читає сторінку як людина, що не бачила джерела. Читає лише два файли.</span></td></tr>
+          <tr><td><code>worker</code></td><td><span class="tag muted">sonnet</span></td><td><span data-l="en">Applies a change that the caller already decided. Stops after two attempts with the same cause.</span><span data-l="uk">Застосовує зміну, яку вже вирішив той, хто викликав. Зупиняється після двох спроб з однією причиною.</span></td></tr>
+          <tr><td><code>device-worker</code></td><td><span class="tag muted">sonnet</span></td><td><span data-l="en">Runs one task on a device or simulator. Never edits product code.</span><span data-l="uk">Виконує одне завдання на пристрої чи симуляторі. Ніколи не править код продукту.</span></td></tr>
+          <tr><td><code>committer</code></td><td><span class="tag muted">sonnet</span></td><td><span data-l="en">Splits the tree into commits. Never pushes.</span><span data-l="uk">Ділить дерево на коміти. Ніколи не пушить.</span></td></tr>
+        </table>
+        <p class="small"><span data-l="en">Reviewers run on opus. Agents that edit by an exact brief run on sonnet. The main session runs on the model you chose in Claude Code.</span><span data-l="uk">Рецензенти працюють на opus. Агенти, що правлять за точним завданням, працюють на sonnet. Основна сесія працює на моделі, яку ви обрали в Claude Code.</span></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">2 · Routing file (optional)</span><span data-l="uk">2 · Файл маршрутизації (необовʼязковий)</span></h2></div>
+      <div class="box">
+        <p><span data-l="en">Scouts and code workers run as general agents with no model of their own. A hook gives them a model by their role. The skills never pick a model: they pick a role.</span><span data-l="uk">Скаути й воркери коду працюють як загальні агенти без власної моделі. Хук дає їм модель за роллю. Скіли ніколи не обирають модель: вони обирають роль.</span></p>
+        <table class="stack grid3">
+          <tr><th><span data-l="en">Role</span><span data-l="uk">Роль</span></th><th><span data-l="en">Example</span><span data-l="uk">Приклад</span></th><th><span data-l="en">The hook picks it when</span><span data-l="uk">Хук обирає її, коли</span></th></tr>
+          <tr><td><code>scout</code></td><td><span class="tag muted">haiku</span></td><td><span data-l="en">An <code>Explore</code> agent in <code>make-plan</code> or <code>backend-contract</code>, with a description that starts with «Scout».</span><span data-l="uk">Агент <code>Explore</code> у <code>make-plan</code> чи <code>backend-contract</code>, опис якого починається з «Scout».</span></td></tr>
+          <tr><td><code>implement-worker</code></td><td><span class="tag muted">sonnet</span></td><td><span data-l="en">A general agent in <code>implement-plan</code>, with a description that does not start with «Fix».</span><span data-l="uk">Загальний агент у <code>implement-plan</code>, опис якого не починається з «Fix».</span></td></tr>
+          <tr><td><code>fix-worker</code></td><td><span class="tag muted">sonnet</span></td><td><span data-l="en">A general agent in <code>implement-plan</code> that starts with «Fix», or any general agent in <code>review-changes</code>.</span><span data-l="uk">Загальний агент у <code>implement-plan</code>, що починається з «Fix», або будь-який загальний агент у <code>review-changes</code>.</span></td></tr>
+          <tr><td><code>worker</code>, <code>device-worker</code>, <code>committer</code>, <code>pr-preparer</code></td><td><span class="tag muted">sonnet</span></td><td><span data-l="en">The agent of that type. The file value wins over the agent file.</span><span data-l="uk">Агент цього типу. Значення з файлу переважає файл агента.</span></td></tr>
+        </table>
+        <p class="small"><span data-l="en">Any other call, the value <code>inherit</code>, or a missing file keeps the default model. The hook reads only <code>model</code>. <code>since</code> is a note of the date the author set it.</span><span data-l="uk">Будь-який інший виклик, значення <code>inherit</code> або відсутній файл залишають типову модель. Хук читає лише <code>model</code>. <code>since</code> — нотатка з датою, коли автор його задав.</span></p>
+      </div>
+      <div class="code"><pre><code>{
+  "scout": { "model": "haiku", "since": "2026-11-03" },
+  "implement-worker": { "model": "sonnet", "since": "2026-11-03" },
+  "fix-worker": { "model": "sonnet", "since": "2026-11-03" },
+  "device-worker": { "model": "sonnet", "since": "2026-11-29" },
+  "committer": { "model": "sonnet", "since": "2026-11-29" },
+  "pr-preparer": { "model": "sonnet", "since": "2026-11-29" },
+  "worker": { "model": "sonnet", "since": "2026-11-29" }
+}</code></pre><button class="copy" type="button">Copy</button></div>
+      <p class="small"><code>~/.claude/model-routing.json</code> · <span data-l="en">the author's file, as in</span><span data-l="uk">файл автора, як у</span> <code>docs/examples/model-routing.json</code></p>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">Set up routing</span><span data-l="uk">Налаштувати маршрутизацію</span></h2></div>
+      <div class="callout warn"><span data-l="en"><b>Not installed by the plugin.</b> Neither install route copies the routing file or the hook. Without them, scouts and workers run on the default model.</span><span data-l="uk"><b>Плагін цього не встановлює.</b> Жоден спосіб встановлення не копіює файл маршрутизації і хук. Без них скаути й воркери працюють на типовій моделі.</span></div>
+      <ol class="steps">
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Copy the files from a checkout of this repo</span><span data-l="uk">Скопіюйте файли з клону цього репозиторію</span></p>
+          <div class="code"><pre><code>mkdir -p ~/.claude/hooks
+cp docs/examples/model-routing.json ~/.claude/model-routing.json
+cp docs/examples/hooks/model-routing.py ~/.claude/hooks/model-routing.py</code></pre><button class="copy" type="button">Copy</button></div></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Add the hook to <code>~/.claude/settings.json</code></span><span data-l="uk">Додайте хук у <code>~/.claude/settings.json</code></span></p><p class="small"><span data-l="en">Merge it into <code>hooks.PreToolUse</code>. Keep your other entries.</span><span data-l="uk">Додайте його в <code>hooks.PreToolUse</code>. Інші записи залиште.</span></p>
+          <div class="code"><pre><code>{
+  "matcher": "Agent",
+  "hooks": [
+    {
+      "type": "command",
+      "command": "python3 \"$HOME/.claude/hooks/model-routing.py\"",
+      "timeout": 10
+    }
+  ]
+}</code></pre><button class="copy" type="button">Copy</button></div></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="en">Change a model</span><span data-l="uk">Змініть модель</span></p><p><span data-l="en">Edit the value of a role, for example <code>"scout": { "model": "sonnet" }</code>. The next agent call uses it. <code>"inherit"</code> turns routing off for that role.</span><span data-l="uk">Змініть значення ролі, наприклад <code>"scout": { "model": "sonnet" }</code>. Наступний виклик агента його використає. <code>"inherit"</code> вимикає маршрутизацію для цієї ролі.</span></p></div></li>
+      </ol>
+    </section>
+  </div>
+
+  <!-- ============================== ALL SKILLS ============================== -->
+  <div class="panel" id="skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
+    <section>
+      <div class="stage-head"><h2><span data-l="en">Plan, code, review</span><span data-l="uk">План, код, ревʼю</span></h2></div>
+      <div class="cards">
+        <div class="box">
+          <div class="skill-head"><h3><code>make-plan</code></h3><span class="tag"><span data-l="en">plan</span><span data-l="uk">план</span></span></div>
+          <p><span data-l="en">Makes a plan and a page for you, reviews it, and edits it from your comments.</span><span data-l="uk">Складає план і сторінку для вас, робить ревʼю і править за вашими коментарями.</span> <a href="#plan" data-go="plan"><span data-l="en">Full description →</span><span data-l="uk">Повний опис →</span></a></p>
+        </div>
+        <div class="box">
+          <div class="skill-head"><h3><code>implement-plan</code></h3><span class="tag"><span data-l="en">code</span><span data-l="uk">код</span></span></div>
+          <p><span data-l="en">Writes the code of a plan in a new session, checks it, reviews and fixes it.</span><span data-l="uk">Пише код за планом у новій сесії, перевіряє, робить ревʼю і виправляє.</span> <a href="#implement" data-go="implement"><span data-l="en">Full description →</span><span data-l="uk">Повний опис →</span></a></p>
+        </div>
+        <div class="box">
+          <div class="skill-head"><h3><code>review-changes</code> · <code>review-plan</code> · <code>review-pr</code></h3><span class="tag"><span data-l="en">review</span><span data-l="uk">ревʼю</span></span></div>
+          <p><span data-l="en">Review of your changes, of a plan, or of someone's pull request.</span><span data-l="uk">Ревʼю ваших змін, плану або чужого pull request.</span> <a href="#review" data-go="review"><span data-l="en">Full description →</span><span data-l="uk">Повний опис →</span></a></p>
+        </div>
+        <div class="box">
+          <div class="skill-head"><h3><code>commit-changes</code></h3><span class="tag"><span data-l="en">commit</span><span data-l="uk">коміт</span></span></div>
+          <p><span data-l="en">Splits your uncommitted work into logical local commits. The format is <code>type: TICKET - description</code>; the ticket comes from the branch name.</span><span data-l="uk">Ділить незакомічену роботу на логічні локальні коміти. Формат — <code>type: TICKET - description</code>; тікет береться з назви гілки.</span></p>
+          <p class="phr"><code>сделай коммит</code> <code>разбей на логические коммиты</code></p>
+          <details class="explain"><summary><span data-l="en">How it works</span><span data-l="uk">Як це працює</span></summary><div><ul>
+            <li><span data-l="en">It runs the project checks once before the split and fixes what they report. A check that fails in the middle would waste the whole series.</span><span data-l="uk">Він один раз запускає перевірки проєкту до поділу і виправляє, що вони знайшли. Перевірка, що впала посередині, зіпсувала б усю серію.</span></li>
+            <li><span data-l="en">It shows a split table and commits without waiting. Two or more commits go to the <code>committer</code> agent.</span><span data-l="uk">Він показує таблицю поділу і комітить без очікування. Два й більше коміти виконує агент <code>committer</code>.</span></li>
+            <li><span data-l="en">Never: push, a message body, AI attribution, <code>--no-verify</code> without permission, an invented ticket.</span><span data-l="uk">Ніколи: push, тіло повідомлення, згадка AI, <code>--no-verify</code> без дозволу, вигаданий тікет.</span></li>
+          </ul></div></details>
+        </div>
+        <div class="box">
+          <div class="skill-head"><h3><code>visualize</code></h3><span class="tag"><span data-l="en">page</span><span data-l="uk">сторінка</span></span></div>
+          <p><span data-l="en">Turns a plan, brief or contract into an HTML page: one overall diagram, a short idea card, at most 6 points with their own diagrams.</span><span data-l="uk">Перетворює план, бриф чи контракт на HTML-сторінку: одна загальна схема, коротка картка ідеї, до 6 пунктів зі своїми схемами.</span></p>
+          <p class="phr"><code>визуализируй</code> <code>нарисуй схему</code></p>
+          <details class="explain"><summary><span data-l="en">How it works</span><span data-l="uk">Як це працює</span></summary><div><ul>
+            <li><span data-l="en">The agent writes only JSON. A script builds the HTML. Each fact of the source has exactly one place on the page.</span><span data-l="uk">Агент пише лише JSON. HTML будує скрипт. Кожен факт джерела має рівно одне місце на сторінці.</span></li>
+            <li><span data-l="en">Check loop: two scripts until both pass; after 3 failed runs it stops and reports.</span><span data-l="uk">Цикл перевірки: два скрипти, доки обидва не пройдуть; після 3 невдалих запусків зупиняється і звітує.</span></li>
+            <li><span data-l="en">Review loop: <code>visual-reviewer</code>, fix every finding that holds, then a second review in a new context and one more fix. It stops after the second fix.</span><span data-l="uk">Цикл ревʼю: <code>visual-reviewer</code>, правка кожного підтвердженого зауваження, потім друге ревʼю в новому контексті й ще одна правка. Після другої правки зупиняється.</span></li>
+            <li><span data-l="en">Last, it looks at the page at 375 px and 1280 px.</span><span data-l="uk">Наостанок дивиться на сторінку на 375 px і 1280 px.</span></li>
+          </ul></div></details>
+        </div>
+        <div class="box">
+          <div class="skill-head"><h3><code>backend-contract</code></h3><span class="tag"><span data-l="en">contract</span><span data-l="uk">контракт</span></span></div>
+          <p><span data-l="en">Writes or checks a backend contract: endpoints, fields, statuses, events. A backend developer reads it instead of asking questions.</span><span data-l="uk">Пише або перевіряє бекенд-контракт: ендпоінти, поля, статуси, події. Бекенд-розробник читає його замість того, щоб ставити питання.</span></p>
+          <p class="phr"><code>контракт для бэкенда</code> <code>сверь контракт с реализацией</code></p>
+          <details class="explain"><summary><span data-l="en">How it works</span><span data-l="uk">Як це працює</span></summary><div><ul>
+            <li><span data-l="en">Four modes: new, extension, audit, review.</span><span data-l="uk">Чотири режими: новий, розширення, аудит, ревʼю.</span></li>
+            <li><span data-l="en">1–2 scouts read the client code. A field the client already parses keeps its name.</span><span data-l="uk">1–2 скаути читають код клієнта. Поле, яке клієнт уже розбирає, зберігає своє імʼя.</span></li>
+            <li><span data-l="en">One self-check pass, one line per check. It never tells the backend how to build its internals.</span><span data-l="uk">Один прохід самоперевірки, по рядку на перевірку. Він ніколи не каже бекенду, як будувати внутрішню частину.</span></li>
+          </ul></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">Code quality</span><span data-l="uk">Якість коду</span></h2></div>
+      <div class="cards two">
+        <div class="box">
+          <div class="skill-head"><h3><code>naming</code></h3></div>
+          <p><span data-l="en">Checks one name against the project's words and against what the code does. It renames nothing until you confirm.</span><span data-l="uk">Перевіряє одне імʼя проти слів проєкту і проти того, що робить код. Нічого не перейменовує, доки ви не підтвердите.</span></p>
+          <p class="phr"><code>удачное ли имя</code></p>
+        </div>
+        <div class="box">
+          <div class="skill-head"><h3><code>naming-conventions</code></h3></div>
+          <p><span data-l="en">Counts the names in each layer and writes the dominant patterns into <code>## Naming Conventions</code> of <code>AGENTS.md</code>.</span><span data-l="uk">Рахує імена в кожному шарі й записує домінантні шаблони в <code>## Naming Conventions</code> файлу <code>AGENTS.md</code>.</span></p>
+          <p class="phr"><code>проанализируй нейминг проекта</code></p>
+        </div>
+        <div class="box">
+          <div class="skill-head"><h3><code>dart-documentation</code></h3></div>
+          <p><span data-l="en">Writes Dartdoc for public interfaces and extensions. Then format, analyze and a text check until there are zero issues.</span><span data-l="uk">Пише Dartdoc для публічних інтерфейсів і розширень. Потім формат, аналіз і перевірка тексту, доки не буде нуль проблем.</span></p>
+          <p class="phr"><code>задокументируй</code> <code>напиши Dartdoc</code></p>
+        </div>
+        <div class="box">
+          <div class="skill-head"><h3><code>dart-flutter-tests</code></h3></div>
+          <p><span data-l="en">Creates or fixes tests in one fixed structure. Then format, analyze and the full test suite until all pass.</span><span data-l="uk">Створює чи виправляє тести в одній сталій структурі. Потім формат, аналіз і весь набір тестів, доки все не пройде.</span></p>
+          <p class="phr"><code>напиши тесты</code> <code>почини тесты</code></p>
+        </div>
+        <div class="box">
+          <div class="skill-head"><h3><code>codemap</code></h3></div>
+          <p><span data-l="en">An index of Dart symbols. It answers where a name is declared and who calls it. Hooks add the answer to prompts, searches and file reads.</span><span data-l="uk">Індекс символів Dart. Він відповідає, де оголошено імʼя і хто його викликає. Хуки додають відповідь до запитів, пошуку і читання файлів.</span></p>
+          <p class="phr"><code>где объявлен</code> <code>кто вызывает</code></p>
+        </div>
+        <div class="box">
+          <div class="skill-head"><h3><code>clarifier</code></h3></div>
+          <p><span data-l="en">Rewrites a document into a text read in 3–5 minutes without losing facts. Other skills use its script to check their text.</span><span data-l="uk">Переписує документ у текст на 3–5 хвилин читання без втрати фактів. Інші скіли використовують його скрипт для перевірки свого тексту.</span></p>
+          <p class="phr"><code>упрости текст</code> <code>сделай понятно</code></p>
+          <details class="explain"><summary><span data-l="en">Loops</span><span data-l="uk">Цикли</span></summary><div><ul>
+            <li><span data-l="en">Text check: until <code>ok</code>; after 3 failed runs it stops and reports.</span><span data-l="uk">Перевірка тексту: доки не <code>ok</code>; після 3 невдалих запусків зупиняється і звітує.</span></li>
+            <li><span data-l="en">Reader test: a fresh agent answers 5–10 questions from the new text. At most 2 rounds.</span><span data-l="uk">Тест читача: новий агент відповідає на 5–10 питань за новим текстом. Не більше 2 раундів.</span></li>
+          </ul></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="stage-head"><h2><span data-l="en">App texts and housekeeping</span><span data-l="uk">Тексти застосунку і порядок</span></h2></div>
+      <div class="cards">
+        <div class="box">
+          <div class="skill-head"><h3><code>ux-translate</code></h3></div>
+          <p><span data-l="en">Works as a UX writer: a localization brief, translation of missing strings, review of texts, a new key.</span><span data-l="uk">Працює як UX-райтер: бриф локалізації, переклад відсутніх рядків, ревʼю текстів, новий ключ.</span></p>
+          <p class="phr"><code>бриф локализации</code> <code>переведи строки</code> <code>проверь тексты</code> <code>добавь ключ</code></p>
+          <details class="explain"><summary><span data-l="en">Loops</span><span data-l="uk">Цикли</span></summary><div><ul>
+            <li><span data-l="en">Translation: a script check, one review with one round of fixes, then the check until exit 0. After 3 failed runs it writes nothing and reports.</span><span data-l="uk">Переклад: перевірка скриптом, одне ревʼю з одним раундом правок, потім перевірка до виходу 0. Після 3 невдалих запусків нічого не записує і звітує.</span></li>
+            <li><span data-l="en">Below about 50 strings it uses no subagents. From about 150 strings, translators work in parallel.</span><span data-l="uk">До приблизно 50 рядків субагентів немає. Від приблизно 150 рядків перекладачі працюють паралельно.</span></li>
+            <li><span data-l="en">It never overwrites an accepted translation, never guesses, never shortens to fit.</span><span data-l="uk">Він ніколи не перезаписує прийнятий переклад, не вгадує, не скорочує, щоб влізло.</span></li>
+          </ul></div></details>
+        </div>
+        <div class="box">
+          <div class="skill-head"><h3><code>ux-approval</code></h3></div>
+          <p><span data-l="en">Runs rounds where editors approve UI texts on a shared page. The next round comes from the editors' answers.</span><span data-l="uk">Проводить раунди, у яких редактори затверджують тексти інтерфейсу на спільній сторінці. Наступний раунд будується з відповідей редакторів.</span></p>
+          <p class="phr"><code>утверди тексты</code> <code>следующий раунд</code></p>
+        </div>
+        <div class="box">
+          <div class="skill-head"><h3><code>backlog</code></h3></div>
+          <p><span data-l="en">Keeps deferred work and tech debt in <code>docs/BACKLOG.md</code>. Each entry says why it waits and what unblocks it. It adds nothing without your yes.</span><span data-l="uk">Веде відкладену роботу і техборг у <code>docs/BACKLOG.md</code>. Кожен запис каже, чому він чекає і що його розблокує. Нічого не додає без вашого «так».</span></p>
+          <p class="phr"><code>запиши в техдолг</code> <code>разбери техдолг</code></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================== INSTALL ============================== -->
+  <div class="panel" id="install" role="tabpanel" aria-labelledby="tab-install" hidden>
+    <section>
+      <div class="stage-head"><h2><span data-l="en">Claude Code plugin</span><span data-l="uk">Плагін Claude Code</span></h2><span class="tag ok"><span data-l="en">recommended</span><span data-l="uk">рекомендовано</span></span></div>
+      <div class="box">
+        <p><span data-l="en">Installs skills and subagents in one step. Skills get the prefix <code>flutter-skills:</code>, so your own skills keep their names.</span><span data-l="uk">Встановлює скіли й субагентів за один крок. Скіли отримують префікс <code>flutter-skills:</code>, тому ваші власні скіли зберігають свої імена.</span></p>
+        <div class="code"><pre><code>/plugin marketplace add valeriinov/flutter_skills
+/plugin install flutter-skills@flutter-skills</code></pre><button class="copy" type="button">Copy</button></div>
+        <p class="small"><span data-l="en">Update:</span><span data-l="uk">Оновлення:</span></p>
+        <div class="code"><pre><code>claude plugin update flutter-skills@flutter-skills</code></pre><button class="copy" type="button">Copy</button></div>
+      </div>
+    </section>
+    <section>
+      <div class="stage-head"><h2><span data-l="en">Other agents (Codex, Cursor and others)</span><span data-l="uk">Інші агенти (Codex, Cursor та інші)</span></h2></div>
+      <div class="box">
+        <p><span data-l="en">Skills only, no subagents. The review skills then run the review in the main session and say so.</span><span data-l="uk">Лише скіли, без субагентів. Скіли ревʼю тоді виконують ревʼю в основній сесії і кажуть про це.</span></p>
+        <div class="code"><pre><code>npx skills add -g valeriinov/flutter_skills</code></pre><button class="copy" type="button">Copy</button></div>
+        <div class="callout warn"><span data-l="en"><b>Same names replace yours.</b> This route installs by plain name. A skill of yours with the same name, for example <code>naming</code>, is replaced. Run <code>ls ~/.claude/skills</code> first.</span><span data-l="uk"><b>Однакові імена замінюють ваші.</b> Цей спосіб встановлює за простим імʼям. Ваш скіл з тим самим імʼям, наприклад <code>naming</code>, буде замінено. Спершу виконайте <code>ls ~/.claude/skills</code>.</span></div>
+      </div>
+    </section>
+    <section>
+      <div class="stage-head"><h2><span data-l="en">What you place by hand</span><span data-l="uk">Що розміщуєте вручну</span></h2></div>
+      <div class="box">
+        <table>
+          <tr><td><code>templates/AGENTS.global.md</code></td><td><span data-l="en">Rules for all projects: behaviour, Dart style, member order.</span><span data-l="uk">Правила для всіх проєктів: поведінка, стиль Dart, порядок членів.</span></td></tr>
+          <tr><td><code>templates/AGENTS.project.md</code></td><td><span data-l="en">Rules of one project. The review and naming skills read its sections.</span><span data-l="uk">Правила одного проєкту. Скіли ревʼю і неймінгу читають його розділи.</span></td></tr>
+          <tr><td><code>docs/examples/</code></td><td><span data-l="en">Model routing, hooks and settings. See the Models tab.</span><span data-l="uk">Маршрутизація моделей, хуки й налаштування. Див. вкладку «Моделі».</span></td></tr>
+        </table>
+        <p class="small"><span data-l="en">Details: <code>README.md</code> and <code>docs/helpers.md</code> in the repository.</span><span data-l="uk">Деталі: <code>README.md</code> і <code>docs/helpers.md</code> у репозиторії.</span></p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(() => {
+  const labels = {
+    en: { copy: 'Copy', copied: 'Copied' },
+    uk: { copy: 'Копіювати', copied: 'Скопійовано' },
+  };
+  const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+  const copyButtons = [...document.querySelectorAll('button.copy')];
+  const langButtons = [...document.querySelectorAll('[data-set-lang]')];
+  const currentLang = () => document.documentElement.lang === 'uk' ? 'uk' : 'en';
+
+  const setLang = lang => {
+    document.documentElement.lang = lang;
+    langButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.setLang === lang)));
+    copyButtons.forEach(btn => { btn.textContent = labels[lang].copy; });
+    try { localStorage.setItem('fs-guide-lang', lang); } catch (e) {}
+  };
+  langButtons.forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.setLang)));
+
+  const select = (tab, updateHash = true) => {
+    tabs.forEach(other => {
+      const isOn = other === tab;
+      other.setAttribute('aria-selected', String(isOn));
+      other.tabIndex = isOn ? 0 : -1;
+      document.getElementById(other.getAttribute('aria-controls')).hidden = !isOn;
+    });
+    if (updateHash) { try { history.replaceState(null, '', '#' + tab.getAttribute('aria-controls')); } catch (e) {} }
+  };
+  const tabOf = id => tabs.find(item => item.getAttribute('aria-controls') === id);
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', event => {
+      const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) { return; }
+      const next = tabs[(index + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+
+  document.querySelectorAll('[data-go]').forEach(link => {
+    link.addEventListener('click', event => {
+      const tab = tabOf(link.dataset.go);
+      if (!tab) { return; }
+      event.preventDefault();
+      select(tab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  copyButtons.forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.parentElement.querySelector('code').innerText;
+      try { await navigator.clipboard.writeText(text); } catch (e) { return; }
+      btn.textContent = labels[currentLang()].copied;
+      setTimeout(() => { btn.textContent = labels[currentLang()].copy; }, 1400);
+    });
+  });
+
+  let saved = null;
+  try { saved = localStorage.getItem('fs-guide-lang'); } catch (e) {}
+  setLang(saved === 'uk' ? 'uk' : 'en');
+  const start = tabOf(location.hash.slice(1));
+  if (start) { select(start, false); }
+})();
+</script>
+</body>
+</html>

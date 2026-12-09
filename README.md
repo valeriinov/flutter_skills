@@ -3,6 +3,9 @@
 Personal AI agent config: skills, subagents, and AGENTS.md conventions.
 Flutter-focused, but most of the workflow skills are language-agnostic.
 
+Interactive guide (EN/UK) to every skill, its loops and its models:
+[`docs/flutter_skills_guide.html`](docs/flutter_skills_guide.html).
+
 ## Install
 
 Two routes. Pick one.
