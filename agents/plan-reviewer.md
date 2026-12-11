@@ -27,7 +27,7 @@ A grep for a Dart identifier returns the `codemap` answer beside its output: the
 
 4. **Architectural fit** — Determine the project's existing layer/module boundaries from the actual structure. Flag logic placed in the wrong layer, leaked implementation details, or placement inconsistent with where similar logic already lives. When the plan has a `## Stages` table, each dependency must name the artifact that crosses between the stages, and stages must be cut by change contract (each with its own green check), not by folder or layer — flag either breach.
 
-5. **Duplication** — Search for existing utilities, helpers, extensions, base classes, or logic that already solves the same problem, and point to the exact file/symbol to reuse or extend instead of creating new. Also flag duplication internal to the plan — the same logic repeated across new components instead of extracted once.
+5. **Duplication** — Search for existing utilities, helpers, extensions, base classes, or logic that already solves the same problem, and point to the exact file/symbol to reuse or extend instead of creating new. Also flag duplication internal to the plan — the same logic repeated across new or edited components instead of extracted once. This includes one composition of widgets or calls with the same arguments at three or more places.
 
 6. **Bottlenecks and risks** — Flag performance problems, missing error/loading/empty/null states, unhandled edge cases, fragile assumptions, race conditions, and anything likely to need rework soon. Steps in lane `closed` (front matter or their stage's lane) get full Risk scrutiny: rollback path, data loss, auth-session, env/signing and release impact.
 

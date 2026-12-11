@@ -38,7 +38,7 @@ Review only the change set — `<a>...<b>` plus uncommitted when a range is name
 
 5. **Architectural fit** — Determine the project's existing layer/module boundaries from the actual structure. Flag logic placed in the wrong layer, leaked implementation details, or placement inconsistent with where similar logic already lives.
 
-6. **Duplication** — Search for existing utilities, helpers, extensions, base classes, or logic that already solves the same problem, and point to the exact file/symbol to reuse or extend instead of the new code. Also flag duplication internal to the change — the same logic repeated across new code instead of extracted once. Before you judge a new widget, helper, extension, decoration or style, grep the project for the same shape. The same shape is the same background, radius, border and padding, or the same call sequence.
+6. **Duplication** — Search for existing utilities, helpers, extensions, base classes, or logic that already solves the same problem, and point to the exact file/symbol to reuse or extend instead of the new code. Also flag duplication internal to the change — the same logic repeated across new or edited code instead of extracted once. This includes one composition of widgets or calls with the same arguments at three or more places. Before you judge a new widget, helper, extension, decoration or style, grep the project for the same shape. The same shape is the same background, radius, border and padding, or the same call sequence.
 
 7. **Bottlenecks and risks** — Flag performance problems, missing error/loading/empty/null states, unhandled edge cases, fragile assumptions, race conditions, leaked resources, and anything likely to need rework soon.
 
