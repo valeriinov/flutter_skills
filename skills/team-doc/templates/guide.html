@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test builds: guide</title>
+<meta name="claude:search" content="Template of a team guide: tabs per audience, an overview with a process strip, install steps with copy buttons, questions. English with a Ukrainian translation. Neutral style without project branding.">
+<style data-team-doc>%%STYLE%%</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand-row">
+      <span class="logo" aria-hidden="true">TB</span>
+      <div>
+        <p class="eyebrow"><span data-l="uk">Посібник · грудень 2026</span><span data-l="en">Guide · December 2026</span></p>
+        <h1><span data-l="uk">Тестові збірки застосунку</span><span data-l="en">Test builds of the app</span></h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language / Мова">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="uk" aria-pressed="false">UK</button>
+      </div>
+    </div>
+    <p class="sub">
+      <span data-l="uk">Як отримати тестову збірку на телефон, перевірити її і повідомити про помилку. Вміст — зразок для шаблону.</span>
+      <span data-l="en">How to get a test build on a phone, check it and report a bug. The content is a template sample.</span>
+    </p>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-overview" aria-controls="overview" aria-selected="true"><span data-l="uk">Огляд</span><span data-l="en">Overview</span></button>
+      <button role="tab" id="tab-qa" aria-controls="qa" aria-selected="false" tabindex="-1"><span data-l="uk">Для QA</span><span data-l="en">For QA</span></button>
+      <button role="tab" id="tab-install" aria-controls="install" aria-selected="false" tabindex="-1"><span data-l="uk">Встановлення</span><span data-l="en">Install</span></button>
+      <button role="tab" id="tab-dev" aria-controls="dev" aria-selected="false" tabindex="-1"><span data-l="uk">Для розробників</span><span data-l="en">For developers</span></button>
+      <button role="tab" id="tab-faq" aria-controls="faq" aria-selected="false" tabindex="-1"><span data-l="uk">Питання</span><span data-l="en">Questions</span></button>
+    </div>
+  </header>
+
+  <!-- ============ OVERVIEW: idea, process strip, glossary, steps ============ -->
+  <div class="panel" id="overview" role="tabpanel" aria-labelledby="tab-overview">
+    <section>
+      <div class="stage-head"><h2><span data-l="uk">Ідея за одну хвилину</span><span data-l="en">The idea in one minute</span></h2></div>
+      <div class="box"><ul>
+        <li><span data-l="uk">Кожна гілка з задачею дає окрему збірку застосунку.</span><span data-l="en">Each task branch gives its own build of the app.</span></li>
+        <li><span data-l="uk">Тестувальник ставить збірку поруч із робочою версією.</span><span data-l="en">A tester installs the build next to the release version.</span></li>
+        <li><span data-l="uk">Звіт про помилку йде в задачу разом із номером збірки.</span><span data-l="en">A bug report goes into the task with the build number.</span></li>
+      </ul></div>
+    </section>
+    <section>
+      <div class="stage-head"><h2><span data-l="uk">Шлях збірки</span><span data-l="en">Path of a build</span></h2></div>
+      <div class="flow">
+        <div><span class="n">1</span><b><span data-l="uk">Гілка</span><span data-l="en">Branch</span></b><span><span data-l="uk">розробник пушить задачу</span><span data-l="en">a developer pushes a task</span></span></div>
+        <div><span class="n">2</span><b>CI</b><span><span data-l="uk">збирає iOS і Android</span><span data-l="en">builds iOS and Android</span></span></div>
+        <div><span class="n">3</span><b><span data-l="uk">Розсилка</span><span data-l="en">Delivery</span></b><span>TestFlight · Firebase</span></div>
+        <div class="app"><span class="n">4</span><b><span data-l="uk">Телефон</span><span data-l="en">Phone</span></b><span><span data-l="uk">QA перевіряє</span><span data-l="en">QA checks</span></span></div>
+        <div class="app"><span class="n">5</span><b><span data-l="uk">Задача</span><span data-l="en">Task</span></b><span><span data-l="uk">звіт або «готово»</span><span data-l="en">a report or "done"</span></span></div>
+      </div>
+    </section>
+    <section>
+      <div class="stage-head"><h2><span data-l="uk">Слова</span><span data-l="en">Words</span></h2></div>
+      <div class="box"><table class="facts"><tbody>
+        <tr><td><span data-l="uk">Збірка</span><span data-l="en">Build</span></td><td><span data-l="uk">Один встановлюваний файл застосунку з номером.</span><span data-l="en">One installable app file with a number.</span></td></tr>
+        <tr><td><span data-l="uk">Канал</span><span data-l="en">Channel</span></td><td><span data-l="uk">Група тестувальників, яка отримує збірку.</span><span data-l="en">A group of testers that gets the build.</span></td></tr>
+      </tbody></table></div>
+    </section>
+  </div>
+
+  <!-- ============ AUDIENCE TAB: numbered steps + callout ============ -->
+  <div class="panel" id="qa" role="tabpanel" aria-labelledby="tab-qa" hidden>
+    <section>
+      <div class="stage-head"><h2><span data-l="uk">Перевірка збірки</span><span data-l="en">Checking a build</span></h2><span class="tag app">QA</span></div>
+      <ol class="steps">
+        <li class="step"><div class="body"><p class="t"><span data-l="uk">Відкрийте задачу</span><span data-l="en">Open the task</span></p><p><span data-l="uk">У полі «Збірка» стоїть номер, наприклад</span><span data-l="en">The "Build" field holds a number, for example</span> <code>1.8.0 (412)</code>.</p></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="uk">Встановіть цю збірку</span><span data-l="en">Install that build</span></p><p><span data-l="uk">Кроки — на вкладці</span><span data-l="en">The steps are on the tab</span> <button class="link" type="button" data-go="install"><span data-l="uk">Встановлення</span><span data-l="en">Install</span></button>.</p></div></li>
+        <li class="step"><div class="body"><p class="t"><span data-l="uk">Пройдіть сценарій із задачі</span><span data-l="en">Walk the scenario from the task</span></p></div></li>
+      </ol>
+      <p class="callout warn"><b><span data-l="uk">Увага.</span><span data-l="en">Note.</span></b> <span data-l="uk">Номер збірки в звіті обов'язковий: без нього розробник не відтворить помилку.</span><span data-l="en">The build number in a report is required: without it a developer cannot reproduce the bug.</span></p>
+    </section>
+  </div>
+
+  <!-- ============ INSTALL: routes A/B with copyable commands ============ -->
+  <div class="panel" id="install" role="tabpanel" aria-labelledby="tab-install" hidden>
+    <section>
+      <div class="box">
+        <div class="route">
+          <div class="stage-head"><h3><span data-l="uk">Шлях A · iOS</span><span data-l="en">Route A · iOS</span></h3><span class="tag ok"><span data-l="uk">найпростіше</span><span data-l="en">easiest</span></span></div>
+          <ol class="plain"><li><span data-l="uk">Прийміть запрошення TestFlight із пошти.</span><span data-l="en">Accept the TestFlight invite from the mail.</span></li><li><span data-l="uk">У TestFlight виберіть збірку з номером задачі.</span><span data-l="en">In TestFlight pick the build with the task number.</span></li></ol>
+        </div>
+        <div class="route">
+          <div class="stage-head"><h3><span data-l="uk">Шлях B · Android через adb</span><span data-l="en">Route B · Android with adb</span></h3></div>
+          <div class="cmd"><code>adb install -r app-qa-412.apk</code><button class="copy" type="button">Copy</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ DEV: sub-tabs per component + collapsed detail ============ -->
+  <div class="panel" id="dev" role="tabpanel" aria-labelledby="tab-dev" hidden>
+    <div class="subtabs" role="tablist">
+      <button role="tab" id="tab-dev-ci" aria-controls="dev-ci" aria-selected="true">CI</button>
+      <button role="tab" id="tab-dev-flags" aria-controls="dev-flags" aria-selected="false" tabindex="-1"><span data-l="uk">Прапорці</span><span data-l="en">Flags</span></button>
+    </div>
+    <div class="subpanel" id="dev-ci" role="tabpanel" aria-labelledby="tab-dev-ci">
+      <div class="box">
+        <table class="facts"><tbody>
+          <tr><td><span data-l="uk">Запуск</span><span data-l="en">Trigger</span></td><td><span data-l="uk">пуш у гілку</span><span data-l="en">push to a branch</span> <code>task/*</code></td></tr>
+          <tr><td><span data-l="uk">Тривалість</span><span data-l="en">Duration</span></td><td><span data-l="uk">близько 12 хв</span><span data-l="en">about 12 min</span></td></tr>
+        </tbody></table>
+        <div class="code"><pre><code>flutter build ipa --flavor qa --build-number=$CI_RUN</code></pre><button class="copy" type="button">Copy</button></div>
+        <details class="explain"><summary><span data-l="uk">Як це працює</span><span data-l="en">How it works</span></summary><div><p><span data-l="uk">Номер збірки дорівнює номеру запуску CI, тому він завжди росте.</span><span data-l="en">The build number equals the CI run number, so it always grows.</span></p></div></details>
+      </div>
+    </div>
+    <div class="subpanel" id="dev-flags" role="tabpanel" aria-labelledby="tab-dev-flags" hidden>
+      <div class="arch">
+        <div class="side"><p class="h"><span data-l="uk">Збірка QA</span><span data-l="en">QA build</span></p><div class="node"><b>debugMenu</b><span class="small">on</span></div></div>
+        <div class="wire"><span class="arrow">→</span><span><span data-l="uk">той самий код</span><span data-l="en">same code</span></span></div>
+        <div class="side app"><p class="h"><span data-l="uk">Реліз</span><span data-l="en">Release</span></p><div class="node"><b>debugMenu</b><span class="small">off</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FAQ: question table ============ -->
+  <div class="panel" id="faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+    <section><div class="box"><table class="facts"><tbody>
+      <tr><td><span data-l="uk">Збірка не з'явилась у TestFlight</span><span data-l="en">The build is not in TestFlight</span></td><td><span data-l="uk">Apple перевіряє збірку до 30 хв. Оновіть список пізніше.</span><span data-l="en">Apple checks a build for up to 30 min. Refresh the list later.</span></td></tr>
+      <tr><td><span data-l="uk">Дві іконки на телефоні</span><span data-l="en">Two icons on the phone</span></td><td><span data-l="uk">Так і має бути: збірка QA ставиться окремо від релізу.</span><span data-l="en">This is correct: the QA build installs apart from the release.</span></td></tr>
+    </tbody></table></div>
+    <p class="src"><span data-l="en">Sources:</span><span data-l="uk">Джерела:</span> <a href="https://developer.apple.com/testflight/" target="_blank" rel="noopener">TestFlight</a> · <a href="https://firebase.google.com/docs/app-distribution" target="_blank" rel="noopener">Firebase App Distribution</a></p></section>
+  </div>
+</div>
+<script data-team-doc>%%SCRIPT%%</script>
+</body>
+</html>

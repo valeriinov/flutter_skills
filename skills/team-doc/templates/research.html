@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support chat: research</title>
+<meta name="claude:search" content="Template of a research and decision brief: verdict tiles, facts with linked sources, options on tabs with pros and cons, a screen mockup, work per side, a question to the vendor and an open team decision. English with a Ukrainian translation. Neutral style without project branding.">
+<style data-team-doc>%%STYLE%%</style>
+</head>
+<body>
+<div class="wrap wide">
+  <header>
+    <div class="brand-row">
+      <span class="logo" aria-hidden="true">CS</span>
+      <div>
+        <p class="eyebrow"><span data-l="en">Research</span><span data-l="uk">Дослідження</span> · <a href="https://tracker.example.com/TASK-123" target="_blank" rel="noopener">TASK-123</a> · 11.12.2026</p>
+        <h1><span data-l="en">Support chat in the app: embed a vendor SDK or build our own</span><span data-l="uk">Чат підтримки в застосунку: вбудувати SDK сервісу чи зробити свій</span></h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language / Мова">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="uk" aria-pressed="false">UK</button>
+      </div>
+    </div>
+    <p class="sub">
+      <span data-l="en">What each route gives, how much work each side gets, and what the team must decide. The content is a template sample.</span>
+      <span data-l="uk">Що дає кожен шлях, скільки роботи на кожній стороні і що треба вирішити команді. Вміст — зразок для шаблону.</span>
+    </p>
+    <p class="callout bad"><b><span data-l="en">Blocker.</span><span data-l="uk">Блокер.</span></b> <span data-l="en">The vendor has not said where it stores chat photos. Without the answer, the team cannot pick option A.</span><span data-l="uk">Сервіс не відповів, де зберігає фото з чату. Без відповіді команда не може обрати варіант A.</span> <button class="link" type="button" data-go="ask"><span data-l="en">The question</span><span data-l="uk">Питання</span></button></p>
+    <details class="explain"><summary><span data-l="en">Words in this document</span><span data-l="uk">Слова в цьому документі</span></summary><div>
+      <dl class="kv">
+        <dt>SDK</dt><dd><span data-l="en">A ready library of the vendor that the app embeds.</span><span data-l="uk">Готова бібліотека сервісу, яку застосунок вбудовує.</span></dd>
+        <dt><span data-l="en">Agent</span><span data-l="uk">Оператор</span></dt><dd><span data-l="en">A support person who answers in the chat.</span><span data-l="uk">Людина з підтримки, яка відповідає в чаті.</span></dd>
+      </dl>
+    </div></details>
+  </header>
+
+  <section>
+    <div class="stage-head"><h2><span data-l="en">Summary</span><span data-l="uk">Головне</span></h2></div>
+    <div class="summary">
+      <div class="sum"><span class="k"><span data-l="en">Recommendation</span><span data-l="uk">Рекомендація</span></span><span class="v"><span data-l="en">Option A: SDK</span><span data-l="uk">Варіант A — SDK</span></span><p class="small"><span data-l="en">Launch in 2 sprints instead of 5.</span><span data-l="uk">Запуск за 2 спринти замість 5.</span></p></div>
+      <div class="sum"><span class="k"><span data-l="en">Risk</span><span data-l="uk">Ризик</span></span><span class="v"><span data-l="en">Data at the vendor</span><span data-l="uk">Дані в сервісі</span></span><p class="small"><span data-l="en">Depends on the answer to the blocker.</span><span data-l="uk">Залежить від відповіді на блокер.</span></p></div>
+      <div class="sum"><span class="k"><span data-l="en">Decision by</span><span data-l="uk">Рішення потрібне від</span></span><span class="v">Product owner</span><p class="small"><button class="link" type="button" data-go="decision"><span data-l="en">One open decision</span><span data-l="uk">Одне відкрите рішення</span></button></p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="stage-head"><h2><span data-l="en">Checked facts</span><span data-l="uk">Перевірені факти</span></h2></div>
+    <div class="box"><table class="stack">
+      <thead><tr><th><span data-l="en">Capability</span><span data-l="uk">Можливість</span></th><th><span data-l="en">Status</span><span data-l="uk">Статус</span></th><th><span data-l="en">Source</span><span data-l="uk">Джерело</span></th></tr></thead>
+      <tbody>
+        <tr><td><span data-l="en">Push for a new message</span><span data-l="uk">Push про нове повідомлення</span></td><td><span class="tag ok"><span data-l="en">yes</span><span data-l="uk">є</span></span></td><td><a href="https://example.com/docs/push" target="_blank" rel="noopener"><span data-l="en">SDK docs: Push</span><span data-l="uk">документація SDK: Push</span></a></td></tr>
+        <tr><td><span data-l="en">Custom bubble look</span><span data-l="uk">Власний вигляд бульбашок</span></td><td><span class="tag warn"><span data-l="en">partly</span><span data-l="uk">частково</span></span></td><td><a href="https://tracker.example.com/TASK-123#comment-42" target="_blank" rel="noopener"><span data-l="en">vendor reply, 02.12, in the task</span><span data-l="uk">відповідь сервісу, 02.12, у задачі</span></a></td></tr>
+        <tr><td><span data-l="en">Photo storage in the EU</span><span data-l="uk">Сховище фото в ЄС</span></td><td><span class="tag bad"><span data-l="en">unknown</span><span data-l="uk">невідомо</span></span></td><td><button class="link" type="button" data-go="ask"><span data-l="en">question to the vendor</span><span data-l="uk">питання до сервісу</span></button></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="stage-head"><h2><span data-l="en">Options</span><span data-l="uk">Варіанти</span></h2></div>
+    <div class="subtabs" role="tablist">
+      <button role="tab" id="tab-opt-a" aria-controls="opt-a" aria-selected="true">A · SDK <span class="tag ok"><span data-l="en">recommended</span><span data-l="uk">рекомендація</span></span></button>
+      <button role="tab" id="tab-opt-b" aria-controls="opt-b" aria-selected="false" tabindex="-1">B · <span data-l="en">Own chat</span><span data-l="uk">Свій чат</span></button>
+    </div>
+    <div class="subpanel box" id="opt-a" role="tabpanel" aria-labelledby="tab-opt-a">
+      <p><span data-l="en">The app opens the SDK chat screen. Messages go straight to the vendor.</span><span data-l="uk">Застосунок відкриває екран чату з SDK. Повідомлення йдуть напряму в сервіс.</span></p>
+      <div class="flow">
+        <div class="app"><span class="n">1</span><b><span data-l="en">App</span><span data-l="uk">Застосунок</span></b><span><span data-l="en">opens the SDK</span><span data-l="uk">відкриває SDK</span></span></div>
+        <div><span class="n">2</span><b><span data-l="en">Vendor</span><span data-l="uk">Сервіс</span></b><span><span data-l="en">stores the dialog</span><span data-l="uk">зберігає діалог</span></span></div>
+        <div><span class="n">3</span><b><span data-l="en">Agent</span><span data-l="uk">Оператор</span></b><span><span data-l="en">answers in the vendor panel</span><span data-l="uk">відповідає в панелі сервісу</span></span></div>
+      </div>
+      <div class="pc">
+        <div class="plus"><h3><span data-l="en">Pros</span><span data-l="uk">Плюси</span></h3><ul><li><span data-l="en">The agent panel is ready.</span><span data-l="uk">Панель оператора вже готова.</span></li><li><span data-l="en">No backend changes.</span><span data-l="uk">Бекенд не змінюється.</span></li></ul></div>
+        <div class="minus"><h3><span data-l="en">Cons</span><span data-l="uk">Мінуси</span></h3><ul><li><span data-l="en">Limited chat look.</span><span data-l="uk">Вигляд чату обмежений.</span></li><li><span data-l="en">A monthly fee per agent.</span><span data-l="uk">Щомісячна плата за оператора.</span></li></ul></div>
+      </div>
+      <details class="explain"><summary><span data-l="en">Details</span><span data-l="uk">Детально</span></summary><div><p><span data-l="en">The SDK adds about 4 MB to the build. The backend gives the user sign-in as a token.</span><span data-l="uk">SDK додає близько 4 МБ до збірки. Вхід користувача бекенд передає токеном.</span></p></div></details>
+    </div>
+    <div class="subpanel box" id="opt-b" role="tabpanel" aria-labelledby="tab-opt-b" hidden>
+      <p><span data-l="en">The app and the backend have their own chat. Agents work in a new admin panel.</span><span data-l="uk">Застосунок і бекенд мають свій чат. Оператори працюють у новій адмін-панелі.</span></p>
+      <div class="pc">
+        <div class="plus"><h3><span data-l="en">Pros</span><span data-l="uk">Плюси</span></h3><ul><li><span data-l="en">Full control of look and data.</span><span data-l="uk">Повний контроль вигляду і даних.</span></li></ul></div>
+        <div class="minus"><h3><span data-l="en">Cons</span><span data-l="uk">Мінуси</span></h3><ul><li><span data-l="en">An agent panel is needed.</span><span data-l="uk">Потрібна панель оператора.</span></li><li><span data-l="en">About 5 sprints.</span><span data-l="uk">Близько 5 спринтів.</span></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="stage-head"><h2><span data-l="en">How it looks</span><span data-l="uk">Як це виглядає</span></h2></div>
+    <div class="phones">
+      <div class="phone-col">
+        <div class="phone"><div class="sbar"></div><div class="abar"><span data-l="en">Support</span><span data-l="uk">Підтримка</span></div>
+          <div class="scr"><div class="tile"><span data-l="en">Agent: Hello! How can I help?</span><span data-l="uk">Оператор: Добрий день! Чим допомогти?</span></div><div class="tile hl"><span data-l="en">Input field and photo button</span><span data-l="uk">Поле вводу і кнопка фото</span></div></div>
+          <div class="nav"><span>●</span><span>●</span><span>●</span><span>●</span></div></div>
+        <p class="phone-cap"><span data-l="en">Option A: the SDK screen. The dashed part cannot be changed.</span><span data-l="uk">Варіант A: екран SDK. Пунктиром — частина, яку не можна змінити.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="stage-head"><h2><span data-l="en">Work per side · option A</span><span data-l="uk">Робота за сторонами · варіант A</span></h2></div>
+    <div class="work">
+      <div><h3><span data-l="en">Design</span><span data-l="uk">Дизайн</span></h3><ul><li><span data-l="en">Colours and font in the SDK settings</span><span data-l="uk">Кольори й шрифт у налаштуваннях SDK</span></li></ul></div>
+      <div><h3><span data-l="en">Backend</span><span data-l="uk">Бекенд</span></h3><ul><li><span data-l="en">User token</span><span data-l="uk">Видача токена користувача</span></li></ul></div>
+      <div><h3><span data-l="en">App</span><span data-l="uk">Застосунок</span></h3><ul><li><span data-l="en">Embed the SDK</span><span data-l="uk">Вбудувати SDK</span></li><li><span data-l="en">Push for a new message</span><span data-l="uk">Push про нове повідомлення</span></li></ul></div>
+      <div><h3>QA</h3><ul><li><span data-l="en">Cases with photos and without network</span><span data-l="uk">Сценарії з фото і без мережі</span></li></ul></div>
+    </div>
+  </section>
+
+  <section id="ask">
+    <div class="stage-head"><h2><span data-l="en">Question to the vendor</span><span data-l="uk">Питання до сервісу</span></h2></div>
+    <div class="box">
+      <dl class="kv">
+        <dt><span data-l="en">In plain words</span><span data-l="uk">Простими словами</span></dt><dd><span data-l="en">Where are the photos that a user sends in the chat?</span><span data-l="uk">Де лежать фото, які користувач надсилає в чат?</span></dd>
+        <dt><span data-l="en">The docs say</span><span data-l="uk">У документації</span></dt><dd><a href="https://example.com/docs/privacy" target="_blank" rel="noopener"><span data-l="en">"Data in the EU"</span><span data-l="uk">«Дані в ЄС»</span></a><span data-l="en">, nothing about files.</span><span data-l="uk">, про файли — нічого.</span></dd>
+        <dt><span data-l="en">It affects</span><span data-l="uk">На що впливає</span></dt><dd><span data-l="en">The choice of option A.</span><span data-l="uk">Вибір варіанта A.</span></dd>
+      </dl>
+      <div class="msg">
+        <div class="msg-head"><span><span data-l="en">Message to the vendor</span><span data-l="uk">Повідомлення сервісу</span></span><button class="copy" type="button" data-copy-from="ask-vendor">Copy</button></div>
+        <p class="msg-text" id="ask-vendor"><span data-l="en">Hello! Please tell us: in which region do you store files and photos from the chat? Can we pick the EU region for files?</span><span data-l="uk">Добрий день! Уточніть, будь ласка: у якому регіоні ви зберігаєте файли й фото з чату? Чи можна обрати регіон ЄС для файлів?</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="decision">
+    <div class="stage-head"><h2><span data-l="en">Team decision</span><span data-l="uk">Рішення команди</span></h2><span class="tag warn"><span data-l="en">open</span><span data-l="uk">відкрите</span></span></div>
+    <div class="box">
+      <dl class="kv">
+        <dt><span data-l="en">Problem</span><span data-l="uk">Проблема</span></dt><dd><span data-l="en">Chat history after a move to a new phone.</span><span data-l="uk">Історія чату після переходу на новий телефон.</span></dd>
+        <dt><span data-l="en">Now</span><span data-l="uk">Зараз</span></dt><dd><span data-l="en">The SDK keeps the history per vendor account.</span><span data-l="uk">SDK зберігає історію за обліковим записом сервісу.</span></dd>
+        <dt><span data-l="en">Proposal</span><span data-l="uk">Пропозиція</span></dt><dd><span data-l="en">The backend links the vendor account to the user ID.</span><span data-l="uk">Бекенд прив'язує обліковий запис сервісу до ID користувача.</span></dd>
+        <dt><span data-l="en">Cost</span><span data-l="uk">Ціна</span></dt><dd><span data-l="en">1 backend task, about 2 days.</span><span data-l="uk">1 задача на бекенді, близько 2 днів.</span></dd>
+        <dt><span data-l="en">Alternative</span><span data-l="uk">Альтернатива</span></dt><dd><span data-l="en">The history is lost when the phone changes.</span><span data-l="uk">Історія зникає при зміні телефону.</span></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="stage-head"><h2><span data-l="en">Sources</span><span data-l="uk">Джерела</span></h2></div>
+    <div class="sources">
+      <div><h3><span data-l="en">Chat vendor</span><span data-l="uk">Сервіс чату</span></h3><ul>
+        <li><a href="https://example.com/docs" target="_blank" rel="noopener"><span data-l="en">SDK documentation</span><span data-l="uk">Документація SDK</span></a></li>
+        <li><a href="https://tracker.example.com/TASK-123#comment-42" target="_blank" rel="noopener"><span data-l="en">Vendor reply, 02.12.2026</span><span data-l="uk">Відповідь сервісу, 02.12.2026</span></a></li>
+      </ul></div>
+    </div>
+  </section>
+  <p class="foot"><span data-l="en">Input documents:</span><span data-l="uk">Вхідні документи:</span> <a href="https://tracker.example.com/TASK-123" target="_blank" rel="noopener">TASK-123</a> · <a href="https://design.example.com/chat" target="_blank" rel="noopener"><span data-l="en">chat screen mockup</span><span data-l="uk">макет екрана чату</span></a></p>
+</div>
+<script data-team-doc>%%SCRIPT%%</script>
+</body>
+</html>

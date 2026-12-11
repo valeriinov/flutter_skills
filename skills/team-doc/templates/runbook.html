@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Push notifications: steps</title>
+<meta name="claude:search" content="Template of a step-by-step runbook by role: role cards filter the stages, each stage has numbered steps with copyable values, a ready message and linked sources. English with a Ukrainian translation. Neutral style without project branding.">
+<style data-team-doc>%%STYLE%%</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand-row">
+      <span class="logo" aria-hidden="true">PN</span>
+      <div>
+        <p class="eyebrow"><span data-l="en">Runbook · December 2026</span><span data-l="uk">Інструкція · грудень 2026</span></p>
+        <h1><span data-l="en">Push notifications: keys for iOS and Android</span><span data-l="uk">Push-сповіщення: ключі для iOS і Android</span></h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language / Мова">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="uk" aria-pressed="false">UK</button>
+      </div>
+    </div>
+    <p class="sub">
+      <span data-l="en">Who does what so that the app gets push notifications. Tap your role: the page shows only your stages. The content is a template sample.</span>
+      <span data-l="uk">Хто що робить, щоб застосунок отримував push-сповіщення. Натисніть свою роль — сторінка покаже тільки ваші етапи. Вміст — зразок для шаблону.</span>
+    </p>
+    <div class="who" aria-label="Roles / Ролі">
+      <button type="button" data-role="pm" aria-pressed="false"><b>PM</b><span><span data-l="en">access in the Apple and Google accounts</span><span data-l="uk">доступи в акаунтах Apple і Google</span></span></button>
+      <button type="button" data-role="dev" aria-pressed="false"><b><span data-l="en">Developer</span><span data-l="uk">Розробник</span></b><span><span data-l="en">config files in the app</span><span data-l="uk">файли конфігурації в застосунку</span></span></button>
+      <button type="button" data-role="be" aria-pressed="false"><b><span data-l="en">Backend</span><span data-l="uk">Бекенд</span></b><span><span data-l="en">server key and a test send</span><span data-l="uk">ключ сервера і тестове надсилання</span></span></button>
+    </div>
+  </header>
+
+  <section data-role="pm">
+    <div class="stage-head"><span class="k"><span data-l="en">Stage 1</span><span data-l="uk">Етап 1</span></span><h2><span data-l="en">Give access</span><span data-l="uk">Видати доступи</span></h2><span class="tag app">PM</span></div>
+    <ol class="steps">
+      <li class="step"><div class="body">
+        <p class="t"><span data-l="en">Add the developer to Apple Developer</span><span data-l="uk">Додайте розробника в Apple Developer</span></p>
+        <p><span data-l="en">Role: <b>Developer</b>, with no access to finance.</span><span data-l="uk">Роль — <b>Developer</b>, без доступу до фінансів.</span></p>
+        <div class="val"><span class="lab"><span data-l="en">Developer email</span><span data-l="uk">Пошта розробника</span></span><code>dev@example.com</code><button class="copy" type="button">Copy</button></div>
+      </div></li>
+      <li class="step"><div class="body">
+        <p class="t"><span data-l="en">Send the developer a message</span><span data-l="uk">Надішліть розробнику повідомлення</span></p>
+        <div class="msg">
+          <div class="msg-head"><span><span data-l="en">Message to the developer</span><span data-l="uk">Повідомлення розробнику</span></span><button class="copy" type="button" data-copy-from="msg-pm">Copy</button></div>
+          <p class="msg-text" id="msg-pm"><span data-l="en">Hi! I added you to Apple Developer with the Developer role. You can now create the APNs key for push notifications.</span><span data-l="uk">Привіт! Додав тебе в Apple Developer з роллю Developer. Можна створювати ключ APNs для push-сповіщень.</span></p>
+        </div>
+      </div></li>
+    </ol>
+    <p class="callout warn"><b><span data-l="en">Note.</span><span data-l="uk">Увага.</span></b> <span data-l="en">Apple gives the APNs key file once. If the file is lost, you need a new key.</span><span data-l="uk">Apple видає файл ключа APNs один раз. Якщо файл загубився, потрібен новий ключ.</span></p>
+  </section>
+
+  <section data-role="dev">
+    <div class="stage-head"><span class="k"><span data-l="en">Stage 2</span><span data-l="uk">Етап 2</span></span><h2><span data-l="en">Connect the app</span><span data-l="uk">Підключити застосунок</span></h2><span class="tag app"><span data-l="en">Developer</span><span data-l="uk">Розробник</span></span></div>
+    <ol class="steps">
+      <li class="step"><div class="body">
+        <p class="t"><span data-l="en">Put the config files in place</span><span data-l="uk">Покладіть файли конфігурації</span></p>
+        <div class="chips"><code>ios/Runner/GoogleService-Info.plist</code><code>android/app/google-services.json</code></div>
+      </div></li>
+      <li class="step"><div class="body">
+        <p class="t"><span data-l="en">Turn on the capability in Xcode</span><span data-l="uk">Увімкніть можливість у Xcode</span></p>
+        <p>Signing &amp; Capabilities → <b>Push Notifications</b>.</p>
+      </div></li>
+      <li class="step"><div class="body">
+        <p class="t"><span data-l="en">Check the device token</span><span data-l="uk">Перевірте токен пристрою</span></p>
+        <div class="cmd"><code>flutter run --flavor qa</code><button class="copy" type="button">Copy</button></div>
+        <details class="explain"><summary><span data-l="en">What the log shows</span><span data-l="uk">Що має бути в лозі</span></summary><div><p><span data-l="en">The line</span><span data-l="uk">Рядок</span> <code>FCM token:</code> <span data-l="en">and a long token after it.</span><span data-l="uk">і довгий токен після нього.</span></p></div></details>
+      </div></li>
+    </ol>
+  </section>
+
+  <section data-role="be">
+    <div class="stage-head"><span class="k"><span data-l="en">Stage 3</span><span data-l="uk">Етап 3</span></span><h2><span data-l="en">Send a test notification</span><span data-l="uk">Надіслати тестове сповіщення</span></h2><span class="tag app"><span data-l="en">Backend</span><span data-l="uk">Бекенд</span></span></div>
+    <ol class="steps">
+      <li class="step"><div class="body">
+        <p class="t"><span data-l="en">Send a notification to the token from stage 2</span><span data-l="uk">Надішліть сповіщення на токен з етапу 2</span></p>
+        <div class="code"><pre><code>curl -X POST https://fcm.googleapis.com/v1/projects/PROJECT_ID/messages:send \
+  -H "Authorization: Bearer $TOKEN" -d @message.json</code></pre><button class="copy" type="button">Copy</button></div>
+      </div></li>
+    </ol>
+    <p class="callout ok"><b><span data-l="en">Done when</span><span data-l="uk">Готово, якщо</span></b> <span data-l="en">the notification comes to a phone with the app closed.</span><span data-l="uk">сповіщення прийшло на телефон із закритим застосунком.</span></p>
+  </section>
+
+  <section data-role="pm dev be">
+    <div class="stage-head"><span class="k"><span data-l="en">Next</span><span data-l="uk">Далі</span></span><h2><span data-l="en">After this</span><span data-l="uk">Після цього</span></h2></div>
+    <div class="box"><ul>
+      <li><span data-l="en">The developer adds the tap handler for a notification.</span><span data-l="uk">Розробник додає обробку натискання на сповіщення.</span></li>
+      <li><span data-l="en">The PM creates a task for the notification texts.</span><span data-l="uk">PM ставить задачу на тексти сповіщень.</span></li>
+    </ul></div>
+  </section>
+
+  <p class="src"><span data-l="en">Sources:</span><span data-l="uk">Джерела:</span> <a href="https://firebase.google.com/docs/cloud-messaging" target="_blank" rel="noopener">Firebase Cloud Messaging</a> · <a href="https://developer.apple.com/documentation/usernotifications" target="_blank" rel="noopener">Apple User Notifications</a></p>
+</div>
+<script data-team-doc>%%SCRIPT%%</script>
+</body>
+</html>

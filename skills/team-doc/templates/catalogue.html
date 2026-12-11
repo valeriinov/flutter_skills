@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep links: where each link opens</title>
+<meta name="claude:search" content="Template of a reference research: a catalogue table with combinable filters, search and rows that open details, a legend of what is missing, a what-if picker, questions to review and linked code sources. English with a Ukrainian translation. Neutral style without project branding.">
+<style data-team-doc>%%STYLE%%</style>
+</head>
+<body>
+<div class="wrap wide">
+  <header>
+    <div class="brand-row">
+      <span class="logo" aria-hidden="true">DL</span>
+      <div>
+        <p class="eyebrow"><span data-l="en">Research</span><span data-l="uk">Дослідження</span> · <a href="https://tracker.example.com/TASK-456" target="_blank" rel="noopener">TASK-456</a> · 11.12.2026</p>
+        <h1><span data-l="en">Deep links: where each link opens</span><span data-l="uk">Глибокі посилання: куди веде кожне</span></h1>
+      </div>
+      <div class="lang" role="group" aria-label="Language / Мова">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="uk" aria-pressed="false">UK</button>
+      </div>
+    </div>
+    <p class="sub">
+      <span data-l="en">Every link that the app accepts, the screen it opens and the parameters that screen needs. The content is a template sample.</span>
+      <span data-l="uk">Усі посилання, які приймає застосунок, екран, який кожне відкриває, і параметри, потрібні цьому екрану. Вміст — зразок для шаблону.</span>
+    </p>
+    <nav class="toc">
+      <a href="#main"><span data-l="en">Summary</span><span data-l="uk">Головне</span></a>
+      <a href="#catalogue"><span data-l="en">Catalogue</span><span data-l="uk">Каталог</span></a>
+      <a href="#screens"><span data-l="en">Screens</span><span data-l="uk">Екрани</span></a>
+      <a href="#whatif"><span data-l="en">What if</span><span data-l="uk">Що буде, якщо</span></a>
+      <a href="#review"><span data-l="en">To review</span><span data-l="uk">Переглянути</span></a>
+      <a href="#code"><span data-l="en">Sources</span><span data-l="uk">Джерела</span></a>
+    </nav>
+  </header>
+
+  <section id="main">
+    <div class="stage-head"><h2><span data-l="en">Summary</span><span data-l="uk">Головне</span></h2></div>
+    <div class="box"><table class="facts"><tbody>
+      <tr><td><span class="tag ok"><span data-l="en">works</span><span data-l="uk">працює</span></span></td><td><span data-l="en">3 of 6 links open the right screen.</span><span data-l="uk">3 з 6 посилань відкривають потрібний екран.</span></td></tr>
+      <tr><td><span class="tag warn"><span data-l="en">app only</span><span data-l="uk">лише застосунок</span></span></td><td><span data-l="en">The chat link already has the order ID. The app ignores it: a fix in the app is enough.</span><span data-l="uk">Посилання на чат уже несе ID замовлення. Застосунок його ігнорує: досить змінити застосунок.</span></td></tr>
+      <tr><td><span class="tag bad"><span data-l="en">backend</span><span data-l="uk">бекенд</span></span></td><td><span data-l="en">The promo link has no code. The backend must add it.</span><span data-l="uk">Посилання на акцію не несе код. Бекенд має його додати.</span></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="catalogue" data-catalogue>
+    <div class="stage-head"><h2><span data-l="en">Catalogue of links</span><span data-l="uk">Каталог посилань</span></h2><span class="count"></span></div>
+    <p class="small"><span data-l="en">Tap a row for details. Filters combine.</span><span data-l="uk">Натисніть рядок, щоб побачити подробиці. Фільтри поєднуються.</span></p>
+    <div class="filters">
+      <div class="frow"><span class="lbl"><span data-l="en">From</span><span data-l="uk">Звідки</span></span>
+        <button class="chip" type="button" data-key="from" data-value="push">Push</button>
+        <button class="chip" type="button" data-key="from" data-value="email">Email</button>
+        <button class="chip" type="button" data-key="from" data-value="web"><span data-l="en">Website</span><span data-l="uk">Сайт</span></button>
+      </div>
+      <div class="frow"><span class="lbl"><span data-l="en">Status</span><span data-l="uk">Статус</span></span>
+        <button class="chip" type="button" data-key="status" data-value="ok"><span data-l="en">works</span><span data-l="uk">працює</span></button>
+        <button class="chip" type="button" data-key="status" data-value="app"><span data-l="en">app only</span><span data-l="uk">лише застосунок</span></button>
+        <button class="chip" type="button" data-key="status" data-value="be"><span data-l="en">backend</span><span data-l="uk">бекенд</span></button>
+        <button class="chip" type="button" data-key="status" data-value="none"><span data-l="en">opens nothing</span><span data-l="uk">нікуди не веде</span></button>
+      </div>
+      <div class="frow"><span class="lbl"><span data-l="en">Search</span><span data-l="uk">Пошук</span></span><input type="search" aria-label="Search / Пошук" placeholder="/order, orderId…"></div>
+    </div>
+    <div class="legend">
+      <span><span class="tag ok"><span data-l="en">works</span><span data-l="uk">працює</span></span> <span data-l="en">opens the right screen</span><span data-l="uk">відкриває потрібний екран</span></span>
+      <span><span class="tag warn"><span data-l="en">app only</span><span data-l="uk">лише застосунок</span></span> <span data-l="en">the link has the data; the app must read it</span><span data-l="uk">дані є в посиланні; застосунок має їх читати</span></span>
+      <span><span class="tag bad"><span data-l="en">backend</span><span data-l="uk">бекенд</span></span> <span data-l="en">the backend must add a parameter</span><span data-l="uk">бекенд має додати параметр</span></span>
+    </div>
+    <div class="box"><table class="stack catalogue">
+      <thead><tr><th><span data-l="en">Link</span><span data-l="uk">Посилання</span></th><th><span data-l="en">From</span><span data-l="uk">Звідки</span></th><th><span data-l="en">Parameters</span><span data-l="uk">Параметри</span></th><th><span data-l="en">Opens</span><span data-l="uk">Відкриває</span></th><th><span data-l="en">Status</span><span data-l="uk">Статус</span></th></tr></thead>
+      <tbody>
+        <tr data-from="push email" data-status="ok"><td><code>/order/{id}</code></td><td>Push, email</td><td><code>orderId</code></td><td><span data-l="en">Order details</span><span data-l="uk">Деталі замовлення</span></td><td><span class="tag ok"><span data-l="en">works</span><span data-l="uk">працює</span></span></td></tr>
+        <tr class="more" hidden><td colspan="5"><span data-l="en">A closed order opens in the archive.</span><span data-l="uk">Закрите замовлення відкривається в архіві.</span></td></tr>
+        <tr data-from="push" data-status="app"><td><code>/chat/{orderId}</code></td><td>Push</td><td><code>orderId</code></td><td><span data-l="en">Order details, not the chat</span><span data-l="uk">Деталі замовлення, не чат</span></td><td><span class="tag warn"><span data-l="en">app only</span><span data-l="uk">лише застосунок</span></span></td></tr>
+        <tr class="more" hidden><td colspan="5"><span data-l="en">The router reads only the first path segment.</span><span data-l="uk">Роутер читає лише перший сегмент шляху.</span> <a href="https://code.example.com/app/blob/main/lib/router/deep_links.dart#L42" target="_blank" rel="noopener"><code>deep_links.dart:42</code></a></td></tr>
+        <tr data-from="email web" data-status="be"><td><code>/promo</code></td><td><span data-l="en">Email, website</span><span data-l="uk">Email, сайт</span></td><td>—</td><td><span data-l="en">Home</span><span data-l="uk">Головний екран</span></td><td><span class="tag bad"><span data-l="en">backend</span><span data-l="uk">бекенд</span></span></td></tr>
+        <tr data-from="push" data-status="none"><td><code>/reminder</code></td><td>Push</td><td>—</td><td><span data-l="en">Nothing: the app stays on the current screen</span><span data-l="uk">Нічого: застосунок лишається на поточному екрані</span></td><td><span class="tag bad"><span data-l="en">opens nothing</span><span data-l="uk">нікуди не веде</span></span></td></tr>
+        <tr data-from="web" data-status="ok"><td><code>/profile</code></td><td><span data-l="en">Website</span><span data-l="uk">Сайт</span></td><td>—</td><td><span data-l="en">Profile</span><span data-l="uk">Профіль</span></td><td><span class="tag ok"><span data-l="en">works</span><span data-l="uk">працює</span></span></td></tr>
+        <tr data-from="email" data-status="ok"><td><code>/reset/{token}</code></td><td>Email</td><td><code>token</code></td><td><span data-l="en">New password</span><span data-l="uk">Новий пароль</span></td><td><span class="tag ok"><span data-l="en">works</span><span data-l="uk">працює</span></span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="screens">
+    <div class="stage-head"><h2><span data-l="en">Screens and their parameters</span><span data-l="uk">Екрани і їхні параметри</span></h2></div>
+    <div class="box"><table class="stack">
+      <thead><tr><th><span data-l="en">Screen</span><span data-l="uk">Екран</span></th><th><span data-l="en">Needs</span><span data-l="uk">Потребує</span></th><th><span data-l="en">Links that have it</span><span data-l="uk">Посилання, що це несуть</span></th></tr></thead>
+      <tbody>
+        <tr><td><span data-l="en">Order chat</span><span data-l="uk">Чат замовлення</span></td><td><code>orderId</code></td><td><code>/order/{id}</code>, <code>/chat/{orderId}</code></td></tr>
+        <tr><td><span data-l="en">Promo</span><span data-l="uk">Акція</span></td><td><code>promoCode</code></td><td>—</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="whatif">
+    <div class="stage-head"><h2><span data-l="en">What if a link opens another screen</span><span data-l="uk">Що буде, якщо посилання відкриє інший екран</span></h2></div>
+    <div class="box">
+      <div class="pick">
+        <label><span data-l="en">Link</span><span data-l="uk">Посилання</span><select id="wiLink"></select></label>
+        <label><span data-l="en">New screen</span><span data-l="uk">Новий екран</span><select id="wiScreen"></select></label>
+      </div>
+      <p class="callout" id="wiOut" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="review">
+    <div class="stage-head"><h2><span data-l="en">To review</span><span data-l="uk">Що варто переглянути</span></h2></div>
+    <div class="box">
+      <h3><span data-l="en">1. Should the chat link open the chat?</span><span data-l="uk">1. Чи має посилання на чат відкривати чат?</span></h3>
+      <dl class="kv">
+        <dt><span data-l="en">Now</span><span data-l="uk">Зараз</span></dt><dd><span data-l="en">It opens the order details.</span><span data-l="uk">Відкриває деталі замовлення.</span></dd>
+        <dt><span data-l="en">Proposal</span><span data-l="uk">Пропозиція</span></dt><dd><span data-l="en">The app opens the order chat.</span><span data-l="uk">Застосунок відкриває чат замовлення.</span></dd>
+        <dt><span data-l="en">Cost</span><span data-l="uk">Ціна</span></dt><dd><span data-l="en">A change in the app only.</span><span data-l="uk">Зміна лише в застосунку.</span></dd>
+        <dt><span data-l="en">Alternative</span><span data-l="uk">Альтернатива</span></dt><dd><span data-l="en">Keep it as it is.</span><span data-l="uk">Лишити як є.</span></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="code">
+    <div class="stage-head"><h2><span data-l="en">Sources in code</span><span data-l="uk">Джерела в коді</span></h2></div>
+    <div class="sources"><ul>
+      <li><span data-l="en">App, link → screen:</span><span data-l="uk">Застосунок, посилання → екран:</span> <a href="https://code.example.com/app/blob/main/lib/router/deep_links.dart" target="_blank" rel="noopener"><code>lib/router/deep_links.dart</code></a></li>
+      <li><span data-l="en">Backend, link builder:</span><span data-l="uk">Бекенд, збирання посилань:</span> <a href="https://code.example.com/api/blob/main/src/links/link.service.ts" target="_blank" rel="noopener"><code>src/links/link.service.ts</code></a></li>
+    </ul></div>
+  </section>
+</div>
+<script data-team-doc>%%SCRIPT%%</script>
+<script>
+{
+  // Document data for the what-if picker: the screen needs, the link carries.
+  const SCREENS = { order: { en: 'Order details', uk: 'Деталі замовлення', need: ['orderId'] }, chat: { en: 'Order chat', uk: 'Чат замовлення', need: ['orderId'] }, promo: { en: 'Promo', uk: 'Акція', need: ['promoCode'] }, home: { en: 'Home', uk: 'Головний екран', need: [] } };
+  const LINKS = { '/order/{id}': ['orderId'], '/chat/{orderId}': ['orderId'], '/promo': [], '/reminder': [] };
+  const T = {
+    en: { ok: 'Enough: the link already has', none: 'Enough: the screen needs no parameters.', miss: 'Not enough: the backend must add' },
+    uk: { ok: 'Досить: посилання вже несе', none: 'Досить: екрану не потрібні параметри.', miss: 'Не досить: бекенд має додати' },
+  };
+  const link = document.getElementById('wiLink');
+  const screen = document.getElementById('wiScreen');
+  const out = document.getElementById('wiOut');
+  const lang = () => (document.documentElement.lang === 'uk' ? 'uk' : 'en');
+  const fill = () => {
+    const keep = screen.value;
+    link.innerHTML = Object.keys(LINKS).map(k => `<option>${k}</option>`).join('');
+    screen.innerHTML = Object.entries(SCREENS).map(([k, s]) => `<option value="${k}">${s[lang()]}</option>`).join('');
+    if (keep) { screen.value = keep; }
+  };
+  const show = () => {
+    const has = LINKS[link.value] || [];
+    const need = SCREENS[screen.value].need;
+    const miss = need.filter(p => !has.includes(p));
+    const t = T[lang()];
+    out.className = 'callout ' + (miss.length ? 'bad' : 'ok');
+    out.textContent = miss.length ? `${t.miss} ${miss.join(', ')}.` : need.length ? `${t.ok} ${need.join(', ')}.` : t.none;
+  };
+  fill(); show();
+  link.addEventListener('change', show);
+  screen.addEventListener('change', show);
+  new MutationObserver(() => { const l = link.value; fill(); link.value = l; show(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+}
+</script>
+</body>
+</html>
