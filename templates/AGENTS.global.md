@@ -120,6 +120,8 @@ done.
 A step the session's tools can do — checking that a push landed, exporting a file, a click
 in the built-in browser — the agent does itself. The user is handed only what needs their
 hands, their credentials or their decision, and the hand-off says which of the three.
+When a connector has no tool for an action (deleting a Jira attachment), the agent does it
+in the built-in browser.
 
 A review run spends its agents by phase: the search up to 8 on a branch over 25
 non-generated files and 1 on a smaller one, the fix up to 4 workers, the re-review 1.
