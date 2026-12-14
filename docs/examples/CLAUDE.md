@@ -29,6 +29,13 @@ new skill for a rarely-performed operation.
   and the denial reason in one line. Then offer to switch this session to ask
   mode, so the user approves the step. Never hand the command to the user.
 
+### Claude in Chrome
+
+- When `list_connected_browsers` returns no browser, start Chrome yourself:
+  `open -a "Google Chrome" --args --profile-directory="Default"`. Wait a few
+  seconds, then call `list_connected_browsers` again. Never ask the user to
+  start Chrome.
+
 ### Git
 
 - Never add a `Co-Authored-By` trailer to commit messages unless the user
