@@ -30,6 +30,8 @@ Before implementing:
 - A document handed to people needs no other source. Each question or proposal in it
   states the problem, the current state, the proposal, its cost and the
   alternatives. It never points to a plan or a chat the reader has not seen.
+  A pull request description, a Jira text and a code comment follow this rule too. None of
+  them names an id, a tool or a discussion its reader cannot open.
 - In a document handed to people, the actor is a named side (the client, the
   backend, the product owner), never "we".
 - Project first. A backend contract, a ticket, a business analyst's note or a
@@ -84,6 +86,8 @@ The test: Every changed line should trace directly to the user's request.
   keeps the branch. Make it the last action of the turn: a session inside that
   worktree has no directory after it. Report the script's line; never remove a kept
   worktree by hand.
+- In a repository of the user's own, a finished task leaves one branch on origin: `main`.
+  The agent deletes the merged temporary branches there. A branch with no copy on origin stays.
 
 ### 4. Goal-Driven Execution
 
