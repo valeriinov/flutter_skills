@@ -4,7 +4,9 @@
 The role comes from the last skill in the transcript, the agent type and the description.
 A skill the agent loads inside a routed run (`lint`, `drive-device`) keeps the run's skill;
 a slash command of the user starts a new run.
-A call outside the routed roles, `inherit`, or any read error leaves the input as it is.
+A call outside the routed roles, `inherit`, a model the call or the agent file already
+names, or any read error leaves the input as it is: auto mode gives no verdict on a
+call whose input a hook changed after its review.
 """
 import json
 import re
@@ -12,6 +14,8 @@ import sys
 from pathlib import Path
 
 ROUTING = Path.home() / ".claude" / "model-routing.json"
+AGENTS = Path.home() / ".claude" / "agents"
+DECLARED_MODEL = re.compile(r"^model:\s*(\S+)\s*$", re.MULTILINE)
 SCOUT_SKILLS = {"make-plan", "backend-contract"}
 AGENT_ROLES = {"device-worker", "committer", "pr-preparer", "worker"}
 RUN_SKILLS = SCOUT_SKILLS | {"implement-plan", "review-changes"}
@@ -28,12 +32,22 @@ def main():
     model = json.loads(ROUTING.read_text()).get(role, {}).get("model")
     if model in (None, "inherit"):
         return
+    if model in (tool_input.get("model"), declared_model(tool_input.get("subagent_type"))):
+        return
     print(json.dumps({
         "hookSpecificOutput": {
             "hookEventName": "PreToolUse",
             "updatedInput": {**tool_input, "model": model},
         }
     }))
+
+
+def declared_model(agent_type):
+    agent_file = AGENTS / f"{agent_type}.md"
+    if not agent_type or not agent_file.is_file():
+        return None
+    match = DECLARED_MODEL.search(agent_file.read_text())
+    return match.group(1) if match else None
 
 
 def last_skill(transcript):
