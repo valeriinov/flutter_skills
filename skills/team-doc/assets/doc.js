@@ -8,17 +8,18 @@
     uk: { copy: 'Копіювати', copied: 'Скопійовано', selected: 'Виділено: натисніть ⌘C' },
   };
   const lang = () => (labels[root.lang] ? root.lang : 'en');
+  root.classList.add('js');
 
-  // Language switch: present only in bilingual documents.
-  const langButtons = [...document.querySelectorAll('[data-set-lang]')];
+  // Language switch: the CSS shows the language of the checked radio; the script keeps <html lang> in step and remembers the choice.
+  const langInputs = [...document.querySelectorAll('.lang input[data-set-lang]')];
   const setLang = value => {
     root.lang = value;
-    langButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === value)));
+    langInputs.forEach(i => { i.checked = i.dataset.setLang === value; });
     document.querySelectorAll('button.copy').forEach(b => { b.textContent = labels[lang()].copy; });
     save('lang', value);
   };
-  langButtons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
-  if (langButtons.length) { setLang(load('lang') || root.lang); }
+  langInputs.forEach(i => i.addEventListener('change', () => setLang(i.dataset.setLang)));
+  if (langInputs.length) { setLang(load('lang') || root.lang); }
 
   // Tabs: every [role=tablist] works on its own; the top .tabs list also writes the hash.
   const lists = [...document.querySelectorAll('[role="tablist"]')];
@@ -88,17 +89,6 @@
   };
   roleButtons.forEach(b => b.addEventListener('click', () => setRole(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.role)));
   if (roleButtons.length) { setRole(load('role') || ''); }
-
-  // Stacked tables: each cell gets its column name in each language for the phone layout.
-  const headText = (th, l) => { const part = th.querySelector('[data-l="' + l + '"]'); return (part || th).textContent.trim(); };
-  document.querySelectorAll('table.stack').forEach(t => {
-    const head = [...t.querySelectorAll('thead th')];
-    t.querySelectorAll('tbody tr:not(.more)').forEach(tr => [...tr.children].forEach((td, i) => {
-      const th = head[i];
-      td.dataset.labelEn = th ? headText(th, 'en') : '';
-      td.dataset.labelUk = th ? headText(th, 'uk') : '';
-    }));
-  });
 
   // Catalogue: chips of one key combine with OR, different keys and the search combine with AND.
   // A row followed by tr.more opens that detail row on click or Enter.

@@ -12,6 +12,7 @@
     await new Promise(r => { f.onload = r; });
     const d = f.contentDocument;
     d.documentElement.lang = lang;
+    const radio = d.getElementById('lang-' + lang); if (radio) { radio.checked = true; }
     d.querySelectorAll('[hidden]').forEach(e => { e.hidden = false; });
     d.querySelectorAll('details').forEach(e => { e.open = true; });
     await new Promise(r => setTimeout(r, 50));

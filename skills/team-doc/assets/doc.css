@@ -10,7 +10,14 @@
   --font-mono: Menlo, ui-monospace, "SF Mono", monospace;
   color-scheme: light;
 }
-html[lang="en"] [data-l="uk"], html[lang="uk"] [data-l="en"] { display: none !important; }
+/* The language radios switch the text without JavaScript: iOS Quick Look and in-app file viewers run no script. */
+html:has(#lang-en:checked) [data-l="uk"], html:has(#lang-uk:checked) [data-l="en"] { display: none !important; }
+@supports not selector(:has(*)) { html[lang="en"] [data-l="uk"], html[lang="uk"] [data-l="en"] { display: none !important; } }
+/* Without JavaScript: controls that need it are hidden, and every tab panel and detail row is shown. */
+html:not(.js) .who, html:not(.js) button.copy, html:not(.js) .tabs, html:not(.js) .subtabs,
+html:not(.js) [data-catalogue] .chip, html:not(.js) [data-catalogue] input[type="search"], html:not(.js) .pick { display: none !important; }
+html:not(.js) .panel[hidden], html:not(.js) .subpanel[hidden] { display: grid !important; }
+html:not(.js) tr.more[hidden] { display: table-row !important; }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 16px; }
 body { background: var(--ground); color: var(--ink); font: 15px/1.55 var(--font-body); margin: 0;
@@ -30,8 +37,10 @@ h3 { font: 700 15px/1.3 var(--font-body); margin: 0; }
 p { margin: 0; }
 .sub { color: var(--muted); font-size: 14px; max-width: 64ch; }
 .lang { display: flex; gap: 2px; padding: 3px; background: var(--track); border-radius: 10px; flex: none; align-self: start; }
-.lang button { font: 700 12px/1 var(--font-body); border: 0; background: transparent; color: var(--muted); padding: 7px 10px; border-radius: 8px; cursor: pointer; }
-.lang button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(28,26,23,.12); }
+.lang input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.lang label { font: 700 12px/1 var(--font-body); color: var(--muted); padding: 7px 10px; border-radius: 8px; cursor: pointer; }
+.lang input:checked + label { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(28,26,23,.12); }
+.lang input:focus-visible + label { outline: 2px solid var(--brand); outline-offset: 1px; }
 
 /* Tabs: .tabs for pages, .subtabs for options or packages inside a page */
 .tabs, .subtabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; justify-self: start; max-width: 100%; }
@@ -206,7 +215,9 @@ table.catalogue tr.more > td { background: var(--brand-bg2); padding: 10px 12px;
   table.stack tr.more { border-top: 0; padding-top: 0; }
   table.stack tr.more > td::before { content: none; }
   table.stack td::before { content: attr(data-label-en); display: block; font: 700 11px/1.3 var(--font-body); color: var(--muted); }
-  html[lang="uk"] table.stack td::before { content: attr(data-label-uk); }
+  html:has(#lang-uk:checked) table.stack td::before { content: attr(data-label-uk); }
+  @supports not selector(:has(*)) { html[lang="uk"] table.stack td::before { content: attr(data-label-uk); } }
+  html:not(.js) table.stack tr.more[hidden] { display: grid !important; }
 }
 @media (max-width: 560px), (pointer: coarse) { button.copy { min-height: 40px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

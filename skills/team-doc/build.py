@@ -4,9 +4,11 @@ python3 build.py <page.html> [<out.html>]
 
 A page with %%STYLE%% / %%SCRIPT%% gets assets/doc.css and assets/doc.js inlined.
 A built page gets the content of its <style data-team-doc> and <script data-team-doc>
-replaced with the current assets. Out defaults to the input path. The checks run on the
+replaced with the current assets. Each cell of a table.stack gets its column name in both
+languages (data-label-en, data-label-uk) for the phone layout, so it needs no script. Out defaults to the input path. The checks run on the
 result; on any error nothing is written and the exit code is 1.
 """
+import html as htmllib
 import re
 import sys
 from html.parser import HTMLParser
@@ -20,6 +22,9 @@ class Node:
     def __init__(self, tag, attrs, parent):
         self.tag, self.attrs, self.parent, self.children = tag, dict(attrs), parent, []
         self.line = 0
+        self.col = 0
+        self.start_text = ''
+        self.texts = []
 
     def classes(self):
         return (self.attrs.get('class') or '').split()
@@ -28,6 +33,9 @@ class Node:
         yield self
         for c in self.children:
             yield from c.walk()
+
+    def text(self):
+        return ''.join(t if isinstance(t, str) else t.text() for t in self.texts)
 
     def has_link(self):
         return any((n.tag == 'a' and n.attrs.get('href')) or (n.tag == 'button' and 'data-go' in n.attrs) for n in self.walk())
@@ -41,10 +49,15 @@ class Tree(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         node = Node(tag, attrs, self.cur)
-        node.line = self.getpos()[0]
+        node.line, node.col = self.getpos()
+        node.start_text = self.get_starttag_text()
         self.cur.children.append(node)
+        self.cur.texts.append(node)
         if tag not in VOID:
             self.cur = node
+
+    def handle_data(self, data):
+        self.cur.texts.append(data)
 
     def handle_endtag(self, tag):
         n = self.cur
@@ -58,9 +71,36 @@ def assemble(html):
     css = (HERE / 'assets/doc.css').read_text()
     js = (HERE / 'assets/doc.js').read_text()
     if '%%STYLE%%' in html:
-        return html.replace('%%STYLE%%', css).replace('%%SCRIPT%%', js)
+        return label_stack_cells(html.replace('%%STYLE%%', css).replace('%%SCRIPT%%', js))
     html = re.sub(r'(<style data-team-doc>).*?(</style>)', lambda m: m.group(1) + css + m.group(2), html, count=1, flags=re.S)
-    return re.sub(r'(<script data-team-doc>).*?(</script>)', lambda m: m.group(1) + js + m.group(2), html, count=1, flags=re.S)
+    html = re.sub(r'(<script data-team-doc>).*?(</script>)', lambda m: m.group(1) + js + m.group(2), html, count=1, flags=re.S)
+    return label_stack_cells(html)
+
+
+def head_label(th, lang):
+    part = next((n for n in th.walk() if n.attrs.get('data-l') == lang), None)
+    return ' '.join((part or th).text().split())
+
+
+def label_stack_cells(html):
+    tree = Tree()
+    tree.feed(html)
+    starts = [0]
+    for line in html.split('\n'):
+        starts.append(starts[-1] + len(line) + 1)
+    edits = []
+    for table in (n for n in tree.root.walk() if n.tag == 'table' and 'stack' in n.classes()):
+        heads = [n for n in table.walk() if n.tag == 'th' and any(a.tag == 'thead' for a in ancestors(n))]
+        rows = [n for n in table.walk() if n.tag == 'tr' and 'more' not in n.classes() and any(a.tag == 'tbody' for a in ancestors(n))]
+        for tr in rows:
+            for i, td in enumerate(c for c in tr.children if c.tag == 'td'):
+                th = heads[i] if i < len(heads) else None
+                tag = re.sub(r'\s+data-label-(?:en|uk)="[^"]*"', '', td.start_text)
+                labels = ''.join(f' data-label-{l}="{htmllib.escape(head_label(th, l) if th else "", quote=True)}"' for l in ('en', 'uk'))
+                edits.append((starts[td.line - 1] + td.col, len(td.start_text), tag[:-1] + labels + '>'))
+    for pos, size, text in sorted(edits, reverse=True):
+        html = html[:pos] + text + html[pos + size:]
+    return html
 
 
 def check(html):
@@ -73,11 +113,14 @@ def check(html):
     tree.feed(html)
     nodes = list(tree.root.walk())
     html_node = next((n for n in nodes if n.tag == 'html'), None)
-    langs = [n.attrs['data-set-lang'] for n in nodes if 'data-set-lang' in n.attrs]
-    if sorted(langs) != ['en', 'uk']:
-        errors.append('the language switch must have exactly the buttons en and uk')
+    switch = [n for n in nodes if 'data-set-lang' in n.attrs]
+    radios = [n for n in switch if n.tag == 'input' and n.attrs.get('type') == 'radio' and n.attrs.get('id') == 'lang-' + n.attrs['data-set-lang']]
+    if sorted(n.attrs['data-set-lang'] for n in radios) != ['en', 'uk'] or len(switch) != 2:
+        errors.append('the language switch must be exactly the radio inputs #lang-en and #lang-uk with data-set-lang')
     if html_node is None or html_node.attrs.get('lang') not in ('en', 'uk'):
         errors.append('<html lang> must be en or uk: the primary language')
+    elif [n.attrs['data-set-lang'] for n in radios if 'checked' in n.attrs] != [html_node.attrs['lang']]:
+        errors.append('the radio of the <html lang> language, and only it, must be checked')
     for n in nodes:
         lang = n.attrs.get('data-l')
         if lang not in ('en', 'uk'):

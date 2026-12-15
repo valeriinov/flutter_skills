@@ -65,19 +65,26 @@ For mixed content, use the template of the primary goal and add the blocks it la
    `docs/<topic-slug>.html` in the current repository.
 3. **Write** the content in the copy. Keep the class names and the markup of each block.
 4. **Build:** `python3 build.py <page>`. Fix each error it prints and build again.
-5. **Check the widths.** Serve the folder over http, open the page in a browser, and run
+5. **Check without JavaScript.** Quick Look on iOS and the file viewers of mail and chat
+   apps run no script. Open the page there or with JavaScript off. The language switch
+   must work, and every section must show.
+6. **Check the widths.** Serve the folder over http, open the page in a browser, and run
    `overflow.js` in its console. It must print `no overflow`. Look at the page at 320px and at
    desktop width.
-6. **Deliver.** When the session can publish an HTML artifact, publish the built page and give
-   the link. Give the path of the file in all cases.
+7. **Deliver.** When the session can publish an HTML artifact, publish the built page and give
+   the link. A new artifact is private: tell the user to share it from its page before they
+   send the link. Give the path of the file in all cases.
 
 To restyle an old document after the assets change, run `python3 build.py <page>` on it.
 
 ## Language
 
-- English is the primary language: `<html lang="en">`, the `EN` button first and pressed.
+- English is the primary language: `<html lang="en">`, the radio `#lang-en` first and `checked`.
 - Ukrainian is the translation. When the user asks for Ukrainian first, set
-  `<html lang="uk">` and put `UK` first and pressed.
+  `<html lang="uk">`, put the radio `#lang-uk` first and make it `checked`.
+- The language switch is CSS only: two radio inputs `#lang-en` and `#lang-uk` in `.lang`.
+  `doc.js` adds the class `js` to `<html>`. Without it, the CSS hides the role cards, the tabs,
+  the copy buttons and the filters, and shows every tab panel and detail row.
 - Every visible text is a pair of adjacent elements:
   `<span data-l="en">…</span><span data-l="uk">…</span>`. Code, commands, file names and
   product names stay outside the pair.
