@@ -105,13 +105,20 @@
     ]
   },
   "enabledPlugins": {
-    "typesafe@typesafe-ai": true
+    "typesafe@typesafe-ai": true,
+    "mini-ide@claude-mini-ide": true
   },
   "extraKnownMarketplaces": {
     "typesafe-ai": {
       "source": {
         "source": "github",
         "repo": "typesafe-ai/skills"
+      }
+    },
+    "claude-mini-ide": {
+      "source": {
+        "source": "github",
+        "repo": "valeriinov/claude-mini-ide"
       }
     }
   },
