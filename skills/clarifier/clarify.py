@@ -52,7 +52,7 @@ PASSIVE_RE = re.compile(
     r'shown|known|seen|found|kept|set|put|run|read|left|held|broken|chosen|drawn|driven|hidden|spoken|begun|'
     r'brought|bought|caught|taught|thought|told|sold|paid|laid|meant|lost|won|got|gotten|split|cut|shut|spent|'
     r'understood|rewritten|overridden)(?!\w)', re.I)
-GENERATED_DART_SUFFIXES = ('.g.dart', '.freezed.dart', '.gr.dart', '.config.dart')
+GENERATED_DART_SUFFIXES = ('.g.dart', '.freezed.dart', '.gr.dart', '.config.dart', '.names.dart', '.tailor.dart')
 NAME_THE_ACTION = 'name the specific action (checks, refreshes, returns, sends)'
 NON_VERB_ING = {'thing', 'string', 'during', 'nothing', 'something', 'anything', 'everything'}
 WEAK_MODALS = {
