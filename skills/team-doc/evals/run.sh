@@ -12,7 +12,7 @@ done
 out=$(python3 build.py evals/bad.html "$tmp/bad.html"); code=$?
 [ $code -eq 1 ] || { echo "FAIL bad.html exit $code"; fail=1; }
 [ ! -e "$tmp/bad.html" ] || { echo "FAIL bad.html was written"; fail=1; }
-for want in 'exactly the radio inputs #lang-en and #lang-uk' '<html lang> must be en or uk' 'has no uk pair' 'source without a link in <p class="src">' 'source without a link in <li' 'needs rel="noopener"' '<link> loads a remote file'; do
+for want in 'exactly the radio inputs #lang-en and #lang-uk' '<html lang> must be en or uk' 'has no uk pair' 'source without a link in <p class="src">' 'source without a link in <li' 'needs rel="noopener"' '<link> loads a remote file' 'links to a repository file'; do
   grep -qF "$want" <<<"$out" || { echo "FAIL missing: $want"; fail=1; }
 done
 rm -rf "$tmp"

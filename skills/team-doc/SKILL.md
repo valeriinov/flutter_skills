@@ -19,7 +19,7 @@ when the content needs it. Take a block from another template when the content n
 | `templates/guide.html` | A tool, a package or a process that several audiences use. | Tabs per audience → Overview (idea, process strip, words) → steps per audience → install routes → questions. |
 | `templates/runbook.html` | A setup or a procedure: several roles do steps in order. | Role cards → one stage per role and step group → "After this" → sources line. A role card hides the stages of other roles, so one page is the full version and the version for one role. |
 | `templates/research.html` | Options to compare, then one decision. | Blocker, words → summary tiles → checked facts → options on sub-tabs → screen mockup → work per side → question to the vendor → team decision → sources. |
-| `templates/catalogue.html` | A map of many similar items: what leads where, what each item has, what is missing. | Summary as a table of status tags → catalogue with filters, search and detail rows → second table (what each target needs) → what-if picker → points to review → sources in code. |
+| `templates/catalogue.html` | A map of many similar items: what leads where, what each item has, what is missing. | Summary as a table of status tags → catalogue with filters, search and detail rows → second table (what each target needs) → what-if picker → points to review → sources. |
 
 For mixed content, use the template of the primary goal and add the blocks it lacks.
 
@@ -100,8 +100,9 @@ To restyle an old document after the assets change, run `python3 build.py <page>
 - Do not cite a fact with no link as a source. Write where the fact came from and that no
   record of it is available.
 - An open question in a table links to its question block (`button.link data-go="<id>"`).
-- A fact from code links to the file, and to the line when the line matters. Use the
-  repository URL of the file. A page in the same repository can use a relative path.
+- The readers have no access to the project code. The page names no project file, path or
+  code line, and links to no repository file. A fact from code is a statement about what the
+  app or the backend does; its `file:line` stays in the conversation.
 
 ## Look
 

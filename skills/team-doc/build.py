@@ -15,6 +15,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 HERE = Path(__file__).parent
+CODE_LINK = re.compile(r'/(-/)?(blob|tree)/|\.(dart|kt|kts|swift|java|ts|tsx|py|go|rb|gradle)(#|\?|$)')
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
 
@@ -136,6 +137,8 @@ def check(html):
         cited = 'src' in cls or 'foot' in cls or (n.tag == 'li' and any('sources' in a.classes() for a in ancestors(n)))
         if cited and not n.has_link():
             errors.append(f'line {n.line}: a source without a link in <{n.tag} class="{" ".join(cls)}">')
+        if n.tag == 'a' and CODE_LINK.search(n.attrs.get('href') or ''):
+            errors.append(f'line {n.line}: <a> links to a repository file; the readers have no access to the code')
         if n.tag == 'a' and n.attrs.get('target') == '_blank' and 'noopener' not in (n.attrs.get('rel') or ''):
             errors.append(f'line {n.line}: <a target="_blank"> needs rel="noopener"')
         if n.tag in ('script', 'img', 'iframe') and re.match(r'https?:', n.attrs.get('src') or ''):

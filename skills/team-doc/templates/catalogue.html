@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deep links: where each link opens</title>
-<meta name="claude:search" content="Template of a reference research: a catalogue table with combinable filters, search and rows that open details, a legend of what is missing, a what-if picker, questions to review and linked code sources. English with a Ukrainian translation. Neutral style without project branding.">
+<meta name="claude:search" content="Template of a reference research: a catalogue table with combinable filters, search and rows that open details, a legend of what is missing, a what-if picker, questions to review and linked sources. English with a Ukrainian translation. Neutral style without project branding.">
 <style data-team-doc>%%STYLE%%</style>
 </head>
 <body>
@@ -72,7 +72,7 @@
         <tr data-from="push email" data-status="ok"><td><code>/order/{id}</code></td><td>Push, email</td><td><code>orderId</code></td><td><span data-l="en">Order details</span><span data-l="uk">Деталі замовлення</span></td><td><span class="tag ok"><span data-l="en">works</span><span data-l="uk">працює</span></span></td></tr>
         <tr class="more" hidden><td colspan="5"><span data-l="en">A closed order opens in the archive.</span><span data-l="uk">Закрите замовлення відкривається в архіві.</span></td></tr>
         <tr data-from="push" data-status="app"><td><code>/chat/{orderId}</code></td><td>Push</td><td><code>orderId</code></td><td><span data-l="en">Order details, not the chat</span><span data-l="uk">Деталі замовлення, не чат</span></td><td><span class="tag warn"><span data-l="en">app only</span><span data-l="uk">лише застосунок</span></span></td></tr>
-        <tr class="more" hidden><td colspan="5"><span data-l="en">The router reads only the first path segment.</span><span data-l="uk">Роутер читає лише перший сегмент шляху.</span> <a href="https://code.example.com/app/blob/main/lib/router/deep_links.dart#L42" target="_blank" rel="noopener"><code>deep_links.dart:42</code></a></td></tr>
+        <tr class="more" hidden><td colspan="5"><span data-l="en">The router reads only the first path segment.</span><span data-l="uk">Роутер читає лише перший сегмент шляху.</span></td></tr>
         <tr data-from="email web" data-status="be"><td><code>/promo</code></td><td><span data-l="en">Email, website</span><span data-l="uk">Email, сайт</span></td><td>—</td><td><span data-l="en">Home</span><span data-l="uk">Головний екран</span></td><td><span class="tag bad"><span data-l="en">backend</span><span data-l="uk">бекенд</span></span></td></tr>
         <tr data-from="push" data-status="none"><td><code>/reminder</code></td><td>Push</td><td>—</td><td><span data-l="en">Nothing: the app stays on the current screen</span><span data-l="uk">Нічого: застосунок лишається на поточному екрані</span></td><td><span class="tag bad"><span data-l="en">opens nothing</span><span data-l="uk">нікуди не веде</span></span></td></tr>
         <tr data-from="web" data-status="ok"><td><code>/profile</code></td><td><span data-l="en">Website</span><span data-l="uk">Сайт</span></td><td>—</td><td><span data-l="en">Profile</span><span data-l="uk">Профіль</span></td><td><span class="tag ok"><span data-l="en">works</span><span data-l="uk">працює</span></span></td></tr>
@@ -117,10 +117,10 @@
   </section>
 
   <section id="code">
-    <div class="stage-head"><h2><span data-l="en">Sources in code</span><span data-l="uk">Джерела в коді</span></h2></div>
+    <div class="stage-head"><h2><span data-l="en">Sources</span><span data-l="uk">Джерела</span></h2></div>
     <div class="sources"><ul>
-      <li><span data-l="en">App, link → screen:</span><span data-l="uk">Застосунок, посилання → екран:</span> <a href="https://code.example.com/app/blob/main/lib/router/deep_links.dart" target="_blank" rel="noopener"><code>lib/router/deep_links.dart</code></a></li>
-      <li><span data-l="en">Backend, link builder:</span><span data-l="uk">Бекенд, збирання посилань:</span> <a href="https://code.example.com/api/blob/main/src/links/link.service.ts" target="_blank" rel="noopener"><code>src/links/link.service.ts</code></a></li>
+      <li><a href="https://tracker.example.com/TASK-123" target="_blank" rel="noopener"><span data-l="en">Task with the list of links</span><span data-l="uk">Задача зі списком посилань</span></a></li>
+      <li><a href="https://example.com/docs/deep-links" target="_blank" rel="noopener"><span data-l="en">Link format agreed with the backend</span><span data-l="uk">Формат посилань, погоджений з бекендом</span></a></li>
     </ul></div>
   </section>
 </div>
