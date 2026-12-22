@@ -1,0 +1,32 @@
+{
+  "title": "Заказы в новой папке",
+  "summary": "Список заказов и каталог товаров переезжают в папку магазина.",
+  "concept": "Список заказов и каталог товаров лежат в разных папках. Обе части переезжают в папку магазина. Экран заказов читает каталог.",
+  "lang": "ru",
+  "ui": {"new": "новое", "changed": "меняется", "same": "без изменений", "context": "рядом",
+         "overview": "Общая схема", "files": "Файлы"},
+  "entities": [
+    {"id": "orders", "name": "Список заказов и фильтр статусов", "code": "shop/orders, shop/filter", "status": "changed",
+     "change": "один на все экраны магазина",
+     "files": [{"path": "lib/shop/orders/orders_list.dart", "status": "changed",
+                "edits": [{"kind": "change", "text": "фильтр берёт статусы из каталога"}]}]},
+    {"id": "catalog", "name": "Каталог товаров", "code": "shop/catalog", "status": "changed",
+     "change": "новая папка",
+     "files": [{"path": "lib/shop/catalog/catalog.dart", "from": "lib/catalog/catalog.dart", "status": "moved"}]}
+  ],
+  "links": [{"from": "orders", "to": "catalog", "label": "читает"}],
+  "sections": [
+    {"title": "Каталог переезжает",
+     "takeaway": "Файлы каталога лежат в папке магазина.",
+     "entities": ["catalog"]},
+    {"title": "Экран читает каталог",
+     "takeaway": "Экран заказов берёт товары из каталога.",
+     "flow": {
+       "nodes": [
+         {"id": "read", "label": "Экран заказов просит список товаров", "entity": "orders", "note": "при каждом открытии"},
+         {"id": "give", "label": "Каталог отдаёт товары", "entity": "catalog"}
+       ],
+       "edges": [{"from": "read", "to": "give"}]
+     }}
+  ]
+}

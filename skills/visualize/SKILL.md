@@ -151,7 +151,8 @@ merges into the point it serves.
 - Entity — `name` is what a non-developer calls it; `code` the identifier as written in code or
   on the wire (optional for actors such as "backend"); `change` what becomes different (required
   unless `same`); `files` every file the document changes for it — never a document it only
-  references. `"artifact": true` marks a file, link or config that takes no step at run time: an
+  references. The page shows the files only in the file tree, not in a node.
+  `"artifact": true` marks a file, link or config that takes no step at run time: an
   old skill sent to the trash, a symlink, an export list. An artifact stays off every `flow`. The
   page lists it under the overall diagram as "name → change".
 - File — `{"path", "status", "edits"}`; `path` names one file, never a folder (`lib/flow/`): list

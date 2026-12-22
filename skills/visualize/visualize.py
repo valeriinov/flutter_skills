@@ -501,20 +501,20 @@ def section_graph(doc, own):
     return nodes, links
 
 
-def mermaid_source(doc, node_ids, links, direction, own=None, with_files=False):
+def mermaid_source(doc, node_ids, links, direction, own=None):
     entities = [entity for entity in doc.get('entities', []) if entity['id'] in node_ids]
     lines = [f'flowchart {direction}']
     for entity in entities:
         is_context = own is not None and entity['id'] not in own
         css_class = 'context' if is_context else entity['status']
-        label = node_label(entity, is_context, with_files)
+        label = node_label(entity, is_context)
         lines.append(f'  {node_id(entity["id"])}["{label}"]:::{css_class}')
     for link in links:
         lines.append(f'  {node_id(link["from"])} -->|{edge_text(mermaid_text(link["label"]))}| {node_id(link["to"])}')
     return '\n'.join(lines)
 
 
-def node_label(entity, is_context, with_files):
+def node_label(entity, is_context):
     parts = [f'<b>{mermaid_text(entity["name"])}</b>']
     if entity.get('code'):
         parts.append(f"<span class='n-code'>{code_text(entity['code'])}</span>")
@@ -522,9 +522,6 @@ def node_label(entity, is_context, with_files):
         return '<br/>'.join(parts)
     if entity.get('change'):
         parts.append(f"<span class='n-change'>{mermaid_text(entity['change'])}</span>")
-    if with_files:
-        parts += [f"<span class='n-file'>{mermaid_text(Path(file['path']).name)}</span>"
-                  for file in entity.get('files', [])]
     return '<br/>'.join(parts)
 
 
@@ -772,7 +769,7 @@ def section_html(doc, index, section):
         top.append(diagram(flow_source(doc, section['flow']), wide_labels(doc)))
     elif own:
         nodes, links = section_graph(doc, own)
-        top.append(diagram(mermaid_source(doc, nodes, links, 'TD', own=set(own), with_files=True), wide_labels(doc)))
+        top.append(diagram(mermaid_source(doc, nodes, links, 'TD', own=set(own)), wide_labels(doc)))
     if section.get('lines'):
         top.append(lines_html(section['lines']))
     parts.append(''.join(top))
@@ -1034,8 +1031,7 @@ h3 { font-family: var(--f-body); font-weight: 700; font-size: 18px; margin: 16px
 code { font-family: var(--f-mono); font-size: max(12px, .86em); background: var(--badge); color: var(--ink-3); padding: 1px 5px; border-radius: 6px; }
 """
 
-# Safari paints a node-label span that is inline with its own font, or has opacity, away from its
-# foreignObject; .n-code and .n-file stay inline-block and dim through color.
+# Safari paints a node-label span that has opacity away from its foreignObject; .n-code dims through color.
 VISUAL_CSS = """.eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); margin: 18px 0 8px; }
 .diagram { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; overflow-x: auto; text-align: center; }
 .h2-block .diagram { background: var(--blue-bg2); border-color: var(--line); padding: 12px; margin: 4px 0 12px; }
@@ -1047,9 +1043,7 @@ section > .diagram { width: min(1100px, calc(100vw - 32px)); position: relative;
 .diagram .node rect { rx: 10px; ry: 10px; }
 :is(.diagram, .zoom-body) .node :is(rect, polygon) { filter: drop-shadow(0 2px 3px rgba(21, 24, 35, .10)); }
 .mermaid-src { display: none; }
-.n-code { display: inline-block; font-family: var(--f-mono); font-size: 14px; color: color-mix(in srgb, currentColor 80%, transparent); }
-.n-change { font-size: 15px; font-style: italic; }
-.n-file { display: inline-block; font-family: var(--f-mono); font-size: 13px; color: color-mix(in srgb, currentColor 70%, transparent); }
+.n-code { color: color-mix(in srgb, currentColor 80%, transparent); }
 .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 10px 0 28px; }
 .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
 .legend .new::before, .mark.new { background: var(--node-new-bg); border-color: var(--node-new-border); }
@@ -1213,9 +1207,13 @@ a { color: var(--blue); }
 """
 
 RUNTIME_JS = r"""
-// Mermaid measures an edge label inside the rendered svg before it reaches the page, so only
+// Mermaid measures a label inside the rendered svg before it reaches the page, so only
 // the svg's own themeCSS shapes the box the layout reserves for it.
-const EDGE_LABEL_SIZE_CSS = `
+// Safari paints a node-label span that is inline with its own font away from its foreignObject;
+// .n-code stays inline-block.
+const LABEL_SIZE_CSS = `
+  .n-code { display: inline-block; font-family: var(--f-mono); font-size: 14px; }
+  .n-change { font-size: 15px; font-style: italic; }
   .labelBkg { max-width: none !important; }
   span.edgeLabel { display: inline-block; padding: 0 4px; font-size: 13px; font-weight: 500; font-style: italic; line-height: 1.5; white-space: nowrap; }
   span.edgeLabel:has(.n-branch) { border-width: 1.5px; border-style: solid; border-radius: 999px; padding: 1px 10px; font-style: normal; font-weight: 700; }
@@ -1264,7 +1262,7 @@ function renderVisual(root, options = {}) {
       edgeLabelBackground: cssVar('--card'), fontFamily: cssVar('--f-body'), fontSize: '17px',
     },
     flowchart: { curve: 'linear', nodeSpacing: 28, rankSpacing: 48, padding: 12, wrappingWidth: 200, htmlLabels: true, useMaxWidth: false },
-    themeCSS: EDGE_LABEL_SIZE_CSS,
+    themeCSS: LABEL_SIZE_CSS,
   };
   const LABEL_STOPS = [0.5, 0.62, 0.38, 0.72, 0.28, 0.8, 0.2];
   const LABEL_FLOOR = 12 / 13;
@@ -1408,7 +1406,8 @@ function renderVisual(root, options = {}) {
   }));
   root.querySelectorAll('.ftree').forEach(bindFileTree);
   return (async () => {
-    await document.fonts.ready;
+    // fonts.ready waits only for fonts that visible text uses; the code font may first appear inside a diagram.
+    await Promise.allSettled([document.fonts.load(`14px ${cssVar('--f-mono')}`, root.textContent), document.fonts.ready]);
     for (const pre of root.querySelectorAll('.mermaid-src')) {
       renderVisual.count = (renderVisual.count || 0) + 1;
       const source = [pre.textContent.replaceAll('BRANCH_STROKE', cssVar('--node-branch-border'))
