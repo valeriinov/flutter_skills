@@ -10,9 +10,9 @@ import sys
 from pathlib import Path
 
 STATUSES = ('new', 'changed', 'same')
-FILE_STATUSES = STATUSES + ('deleted',)
-FILE_STATUS_ORDER = ('deleted', 'new', 'changed', 'same')
-FILE_BADGES = {'new': 'A', 'changed': 'M', 'deleted': 'D'}
+FILE_STATUSES = STATUSES + ('moved', 'deleted')
+FILE_STATUS_ORDER = ('deleted', 'moved', 'new', 'changed', 'same')
+FILE_BADGES = {'new': 'A', 'changed': 'M', 'moved': 'R', 'deleted': 'D'}
 EDIT_MARKS = {'add': '+', 'change': '~', 'remove': '−', 'rename': '↺'}
 EDIT_KINDS = tuple(EDIT_MARKS)
 VIEW_TYPES = ('shape', 'table', 'steps', 'images')
@@ -182,14 +182,35 @@ def file_problems(owner, files):
     found = []
     for file in files:
         where = f'{owner}: file {file.get("path")}'
-        if not all(file.get('path', '').split('/')):
-            found.append(f'{where} is a folder or has an empty segment; name the files, not the folder')
+        found += move_problems(where, file) if file.get('status') == 'moved' else path_problems(where, file)
         if file.get('status') not in FILE_STATUSES:
             found.append(f'{where} has no valid status')
-        if file.get('status') != 'same' and not file.get('edits'):
+        if file.get('status') not in ('same', 'moved') and not file.get('edits'):
             found.append(f'{where} is {file.get("status")} but has no "edits"')
         found += edit_problems(where, file.get('edits', []))
     return found
+
+
+def path_problems(where, file):
+    found = []
+    if not all(file.get('path', '').split('/')):
+        found.append(f'{where} is a folder or has an empty segment; name the files, not the folder')
+    if file.get('from'):
+        found.append(f'{where} has "from" but is not "moved"')
+    return found
+
+
+def move_problems(where, file):
+    path, origin = file.get('path', ''), file.get('from', '')
+    if not origin:
+        return [f'{where} is moved but has no "from"']
+    if path == origin:
+        return [f'{where} is moved to the same path']
+    if path.endswith('/') != origin.endswith('/'):
+        return [f'{where}: "path" and "from" must both be files or both be folders with a trailing "/"']
+    if not all(path.removesuffix('/').split('/') + origin.removesuffix('/').split('/')):
+        return [f'{where}: "path" or "from" has an empty segment']
+    return []
 
 
 def edit_problems(where, edits):
@@ -808,24 +829,28 @@ def files_tree_html(doc, files):
     labels = concept_labels(doc)
     merged = merged_files(files)
     stats = ''.join(f'<span class="stat {status}">{mark}{count}</span>'
-                    for status, mark in (('new', '+'), ('changed', '~'), ('deleted', '−'))
+                    for status, mark in (('new', '+'), ('changed', '~'), ('moved', '→'), ('deleted', '−'))
                     if (count := sum(file['status'] == status for file in merged)))
     summary = (f'<summary><span class="pm"></span>{html.escape(doc["ui"]["files"])}'
                f'<span class="stats">{stats}</span></summary>')
     tools = (f'<div class="tree-tools"><button type="button" data-act="open">{html.escape(labels["open"])}</button>'
              f'<button type="button" data-act="close">{html.escape(labels["close"])}</button></div>')
     hint = (f'<div class="fdetail-hint">{html.escape(labels["hint"])}</div>'
-            if any(file['edits'] for file in merged) else '')
+            if any(file_edits(file) for file in merged) else '')
     tree = f'<div class="tree-root">{dir_html(file_tree(merged))}</div>'
     return f'<details class="ftree" open>{summary}{tools}{tree}{hint}<div class="fdetail" hidden></div></details>'
 
 
 def merged_files(files):
+    origins = {file['path']: file['from'] for file in files if file.get('from')}
     by_path = {}
     for file in files:
-        known = by_path.setdefault(file['path'], {'path': file['path'], 'status': file['status'], 'edits': []})
+        origin = file.get('from') or origins.get(file['path'])
+        known = by_path.setdefault((file['path'], origin), {'path': file['path'], 'status': file['status'], 'edits': []})
         known['status'] = min(known['status'], file['status'], key=file_status_rank)
         known['edits'] += file.get('edits', [])
+        if origin:
+            known['from'] = origin
     return list(by_path.values())
 
 
@@ -836,12 +861,17 @@ def file_status_rank(status):
 def file_tree(files):
     root = {'dirs': {}, 'files': []}
     for file in files:
-        *folders, name = file['path'].split('/')
+        *folders, name = split_path(file['path'])
         node = root
         for folder in folders:
             node = node['dirs'].setdefault(folder, {'dirs': {}, 'files': []})
         node['files'].append({**file, 'name': name})
     return root
+
+
+def split_path(path):
+    parts = path.removesuffix('/').split('/')
+    return parts[:-1] + [parts[-1] + '/'] if path.endswith('/') else parts
 
 
 def dir_html(node):
@@ -864,15 +894,37 @@ def file_count(node):
 def file_html(file):
     status = file['status']
     badge = f'<span class="badge {status}">{FILE_BADGES[status]}</span>' if status in FILE_BADGES else ''
-    focus = ' tabindex="0"' if file['edits'] else ''
-    row = (f'<div class="t-row file"{focus}><span class="pm leaf"></span>{FILE_ICON}'
-           f'<span class="f-name {status}">{html.escape(file["name"])}</span>{badge}</div>')
-    if not file['edits']:
+    edits = file_edits(file)
+    focus = ' tabindex="0"' if edits else ''
+    icon = DIR_ICON if file['path'].endswith('/') else FILE_ICON
+    row = (f'<div class="t-row file"{focus}><span class="pm leaf"></span>{icon}'
+           f'<span class="f-name {status}">{html.escape(file["name"])}</span>{origin_html(file)}{badge}</div>')
+    if not edits:
         return f'<li>{row}</li>'
     edits = ''.join(f'<li><span class="kind {html.escape(edit.get("kind", ""))}">'
                     f'{EDIT_MARKS.get(edit.get("kind"), "")}</span>'
-                    f'<span>{inline(edit.get("text", ""))}</span></li>' for edit in file['edits'])
+                    f'<span>{inline(edit.get("text", ""))}</span></li>' for edit in edits)
     return f'<li>{row}<ul class="edits" hidden>{edits}</ul></li>'
+
+
+def file_edits(file):
+    if not file.get('from'):
+        return file['edits']
+    return [{'kind': 'rename', 'text': f'`{file["from"]}` → `{file["path"]}`'}] + file['edits']
+
+
+def origin_html(file):
+    if not file.get('from'):
+        return ''
+    *folders, name = split_path(file['from'])
+    *new_folders, new_name = split_path(file['path'])
+    if folders == new_folders:
+        origin = name
+    elif name == new_name:
+        origin = '/'.join(folders) + '/'
+    else:
+        origin = file['from']
+    return f'<span class="f-from">← {html.escape(origin)}</span>'
 
 
 def view_html(view):
@@ -1045,7 +1097,7 @@ section > .diagram { width: min(1100px, calc(100vw - 32px)); position: relative;
 .stat.new, .kind.add { background: var(--node-new-bg); border-color: var(--node-new-border); color: var(--node-new-fg); }
 .stat.changed, .kind.change { background: var(--node-changed-bg); border-color: var(--node-changed-border); color: var(--node-changed-fg); }
 .stat.deleted, .kind.remove { background: var(--node-deleted-bg); border-color: var(--node-deleted-border); color: var(--node-deleted-fg); }
-.kind.rename { background: var(--node-branch-bg); border-color: var(--node-branch-border); color: var(--node-branch-fg); }
+.stat.moved, .kind.rename { background: var(--node-branch-bg); border-color: var(--node-branch-border); color: var(--node-branch-fg); }
 .tree-tools { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px 6px; }
 .tree-tools button { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink-3); background: var(--card); border: 1px solid var(--line-2); border-radius: 999px; padding: 2px 10px; cursor: pointer; min-height: 28px; }
 .tree-root { padding: 0 8px 10px; overflow-x: auto; }
@@ -1064,10 +1116,14 @@ details[open] > summary .pm::before { content: "−"; }
 .f-name.same { color: var(--ink-2); }
 .f-name.new { color: var(--node-new-fg); }
 .f-name.changed { color: var(--node-changed-fg); }
+.f-name.moved { color: var(--node-branch-fg); }
+.f-name { flex: none; }
+.f-from { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); font-size: 12.5px; }
 .f-name.deleted { color: var(--node-deleted-fg); text-decoration: line-through; }
 .badge { margin-left: auto; padding-left: 12px; font-weight: 700; font-size: 12px; }
 .badge.new { color: var(--node-new-border); }
 .badge.changed { color: var(--node-changed-border); }
+.badge.moved { color: var(--node-branch-border); }
 .badge.deleted { color: var(--node-deleted-border); }
 .t-row.file[tabindex] { cursor: pointer; }
 .t-row.file.sel { background: var(--blue-bg); box-shadow: inset 2px 0 0 var(--blue); }
@@ -1077,6 +1133,7 @@ details[open] > summary .pm::before { content: "−"; }
 .fdetail-head .badge { margin: 0; padding: 0; }
 .fdetail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .fdetail li { display: flex; align-items: baseline; gap: 8px; font-size: 14.5px; }
+.fdetail li > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .kind { flex: none; min-width: 22px; text-align: center; font-family: var(--f-mono); font-weight: 700; font-size: 12px; border-radius: 6px; padding: 1px 6px; border: 1.5px solid; }
 .fdetail-hint { color: var(--ink-2); font-size: 13px; padding: 0 14px 10px; }
 .fdetail-hint[hidden] { display: none; }

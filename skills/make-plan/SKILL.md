@@ -138,6 +138,10 @@ parallel, so all sit on its last node); never add a node to it.
   - `concept` says what changes as a whole: the problem today, the new idea, what the reader gets.
   - A file's `edits` come from the plan's steps: one line for each class, method or key the
     step adds, changes, removes or renames.
+  - A file or folder that moves or gets a new name has two records. In `## Files` the path cell is
+    `` `old/path` → `new/path` ``. In `files` it is a `moved` entry with `from`. `check` compares
+    the two. A move map in a separate file does not replace these records: write one entry for
+    each line of the map.
   - A section's `title` is the result in plain words, its `takeaway` the conclusion, its diagram
     the change it makes; `lines` hold only how it is today and what the diagram cannot carry.
   - A question follows visualize's question shape: a short `title` and `gist` first, then

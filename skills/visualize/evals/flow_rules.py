@@ -48,6 +48,18 @@ def drop_the_overall_flow(doc):
     del doc['flow']
 
 
+def move_without_from(doc):
+    doc['entities'][0]['files'][0] = {'path': 'lib/export/export_button.dart', 'status': 'moved'}
+
+
+def move_a_file_to_a_folder(doc):
+    doc['entities'][0]['files'][0] = {'path': 'lib/export/', 'from': 'lib/orders/export_button.dart', 'status': 'moved'}
+
+
+def keep_from_on_a_changed_file(doc):
+    doc['entities'][0]['files'][0]['from'] = 'lib/export_button.dart'
+
+
 CASES = [
     ('a plain arrow with a label', label_plain_arrow, 'has label "checks"'),
     ('a folder as a file path', name_a_folder, 'name the files, not the folder'),
@@ -56,6 +68,9 @@ CASES = [
     ('an arrow into a start', enter_a_start, 'start menu has an incoming arrow'),
     ('an artifact drawn as a step', draw_an_artifact, 'is an artifact'),
     ('a branching section under an entity graph', drop_the_overall_flow, 'draw the overall diagram as a "flow"'),
+    ('a move without the old path', move_without_from, 'is moved but has no "from"'),
+    ('a file moved to a folder path', move_a_file_to_a_folder, 'both be files or both be folders'),
+    ('an old path on a changed file', keep_from_on_a_changed_file, 'has "from" but is not "moved"'),
 ]
 
 
@@ -67,7 +82,7 @@ def main():
         breaks(doc)
         found = visualize.problems(doc)
         results.append((f'rejects {name}', any(expected in problem for problem in found), '; '.join(found[:3])))
-    results += render_results(base)
+    results += render_results(base) + move_results(base)
     for name, passed, detail in results:
         print(f'{"PASS" if passed else "FAIL"}  {name}' + (f' — {detail}' if detail and not passed else ''))
     failed = sum(1 for _, passed, _ in results if not passed)
@@ -86,6 +101,30 @@ def render_results(doc):
         ('the overall diagram hides the code', 'OrderExport' not in source, ''),
         ('the legend shows the grey status', 'class="same"' in page, ''),
         ('the artifact is listed under the diagram', 'Export notes' in page and 'art-row' in page, ''),
+    ]
+
+
+def move_results(base):
+    doc = copy.deepcopy(base)
+    doc['entities'][0]['files'] = [
+        {'path': 'lib/export/export_button.dart', 'from': 'lib/orders/export_button.dart', 'status': 'moved'},
+        {'path': 'lib/export/export_button.dart', 'status': 'changed',
+         'edits': [{'kind': 'change', 'text': '`onTap` starts `OrderExport`'}]},
+        {'path': 'lib/export/csv_row.dart', 'from': 'lib/export/row.dart', 'status': 'moved'},
+        {'path': 'lib/files/', 'from': 'lib/orders/files/', 'status': 'moved'},
+        {'path': 'lib/files/', 'from': 'lib/old_files/', 'status': 'moved'},
+    ]
+    found = visualize.problems(doc)
+    page = visualize.render(doc)
+    return [
+        ('moves pass check', not found, '; '.join(found[:3])),
+        ('a moved file shows its old folder', '← lib/orders/</span><span class="badge moved">R' in page, ''),
+        ('a renamed file shows its old name', '← row.dart</span>' in page, ''),
+        ('a moved folder is one row', '>files/</span><span class="f-from">← lib/orders/</span>' in page, ''),
+        ('two folders merged into one keep both origins', '← old_files/</span>' in page, ''),
+        ('the details show both paths',
+         '<code>lib/orders/export_button.dart</code> → <code>lib/export/export_button.dart</code>' in page, ''),
+        ('the summary counts the moves', '<span class="stat moved">→4</span>' in page, ''),
     ]
 
 

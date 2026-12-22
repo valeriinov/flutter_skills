@@ -26,6 +26,7 @@ VERIFY_RE = re.compile(r'→\s*verify:')
 FILE_LINE_RE = re.compile(r'[\w./-]+:\d+')
 BACKTICK_RE = re.compile(r'`([^`]+)`')
 NOTE_RE = re.compile(r'\(\+[^)]*\)')
+MOVE_RE = re.compile(r'`([^`]+)`\s*→\s*`([^`]+)`')
 S_NUM_RE = re.compile(r'S(\d+)')
 STAGE_HEADER = ['stage', 'steps', 'depends on', 'gate', 'lane', 'status']
 LANES = {'contained', 'wide', 'closed'}
@@ -291,12 +292,12 @@ def check_plan(plan_path, root):
     tagged = [(plan_path, ln, msg) for ln, msg in sorted(problems, key=lambda p: p[0])]
     _, _, brief_path = output_paths(plan_path)
     if brief_path.exists():
-        tagged += [(brief_path, 1, msg) for msg in visual_problems(brief_path, step_ids)]
+        tagged += [(brief_path, 1, msg) for msg in visual_problems(brief_path, step_ids, planned_moves(uf))]
     elif brief_path.with_suffix('.md').exists():
         tagged.append((brief_path.with_suffix('.md'), 1, f'brief.md is not read; write {brief_path.name}'))
     contract_path = contract_visual_path(plan_path, sections, root)
     if contract_path:
-        tagged += [(contract_path, 1, msg) for msg in visual_problems(contract_path, None)]
+        tagged += [(contract_path, 1, msg) for msg in visual_problems(contract_path, None, set())]
     return tagged
 
 def load_visual(path):
@@ -305,14 +306,28 @@ def load_visual(path):
     except json.JSONDecodeError as error:
         return None, f'not valid JSON: {error}'
 
-def visual_problems(path, plan_step_ids):
+def visual_problems(path, plan_step_ids, moves):
     doc, error = load_visual(path)
     if error:
         return [error]
     problems = visualize.problems(doc)
     if plan_step_ids is not None:
         problems += brief_problems(doc, plan_step_ids)
+        problems += [f'{old} → {new} is a move in Files but no "moved" file in the brief'
+                     for old, new in sorted(moves - brief_moves(doc))]
     return problems
+
+def planned_moves(uf):
+    return {(old.rstrip('/'), new.rstrip('/'))
+            for _, rows in find_tables(uf, ['path', 'change'])
+            for _, cells in rows
+            for old, new in MOVE_RE.findall(cells[0])}
+
+def brief_moves(doc):
+    owners = doc.get('entities', []) + doc.get('sections', [])
+    return {(file.get('from', '').rstrip('/'), file.get('path', '').rstrip('/'))
+            for owner in owners
+            for file in owner.get('files', []) if file.get('status') == 'moved'}
 
 def brief_problems(doc, plan_step_ids):
     problems = [] if doc.get('lang') == 'ru' else ["lang must be 'ru'"]

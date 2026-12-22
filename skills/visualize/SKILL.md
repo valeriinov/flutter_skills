@@ -155,8 +155,13 @@ merges into the point it serves.
   old skill sent to the trash, a symlink, an export list. An artifact stays off every `flow`. The
   page lists it under the overall diagram as "name → change".
 - File — `{"path", "status", "edits"}`; `path` names one file, never a folder (`lib/flow/`): list
-  every file of a new folder. `status` is `new`, `changed`, `same` or `deleted`;
-  `deleted` is for files only. `edits` — `[{"kind", "text"}]`, required unless `same`; `kind` is
+  every file of a new folder. `status` is `new`, `changed`, `same`, `moved` or `deleted`;
+  `moved` and `deleted` are for files only. A file with a new folder or a new name is one `moved`
+  entry: `from` is the old path, `path` is the new one. Do not write it as `changed`, or as `deleted` plus
+  `new`. A folder that moves whole is one entry, with a trailing `/` in `path` and in `from`.
+  The tree shows the entry at the new path with the old one beside it.
+  `edits` — `[{"kind", "text"}]`, required unless `same` or `moved`; a `moved` file lists only the
+  changes to its content. `kind` is
   `add`, `change`, `remove` or `rename`. One edit is one line with the name from the code
   (`` class `OrderExport` ``, `` `_compress` → `_compressImage` ``); a test file names the cases it
   adds or changes. A click on the file in the tree shows its edits; a `same` file stays out of the
@@ -248,9 +253,9 @@ merges into the point it serves.
 - Text: `name`, `code`, `change` ≤40 chars; labels as above; vague variants rejected; no sentence
   in `lines` over 25 words; a `takeaway` in every section; `concept` is present, ≤5 sentences, each
   ≤25 words.
-- Files: a `path` has no empty segment, so no trailing `/`; `status` is one of `new`, `changed`,
-  `same`, `deleted`; every file but a `same` one has
-  `edits`; an edit `kind` is one of `add`,
+- Files: a `path` has no empty segment and no trailing `/`, except a `moved` folder; `status` is
+  one of `new`, `changed`, `same`, `moved`, `deleted`; a `moved` entry has `from`, and no other
+  status has it; every file but a `same` or `moved` one has `edits`; an edit `kind` is one of `add`,
   `change`, `remove`, `rename`; an edit `text` ≤15 words.
 - Payloads: a changed field shows its `values` or children; a merged `a · b` node is unchanged and
   has no example. Questions are complete: `gist` ≤2 sentences, `details` with `now`, `problem`,
