@@ -1,0 +1,29 @@
+{
+  "title": "Слои экрана заказов",
+  "summary": "Экран заказов получает новую кнопку, а хранилище само обновляет список.",
+  "concept": "Экран открывает список, а список читает хранилище. Хранилище иногда само обращается наверх. Эти обращения видны на схеме как исключения.",
+  "lang": "ru",
+  "ui": {"new": "новое", "changed": "меняется", "same": "без изменений", "context": "рядом",
+         "overview": "Общая схема", "files": "Файлы"},
+  "entities": [
+    {"id": "store", "name": "Хранилище заказов", "code": "shop/store", "status": "changed", "change": "само обновляет список"},
+    {"id": "list", "name": "Список заказов", "code": "shop/list", "status": "changed", "change": "фильтр по статусу"},
+    {"id": "screen", "name": "Экран заказов", "code": "shop/screen", "status": "changed", "change": "новая кнопка"},
+    {"id": "colors", "name": "Цвета статусов", "code": "shop/colors", "status": "changed", "change": "цвет отмены"}
+  ],
+  "links": [
+    {"from": "screen", "to": "list", "label": "открывает"},
+    {"from": "list", "to": "store", "label": "читает все заказы"},
+    {"from": "store", "to": "list", "label": "обновляет весь список", "back": true},
+    {"from": "store", "to": "screen", "label": "показывает ошибку", "back": true},
+    {"from": "store", "to": "colors", "label": "берёт цвет", "back": true}
+  ],
+  "sections": [
+    {"title": "Цвета получают цвет отмены",
+     "takeaway": "Отменённый заказ виден по цвету.",
+     "entities": ["colors"]},
+    {"title": "Хранилище обновляет список",
+     "takeaway": "Новый заказ появляется в списке сам.",
+     "entities": ["store", "list", "screen"]}
+  ]
+}

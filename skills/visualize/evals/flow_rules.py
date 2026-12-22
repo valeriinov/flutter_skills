@@ -97,6 +97,7 @@ def render_results(doc):
         ('entries share the top row', 'subgraph starts' in source, ''),
         ('outcomes carry ▸ ✓ ✕', all(glyph in source for glyph in '▸✓✕'), ''),
         ('fail and back arrows are dashed', source.count('-.->') == 2, source),
+        ('the back arrow has long dashes', f'  linkStyle 4 {visualize.BACK_STYLE}' in source, source),
         ('plain arrows carry no label', ' --> n_' in source, ''),
         ('the overall diagram hides the code', 'OrderExport' not in source, ''),
         ('the legend shows the grey status', 'class="same"' in page, ''),

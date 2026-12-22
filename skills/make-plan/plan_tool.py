@@ -475,7 +475,8 @@ def overview_node_names(doc):
 def overview_edges(doc):
     flow = doc.get('flow')
     edges = flow.get('edges', []) if flow else doc.get('links', [])
-    return [[visualize.node_id(edge['from']), visualize.node_id(edge['to'])] for edge in edges if not edge.get('hidden')]
+    return [[visualize.node_id(edge['from']), visualize.node_id(edge['to']), not flow and bool(edge.get('back'))]
+            for edge in edges if not edge.get('hidden')]
 
 def contract_payload(contract_path):
     doc, error = load_visual(contract_path)

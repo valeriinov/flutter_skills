@@ -171,6 +171,8 @@ merges into the point it serves.
   feature, or a plan that changes what the user or the app does. Only a set of code changes with
   no run-time scenario (a refactor, a rename, a move of files) leaves out `flow`. Then the page
   draws `entities` + `links`, and a link `label` is a verb: who calls, feeds, reads or writes whom.
+  An entity is above the entities it links to. A link from a lower entity to a higher one has
+  `"back": true`. The page draws a dashed arrow for it and does not move the entities.
 - Flow node — `{"id", "label", "entity", "kind", "status", "note"}`. `label` says who does what
   ("App writes the CSV file"), never only a component name. `entity` reuses an entity's name,
   code and status; the overall diagram hides the code, a section diagram shows it. `kind`:

@@ -1319,7 +1319,10 @@ function bindDiagram(svg, region) {
   });
   const labels = [...svg.querySelectorAll('g.edgeLabel')];
   svg.querySelectorAll('.edgePaths path').forEach((path, index) => {
-    const edge = edges.find(([from, to]) => new RegExp(`^L_${from}_${to}_\\d+$`).test(path.id));
+    // visualize draws a back link from its upper entity and hides the arrowhead at the lower end.
+    const isBackLink = path.style.markerEnd === 'none';
+    const edge = edges.find(([from, to, isBack]) => isBack === isBackLink
+      && new RegExp(`^L_${isBack ? to : from}_${isBack ? from : to}_\\d+$`).test(path.id));
     const label = labels[index];
     if (edge && label && label.textContent.trim()) {
       bindDiagramTarget(label, region, `${names[edge[0]] || edge[0]} → ${names[edge[1]] || edge[1]}`);

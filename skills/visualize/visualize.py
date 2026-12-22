@@ -24,6 +24,7 @@ MAX_OVERVIEW_FLOW_NODES = 10
 MAX_OVERVIEW_FLOW_EDGES = 12
 FLOW_KINDS = ('start', 'step', 'check', 'result', 'fail')
 FLOW_GLYPHS = {'start': '▸ ', 'result': '✓ ', 'fail': '✕ '}
+BACK_STYLE = 'stroke-width:1.8px,stroke-dasharray:6 4'
 MAX_LABEL_CHARS = 40
 MAX_LINK_WORDS = 3
 MAX_BRANCH_LABEL_WORDS = 6
@@ -46,11 +47,11 @@ WIDE_LABELS = {
     'en': {'swipe': 'Scroll sideways', 'full': 'Full screen'},
 }
 FLOW_LABELS = {
-    'ru': {'start': 'вход', 'result': 'итог', 'fail': 'провал', 'back': 'возврат',
+    'ru': {'start': 'вход', 'result': 'итог', 'fail': 'провал', 'back': 'возврат', 'against': 'против слоёв',
            'repo': 'Что меняется в репозитории'},
-    'uk': {'start': 'вхід', 'result': 'підсумок', 'fail': 'збій', 'back': 'повернення',
+    'uk': {'start': 'вхід', 'result': 'підсумок', 'fail': 'збій', 'back': 'повернення', 'against': 'проти шарів',
            'repo': 'Що змінюється в репозиторії'},
-    'en': {'start': 'entry', 'result': 'outcome', 'fail': 'failure', 'back': 'return',
+    'en': {'start': 'entry', 'result': 'outcome', 'fail': 'failure', 'back': 'return', 'against': 'against the layers',
            'repo': 'What changes in the repository'},
 }
 CONCEPT_LABELS = {
@@ -509,8 +510,13 @@ def mermaid_source(doc, node_ids, links, direction, own=None):
         css_class = 'context' if is_context else entity['status']
         label = node_label(entity, is_context)
         lines.append(f'  {node_id(entity["id"])}["{label}"]:::{css_class}')
+    # Mermaid ranks nodes by the direction of an arrow, so a back link is drawn from its upper entity
+    # and keeps only the arrowhead at that end.
     for link in links:
-        lines.append(f'  {node_id(link["from"])} -->|{edge_text(mermaid_text(link["label"]))}| {node_id(link["to"])}')
+        start, arrow, end = (link['to'], '<-.->', link['from']) if link.get('back') else (link['from'], '-->', link['to'])
+        lines.append(f'  {node_id(start)} {arrow}|{edge_text(mermaid_text(link["label"]))}| {node_id(end)}')
+    back = [str(index) for index, link in enumerate(links) if link.get('back')]
+    lines += [f'  linkStyle {",".join(back)} marker-end:none,{BACK_STYLE}'] if back else []
     return '\n'.join(lines)
 
 
@@ -542,23 +548,25 @@ def flow_source(doc, flow, with_code=True):
     lines += [f'  style {node_id(node["id"])} stroke:OK_STROKE,stroke-width:2.2px' for node in flow['nodes']
               if node.get('kind') == 'result' and flow_node_status(node, by_id) != 'same']
     kinds = {node['id']: node.get('kind', 'step') for node in flow['nodes']}
-    styles = {'BRANCH_STROKE,stroke-width:1.8px': [], 'FAIL_STROKE,stroke-width:1.6px': []}
+    styles = {'stroke:BRANCH_STROKE,stroke-width:1.8px': [], 'stroke:FAIL_STROKE,stroke-width:1.6px': [], BACK_STYLE: []}
     for index, edge in enumerate(flow.get('edges', [])):
         if edge.get('hidden'):
             lines.append(f'  {node_id(edge["from"])} ~~~ {node_id(edge["to"])}')
             continue
         from_branch = kinds.get(edge['from']) == 'check'
         if from_branch:
-            styles['BRANCH_STROKE,stroke-width:1.8px'].append(str(index))
+            styles['stroke:BRANCH_STROKE,stroke-width:1.8px'].append(str(index))
         if kinds.get(edge['to']) == 'fail':
-            styles['FAIL_STROKE,stroke-width:1.6px'].append(str(index))
+            styles['stroke:FAIL_STROKE,stroke-width:1.6px'].append(str(index))
+        if edge.get('back') and not from_branch:
+            styles[BACK_STYLE].append(str(index))
         text = edge_text(flow_text(edge.get('label', '')))
         if text and from_branch:
             text = f"<span class='n-branch'>{text}</span>"
         label = f'|{text}|' if text else ''
         arrow = '-.->' if is_side_arrow(edge, kinds) else '-->'
         lines.append(f'  {node_id(edge["from"])} {arrow}{label} {node_id(edge["to"])}')
-    lines += [f'  linkStyle {",".join(indexes)} stroke:{style}' for style, indexes in styles.items() if indexes]
+    lines += [f'  linkStyle {",".join(indexes)} {style}' for style, indexes in styles.items() if indexes]
     return '\n'.join(lines)
 
 
@@ -727,6 +735,8 @@ def legend(doc, flow=None):
         kinds.add('back')
     items += [f'<span class="{key}">{html.escape(FLOW_GLYPHS.get(key, ""))}{html.escape(shapes[key])}</span>'
               for key in ('start', 'result', 'fail', 'back') if key in kinds]
+    if not flow and any(link.get('back') for link in doc.get('links', [])):
+        items.append(f'<span class="back">{html.escape(shapes["against"])}</span>')
     return f'<div class="legend">{"".join(items)}</div>'
 
 
@@ -1310,8 +1320,10 @@ function renderVisual(root, options = {}) {
       .map(item => ({ ...item, shape: labelShape(svg, item.label) }))
       .filter(item => item.shape);
     const placed = [];
+    const upperArrowhead = path => (path.style.markerEnd === 'none' ? samples.get(path).slice(0, 3) : []);
     const clearOf = (item, box, strict) => !placed.some(other => boxesOverlap(other, box))
       && !nodes.some(node => boxesOverlap(node, box))
+      && !upperArrowhead(item.path).some(point => pointInBox(point, box))
       && (!strict || paths.every(path => path === item.path || !samples.get(path).some(sample => pointInBox(sample, box))));
     const put = (item, point) => {
       placed.push(labelBox(item.shape, point));
