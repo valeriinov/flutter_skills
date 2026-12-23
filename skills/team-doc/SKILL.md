@@ -11,14 +11,16 @@ skill's folder.
 
 ## Pick the template
 
-A template is a start point, not a fixed form. Each section is a block. Keep a block only
-when the content needs it. Take a block from another template when the content needs it.
+A template shows blocks with sample content. It is not a list of sections to fill. A block
+stays only when a collected fact meets its "Add it when" condition in "Blocks". A section
+with no row there stays when the sources give it content. Do not write content to fill a
+block. Take a block from another template when the content needs it.
 
 | Template | Use it when | Start set of blocks |
 |---|---|---|
 | `templates/guide.html` | A tool, a package or a process that several audiences use. | Tabs per audience → Overview (idea, process strip, words) → steps per audience → install routes → questions. |
 | `templates/runbook.html` | A setup or a procedure: several roles do steps in order. | Role cards → one stage per role and step group → "After this" → sources line. A role card hides the stages of other roles, so one page is the full version and the version for one role. |
-| `templates/research.html` | Options to compare, then one decision. | Blocker, words → summary tiles → checked facts → options on sub-tabs → screen mockup → work per side → question to the vendor → team decision → sources. |
+| `templates/research.html` | Options to compare, then one decision. | Summary tiles → checked facts → options on sub-tabs → screen mockup → work per side → team decision → sources. |
 | `templates/catalogue.html` | A map of many similar items: what leads where, what each item has, what is missing. | Summary as a table of status tags → catalogue with filters, search and detail rows → second table (what each target needs) → what-if picker → points to review → sources. |
 
 For mixed content, use the template of the primary goal and add the blocks it lacks.
@@ -39,9 +41,13 @@ For mixed content, use the template of the primary goal and add the blocks it la
 | Screen mockup | The look of a screen matters for the decision. | `.phones > .phone-col` |
 | Work per side | The decision gives work to more than one side. | `.work > div > h3 + ul` |
 | Ready message | Someone must send a text to a person outside the page. | `.msg` |
-| Question to the vendor | The answer is outside the team. | `dl.kv` + `.msg` |
-| Team decision, point to review | The team must choose. | `dl.kv`: Problem / Now / Proposal / Cost / Alternative |
+| Question to the vendor | The team cannot choose or start work without the answer. The docs, the vendor account and a prototype cannot give it. | `dl.kv` + `.msg` |
+| Questions and answers | The sources show that readers ask this or meet this failure. | `details.explain` |
+| Team decision, point to review | A choice is open, and only the team can make it. | `dl.kv`: Problem / Now / Proposal / Cost / Alternative |
 | Sources | Always, when the page states facts. | `p.src` or `.sources` |
+
+An open point that does not stop the work gets no question block and no message. Write it as
+one line where someone will check it: the work list of a side or the prototype checks.
 
 ## Catalogue
 
@@ -63,15 +69,17 @@ For mixed content, use the template of the primary goal and add the blocks it la
    write. Keep the URL of every fact.
 2. **Copy** the template to the destination: the path the user names, else
    `docs/<topic-slug>.html` in the current repository.
-3. **Write** the content in the copy. Keep the class names and the markup of each block.
-4. **Build:** `python3 build.py <page>`. Fix each error it prints and build again.
-5. **Check without JavaScript.** Quick Look on iOS and the file viewers of mail and chat
+3. **Choose the blocks.** For each section of the copy, name the collected fact that meets its
+   condition. When there is no such fact, remove the section and the links to it.
+4. **Write** the content in the copy. Keep the class names and the markup of each block.
+5. **Build:** `python3 build.py <page>`. Fix each error it prints and build again.
+6. **Check without JavaScript.** Quick Look on iOS and the file viewers of mail and chat
    apps run no script. Open the page there or with JavaScript off. The language switch
    must work, and every section must show.
-6. **Check the widths.** Serve the folder over http, open the page in a browser, and run
+7. **Check the widths.** Serve the folder over http, open the page in a browser, and run
    `overflow.js` in its console. It must print `no overflow`. Look at the page at 320px and at
    desktop width.
-7. **Deliver.** When the session can publish an HTML artifact, publish the built page and give
+8. **Deliver.** When the session can publish an HTML artifact, publish the built page and give
    the link. A new artifact is private: tell the user to share it from its page before they
    send the link. Give the path of the file in all cases.
 
@@ -99,7 +107,7 @@ To restyle an old document after the assets change, run `python3 build.py <page>
   a thread, a meeting note.
 - Do not cite a fact with no link as a source. Write where the fact came from and that no
   record of it is available.
-- An open question in a table links to its question block (`button.link data-go="<id>"`).
+- When an open question has its own block, its table row links there (`button.link data-go="<id>"`).
 - The readers have no access to the project code. The page names no project file, path or
   code line, and links to no repository file. A fact from code is a statement about what the
   app or the backend does; its `file:line` stays in the conversation.

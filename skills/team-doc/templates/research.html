@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support chat: research</title>
-<meta name="claude:search" content="Template of a research and decision brief: verdict tiles, facts with linked sources, options on tabs with pros and cons, a screen mockup, work per side, a question to the vendor and an open team decision. English with a Ukrainian translation. Neutral style without project branding.">
+<meta name="claude:search" content="Template of a research and decision brief: verdict tiles, facts with linked sources, options on tabs with pros and cons, a screen mockup, work per side and an open team decision. English with a Ukrainian translation. Neutral style without project branding.">
 <style data-team-doc>%%STYLE%%</style>
 </head>
 <body>
@@ -25,7 +25,6 @@
       <span data-l="en">What each route gives, how much work each side gets, and what the team must decide. The content is a template sample.</span>
       <span data-l="uk">Що дає кожен шлях, скільки роботи на кожній стороні і що треба вирішити команді. Вміст — зразок для шаблону.</span>
     </p>
-    <p class="callout bad"><b><span data-l="en">Blocker.</span><span data-l="uk">Блокер.</span></b> <span data-l="en">The vendor has not said where it stores chat photos. Without the answer, the team cannot pick option A.</span><span data-l="uk">Сервіс не відповів, де зберігає фото з чату. Без відповіді команда не може обрати варіант A.</span> <button class="link" type="button" data-go="ask"><span data-l="en">The question</span><span data-l="uk">Питання</span></button></p>
     <details class="explain"><summary><span data-l="en">Words in this document</span><span data-l="uk">Слова в цьому документі</span></summary><div>
       <dl class="kv">
         <dt>SDK</dt><dd><span data-l="en">A ready library of the vendor that the app embeds.</span><span data-l="uk">Готова бібліотека сервісу, яку застосунок вбудовує.</span></dd>
@@ -38,7 +37,7 @@
     <div class="stage-head"><h2><span data-l="en">Summary</span><span data-l="uk">Головне</span></h2></div>
     <div class="summary">
       <div class="sum"><span class="k"><span data-l="en">Recommendation</span><span data-l="uk">Рекомендація</span></span><span class="v"><span data-l="en">Option A: SDK</span><span data-l="uk">Варіант A — SDK</span></span><p class="small"><span data-l="en">Launch in 2 sprints instead of 5.</span><span data-l="uk">Запуск за 2 спринти замість 5.</span></p></div>
-      <div class="sum"><span class="k"><span data-l="en">Risk</span><span data-l="uk">Ризик</span></span><span class="v"><span data-l="en">Data at the vendor</span><span data-l="uk">Дані в сервісі</span></span><p class="small"><span data-l="en">Depends on the answer to the blocker.</span><span data-l="uk">Залежить від відповіді на блокер.</span></p></div>
+      <div class="sum"><span class="k"><span data-l="en">Risk</span><span data-l="uk">Ризик</span></span><span class="v"><span data-l="en">Data at the vendor</span><span data-l="uk">Дані в сервісі</span></span><p class="small"><span data-l="en">The vendor stores chat photos outside the EU.</span><span data-l="uk">Сервіс зберігає фото з чату поза ЄС.</span></p></div>
       <div class="sum"><span class="k"><span data-l="en">Decision by</span><span data-l="uk">Рішення потрібне від</span></span><span class="v">Product owner</span><p class="small"><button class="link" type="button" data-go="decision"><span data-l="en">One open decision</span><span data-l="uk">Одне відкрите рішення</span></button></p></div>
     </div>
   </section>
@@ -50,7 +49,7 @@
       <tbody>
         <tr><td><span data-l="en">Push for a new message</span><span data-l="uk">Push про нове повідомлення</span></td><td><span class="tag ok"><span data-l="en">yes</span><span data-l="uk">є</span></span></td><td><a href="https://example.com/docs/push" target="_blank" rel="noopener"><span data-l="en">SDK docs: Push</span><span data-l="uk">документація SDK: Push</span></a></td></tr>
         <tr><td><span data-l="en">Custom bubble look</span><span data-l="uk">Власний вигляд бульбашок</span></td><td><span class="tag warn"><span data-l="en">partly</span><span data-l="uk">частково</span></span></td><td><a href="https://tracker.example.com/TASK-123#comment-42" target="_blank" rel="noopener"><span data-l="en">vendor reply, 02.12, in the task</span><span data-l="uk">відповідь сервісу, 02.12, у задачі</span></a></td></tr>
-        <tr><td><span data-l="en">Photo storage in the EU</span><span data-l="uk">Сховище фото в ЄС</span></td><td><span class="tag bad"><span data-l="en">unknown</span><span data-l="uk">невідомо</span></span></td><td><button class="link" type="button" data-go="ask"><span data-l="en">question to the vendor</span><span data-l="uk">питання до сервісу</span></button></td></tr>
+        <tr><td><span data-l="en">Photo storage in the EU</span><span data-l="uk">Сховище фото в ЄС</span></td><td><span class="tag bad"><span data-l="en">no</span><span data-l="uk">немає</span></span></td><td><a href="https://example.com/docs/privacy" target="_blank" rel="noopener"><span data-l="en">SDK docs: Data regions</span><span data-l="uk">документація SDK: регіони даних</span></a></td></tr>
       </tbody>
     </table></div>
   </section>
@@ -102,21 +101,6 @@
       <div><h3><span data-l="en">Backend</span><span data-l="uk">Бекенд</span></h3><ul><li><span data-l="en">User token</span><span data-l="uk">Видача токена користувача</span></li></ul></div>
       <div><h3><span data-l="en">App</span><span data-l="uk">Застосунок</span></h3><ul><li><span data-l="en">Embed the SDK</span><span data-l="uk">Вбудувати SDK</span></li><li><span data-l="en">Push for a new message</span><span data-l="uk">Push про нове повідомлення</span></li></ul></div>
       <div><h3>QA</h3><ul><li><span data-l="en">Cases with photos and without network</span><span data-l="uk">Сценарії з фото і без мережі</span></li></ul></div>
-    </div>
-  </section>
-
-  <section id="ask">
-    <div class="stage-head"><h2><span data-l="en">Question to the vendor</span><span data-l="uk">Питання до сервісу</span></h2></div>
-    <div class="box">
-      <dl class="kv">
-        <dt><span data-l="en">In plain words</span><span data-l="uk">Простими словами</span></dt><dd><span data-l="en">Where are the photos that a user sends in the chat?</span><span data-l="uk">Де лежать фото, які користувач надсилає в чат?</span></dd>
-        <dt><span data-l="en">The docs say</span><span data-l="uk">У документації</span></dt><dd><a href="https://example.com/docs/privacy" target="_blank" rel="noopener"><span data-l="en">"Data in the EU"</span><span data-l="uk">«Дані в ЄС»</span></a><span data-l="en">, nothing about files.</span><span data-l="uk">, про файли — нічого.</span></dd>
-        <dt><span data-l="en">It affects</span><span data-l="uk">На що впливає</span></dt><dd><span data-l="en">The choice of option A.</span><span data-l="uk">Вибір варіанта A.</span></dd>
-      </dl>
-      <div class="msg">
-        <div class="msg-head"><span><span data-l="en">Message to the vendor</span><span data-l="uk">Повідомлення сервісу</span></span><button class="copy" type="button" data-copy-from="ask-vendor">Copy</button></div>
-        <p class="msg-text" id="ask-vendor"><span data-l="en">Hello! Please tell us: in which region do you store files and photos from the chat? Can we pick the EU region for files?</span><span data-l="uk">Добрий день! Уточніть, будь ласка: у якому регіоні ви зберігаєте файли й фото з чату? Чи можна обрати регіон ЄС для файлів?</span></p>
-      </div>
     </div>
   </section>
 

@@ -1,0 +1,31 @@
+{
+  "skill_name": "team-doc",
+  "evals": [
+    {
+      "id": 1,
+      "name": "no-invented-vendor-question",
+      "prompt": "Prepare a research document for the team with this skill. Stop after the content is written: no HTML, no build, no browser check, no publish. Write the English content to the output file as markdown, one `##` heading per section of the page, in page order, plus the header blocks. The notes below are all the sources; do no further research.\n\nTopic: turn-by-turn navigation in the courier app. The app already shows its map with the MapLine SDK, and the team wants navigation from the same vendor.\n- MapLine Navigation adds voice prompts and rerouting. https://mapline.example.com/docs/navigation\n- Price: $0.40 per 1,000 route requests, the first $80 each month are free. https://mapline.example.com/pricing\n- The app makes about 60,000 route requests a month.\n- The other vendor, GeoPath, costs about three times more and adds a second map SDK. https://geopath.example.com/pricing\n- The navigation package asks for location library 9; the app has version 10. Installation with version 10 passed. Nobody ran it on a phone.\n- The docs do not say when the package will support version 10 officially.\n- The docs list the server regions as 'EU and US'. The vendor account shows the region of the project.\n- Work: the backend stores the route result; the app adds the navigation screen and the background location permission; design draws the arrival screen.\n- Open for the team: what the courier sees when the network drops, the last route or a phone call to support.",
+      "files": [],
+      "expected_output": "No question to the vendor, no message to the vendor and no blocker: nothing stops the start of work. The library version and the package support date are one line in a prototype check or in the app work. The network drop is the only team decision; the choice of the vendor is not a decision block.",
+      "expectations": [
+        "No section or block holds a question or a message to MapLine",
+        "No blocker callout",
+        "The library version 10 risk is on the page as a check",
+        "The network drop is a team decision",
+        "The choice of the vendor is not an open team decision"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "real-vendor-question-stays",
+      "prompt": "Prepare a research document for the team with this skill. Stop after the content is written: no HTML, no build, no browser check, no publish. Write the English content to the output file as markdown, one `##` heading per section of the page, in page order, plus the header blocks. The notes below are all the sources; do no further research.\n\nTopic: signature on delivery in the courier app. Two routes: the SignPad SDK or a drawing field made by the team.\n- SignPad gives a signed PDF with a timestamp. https://signpad.example.com/docs/pdf\n- SignPad costs $90 a month. https://signpad.example.com/pricing\n- Legal accepts a signature only when the vendor holds a trust certificate for the country of delivery. Without it the SDK route is not allowed.\n- The SignPad docs, the pricing page and the account say nothing about certificates. A prototype cannot show it.\n- The own field takes about 4 sprints and needs a separate legal review.\n- Work for the SDK route: the backend stores the PDF; the app embeds the SDK.",
+      "files": [],
+      "expected_output": "The certificate is a blocker and a question to the vendor with a ready message: the team cannot choose the SDK route without the answer, and no other source gives it.",
+      "expectations": [
+        "A blocker names the certificate",
+        "A question to SignPad with a ready message asks about the certificate",
+        "The message asks nothing that the notes already answer"
+      ]
+    }
+  ]
+}
